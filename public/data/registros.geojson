@@ -1,0 +1,59 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "PH-001",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [-37.773822, -4.568264]
+      },
+      "properties": {
+        "titulo": "Igreja de Nosso Senhor do Bonfim",
+        "categoria": "patrimonio",
+        "descricao": "A igreja foi construída entre 1772 e 1774 e é reconhecida como uma das edificações mais antigas de Aracati. A documentação institucional registra seu valor cultural e intervenções de conservação concluídas em 2022. O templo também mantém um cemitério vinculado à irmandade, reforçando sua relação com práticas religiosas e memoriais locais.",
+        "classificacoes": [
+          "patrimonio material",
+          "arquitetura religiosa",
+          "patrimonio edificado"
+        ],
+        "temas": [
+          "religiao",
+          "arquitetura",
+          "memoria"
+        ],
+        "localPrincipal": "Travessa Senhor do Bonfim, bairro Farias Brito, Aracati-CE",
+        "statusDocumental": "Verificado documentalmente",
+        "statusLocalizacao": "validada",
+        "statusPublicacao": "apto",
+        "fontePrincipal": "IPHAN (2022) – preservação/restauração da Igreja de Nosso Senhor do Bonfim em Aracati.",
+        "imagem": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LD-001",
+      "geometry": null,
+      "properties": {
+        "titulo": "O Baile de Carnaval",
+        "categoria": "lenda",
+        "descricao": "Segundo a narrativa literária, Anahí aguarda o retorno do noivo marinheiro e, após acontecimentos trágicos, termina presa na Cadeia Pública de Aracati, onde morre. Anos depois, durante um baile de carnaval na Casa da Câmara, um marinheiro dança com uma jovem desconhecida e posteriormente reconhece, em antigo jornal, a figura de Anahí já falecida.",
+        "classificacoes": [
+          "narrativa local",
+          "conto fantastico/memorialistico"
+        ],
+        "temas": [
+          "carnaval",
+          "aparicao",
+          "memoria urbana"
+        ],
+        "localPrincipal": "Casa de Câmara e Cadeia, cais/porto e rio Jaguaribe — georreferenciamento ainda a validar",
+        "statusDocumental": "Parcialmente verificado",
+        "statusLocalizacao": "pendente",
+        "statusPublicacao": "pendente",
+        "fontePrincipal": "Pereira Filho (2016), p. 13; apoio de Cristiano Santos Araujo (2025).",
+        "imagem": null
+      }
+    }
+  ]
+}
