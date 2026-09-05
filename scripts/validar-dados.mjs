@@ -1,121 +1,89 @@
-import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import fs from 'node:fs';
 
-const arquivo = resolve('public/data/registros.geojson');
+const conteudos = JSON.parse(fs.readFileSync(new URL('../src/data/conteudos.json', import.meta.url), 'utf8'));
+const geojson = JSON.parse(fs.readFileSync(new URL('../public/data/registros.geojson', import.meta.url), 'utf8'));
+
+let erros = 0;
+const falhar = (msg) => { console.error(`FALHOU — ${msg}`); erros++; };
+const passar = (msg) => console.log(`PASSOU — ${msg}`);
+
+const registros = conteudos.registros;
+
+if (Array.isArray(registros) && registros.length === 21) passar('T01: conteudos.json contém 21 registros.');
+else falhar(`T01: esperado 21 registros; encontrado ${registros?.length ?? 'inválido'}.`);
+
+const ids = registros.map(r => r.id);
+if (new Set(ids).size === ids.length) passar('T02: IDs são únicos.');
+else falhar('T02: existem IDs duplicados.');
+
 const categoriasValidas = new Set(['patrimonio', 'lenda']);
-const statusPublicacaoValidos = new Set(['apto', 'pendente']);
-const erros = [];
-const avisos = [];
-let dados;
+if (registros.every(r => categoriasValidas.has(r.categoria))) passar('T03: categorias controladas são válidas.');
+else falhar('T03: existe categoria fora do conjunto patrimonio/lenda.');
 
-function erro(codigo, mensagem) {
-  erros.push(`${codigo}: ${mensagem}`);
+const paresCoordenadasValidos = registros.every(r => {
+  const lat = r.latitude;
+  const lon = r.longitude;
+  const ambosNulos = lat === null && lon === null;
+  const ambosNumeros = typeof lat === 'number' && typeof lon === 'number'
+    && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180;
+  return ambosNulos || ambosNumeros;
+});
+if (paresCoordenadasValidos) passar('T04: latitude/longitude são nulas em par ou numericamente válidas.');
+else falhar('T04: há par de coordenadas inválido.');
+
+const publicacaoValida = registros.every(r => {
+  if (r.statusPublicacao !== 'apto') return true;
+  return r.statusLocalizacao === 'confirmada'
+    && typeof r.latitude === 'number'
+    && typeof r.longitude === 'number'
+    && typeof r.fonteLocalizacao === 'string'
+    && r.fonteLocalizacao.trim().length > 0;
+});
+if (publicacaoValida) passar('T05: somente registros com localização confirmada podem estar aptos.');
+else falhar('T05: existe registro apto sem localização confirmada/rastreável.');
+
+const camposMinimos = registros.every(r =>
+  r.id && r.titulo && r.categoria && r.descricao && r.localReferencia &&
+  r.fontePrincipal && Array.isArray(r.referencias) && r.referencias.length > 0 &&
+  r.statusDocumental && r.statusLocalizacao && r.statusPublicacao
+);
+if (camposMinimos) passar('T06: campos mínimos de rastreabilidade estão presentes.');
+else falhar('T06: existe registro sem campo mínimo.');
+
+if (geojson.type === 'FeatureCollection' && geojson.features.length === 21)
+  passar('T07: registros.geojson é FeatureCollection com 21 Features.');
+else falhar('T07: estrutura/quantidade do GeoJSON está incorreta.');
+
+const geoPublicaValida = geojson.features.every(f => {
+  const apto = f.properties.statusPublicacao === 'apto';
+  if (apto) {
+    return f.geometry?.type === 'Point'
+      && Array.isArray(f.geometry.coordinates)
+      && f.geometry.coordinates.length === 2;
+  }
+  return f.geometry === null;
+});
+if (geoPublicaValida) passar('T08: somente registros aptos possuem geometria pública.');
+else falhar('T08: registro pendente possui geometria pública ou apto está sem geometria.');
+
+const idsConteudos = new Set(registros.map((registro) => registro.id));
+const idsGeojson = new Set(geojson.features.map((feature) => feature.id));
+
+const mesmosIds =
+  idsConteudos.size === idsGeojson.size &&
+  [...idsConteudos].every((id) => idsGeojson.has(id));
+
+if (mesmosIds) {
+  passar('T09: conteudos.json e registros.geojson possuem os mesmos IDs.');
+} else {
+  falhar('T09: há divergência de IDs entre conteudos.json e registros.geojson.');
 }
+const aptos = registros.filter(r => r.statusPublicacao === 'apto').length;
+const pendentes = registros.filter(r => r.statusPublicacao === 'pendente').length;
+console.log(`RESUMO — ${registros.length} registros; ${aptos} aptos; ${pendentes} pendentes.`);
 
-function aviso(codigo, mensagem) {
-  avisos.push(`${codigo}: ${mensagem}`);
-}
-
-function coordenadasValidas(coordinates) {
-  if (!Array.isArray(coordinates) || coordinates.length < 2) return false;
-
-  const [longitude, latitude] = coordinates;
-  return (
-    Number.isFinite(longitude) &&
-    Number.isFinite(latitude) &&
-    longitude >= -180 &&
-    longitude <= 180 &&
-    latitude >= -90 &&
-    latitude <= 90
-  );
-}
-
-try {
-  const texto = await readFile(arquivo, 'utf8');
-  dados = JSON.parse(texto);
-  console.log('T01 PASSOU — JSON válido.');
-} catch (error) {
-  console.error('T01 FALHOU — arquivo inexistente ou JSON inválido.');
-  console.error(error.message);
+if (erros > 0) {
+  console.error(`RESULTADO: ${erros} erro(s).`);
   process.exit(1);
 }
-
-if (dados.type !== 'FeatureCollection' || !Array.isArray(dados.features)) {
-  erro('T01', 'a raiz deve ser uma FeatureCollection com um array features.');
-}
-
-const ids = new Set();
-
-for (const [indice, feature] of dados.features.entries()) {
-  const contexto = `features[${indice}]`;
-  const id = feature?.id;
-  const p = feature?.properties ?? {};
-
-  if (feature?.type !== 'Feature') {
-    erro('T01', `${contexto} não é um objeto Feature.`);
-    continue;
-  }
-
-  if (!id) {
-    erro('T02', `${contexto} não possui id.`);
-  } else if (ids.has(id)) {
-    erro('T02', `id duplicado: ${id}.`);
-  } else {
-    ids.add(id);
-  }
-
-  if (!categoriasValidas.has(p.categoria)) {
-    erro('T03', `${id ?? contexto} possui categoria inválida: ${p.categoria}.`);
-  }
-
-  if (!statusPublicacaoValidos.has(p.statusPublicacao)) {
-    erro('T05', `${id ?? contexto} possui statusPublicacao inválido.`);
-  }
-
-  if (!p.titulo?.trim()) {
-    erro('T06', `${id ?? contexto} não possui título.`);
-  }
-
-  if (!p.fontePrincipal?.trim()) {
-    erro('T06', `${id ?? contexto} não possui fontePrincipal.`);
-  }
-
-  if (p.statusPublicacao === 'apto') {
-    if (feature.geometry?.type !== 'Point') {
-      erro('T05', `${id} está apto, mas não possui geometria Point.`);
-    }
-
-    if (!coordenadasValidas(feature.geometry?.coordinates)) {
-      erro('T04', `${id} está apto, mas possui coordenadas inválidas.`);
-    }
-
-    if (p.statusLocalizacao !== 'validada') {
-      erro('T05', `${id} está apto, mas statusLocalizacao não é "validada".`);
-    }
-
-    if (!p.descricao?.trim()) {
-      erro('T05', `${id} está apto, mas não possui descrição.`);
-    }
-  } else if (feature.geometry === null) {
-    aviso('T05', `${id} permanece pendente e sem geometria; corretamente não deverá aparecer no mapa.`);
-  }
-}
-
-if (erros.length > 0) {
-  console.error('\nVALIDAÇÃO FALHOU');
-  erros.forEach((item) => console.error(`- ${item}`));
-  process.exit(1);
-}
-
-console.log(`T02 PASSOU — ${ids.size} IDs únicos.`);
-console.log('T03 PASSOU — categorias controladas válidas.');
-console.log('T04 PASSOU — coordenadas dos registros aptos são válidas e seguem [longitude, latitude].');
-console.log('T05 PASSOU — regra de publicação respeitada.');
-console.log('T06 PASSOU — campos mínimos de rastreabilidade presentes.');
-
-if (avisos.length > 0) {
-  console.log('\nAVISOS ESPERADOS');
-  avisos.forEach((item) => console.log(`- ${item}`));
-}
-
-console.log(`\nRESULTADO: ${dados.features.length} registros analisados; ${erros.length} erros.`);
+console.log('RESULTADO: base digital válida para a etapa atual.');
