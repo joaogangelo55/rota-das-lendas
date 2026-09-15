@@ -1,100 +1,102 @@
-# Rota das Lendas — Prova de Conceito v0.1
+# Rota das Lendas — MVP v0.3
 
-Primeira implementação executável do TCC **Rota das Lendas**, destinada a provar a integração:
+Aplicação web responsiva do TCC **Rota das Lendas**, voltada à organização, territorialização e difusão de conteúdos históricos e culturais de Aracati-CE.
 
-`base documental → GeoJSON → React → Leaflet → mapa interativo`
+## Estado atual
 
-## Estado desta versão
+A base documental validada foi convertida para JSON/GeoJSON, o georreferenciamento patrimonial está fechado e as 16 fichas patrimoniais foram testadas nesta etapa:
 
-- **Implementado:** estrutura React/Vite, mapa Leaflet, base OpenStreetMap, carregamento de GeoJSON, regra `statusPublicacao === "apto"`, marcador, popup com fonte, filtro por categoria, responsividade básica e validação automática dos dados.
-- **Base usada na prova:** 1 patrimônio apto (`PH-001`) e 1 narrativa pendente (`LD-001`). O registro pendente permanece no arquivo, mas não aparece no mapa.
-- **Ainda não é MVP completo:** faltam conversão/auditoria dos demais registros, testes manuais de navegador e dispositivo, refinamento visual e publicação.
+- 16 patrimônios selecionados, georreferenciados e testados;
+- PH-006 — Cruz das Almas corrigido para `-4.570617, -37.774423`;
+- 26 lendas/narrativas catalogadas;
+- 1 lenda já possui geometria `Point` reutilizando uma âncora patrimonial validada (`LD-010 — Mestre Romeiro`);
+- as demais lendas permanecem catalogadas sem ponto artificial quando a decisão cartográfica ainda é territorial, multiponto ou sem ponto exato.
+
+A aplicação renderiza somente registros com `status_publicacao: "validado_incluir"` e geometria `Point` válida.
 
 ## Tecnologias
 
-- React 19.2.7
-- Vite 8.2.2
+- React 19
+- Vite 8
 - Leaflet 1.9.4
 - OpenStreetMap
+- JSON
 - GeoJSON (RFC 7946)
 
-## Como executar
+## Estrutura principal
 
-Requisitos: Node.js compatível com Vite 8.
+```text
+rota-das-lendas/
+├── public/
+│   └── data/
+│       ├── dados.geojson                         # base cartográfica canônica usada pelo app
+│       └── dados_v2.1.1_georreferenciado.geojson  # cópia versionada após correção de PH-006
+├── src/
+│   ├── components/
+│   │   └── MapView.jsx
+│   ├── data/
+│   │   └── dados.json                            # base canônica de conteúdo/rastreabilidade
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── styles.css
+├── scripts/
+│   └── validar-dados.mjs
+├── docs/
+│   ├── base-documental/
+│   │   └── Rota_das_Lendas_Caderno_Tecnico_v2.0_VALIDADO.docx
+│   ├── 01-decisoes-tecnicas.md
+│   ├── 02-matriz-rastreabilidade.md
+│   ├── 03-plano-testes.md
+│   └── 04-diario-desenvolvimento.md
+└── package.json
+```
+
+## Como executar
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abra o endereço informado pelo Vite no navegador.
+Abra o endereço informado pelo Vite.
 
-## Como validar antes de cada commit
+## Como validar antes de avançar
 
 ```bash
 npm run check
 ```
 
-Esse comando executa:
+O comando executa:
 
-1. `npm run test:data` — valida o GeoJSON e as regras de publicação;
-2. `npm run build` — comprova que o projeto compila para produção.
+1. validação automática da base JSON/GeoJSON;
+2. confirmação de 16/16 patrimônios com geometria `Point` válida;
+3. validação dos códigos de fonte;
+4. compilação de produção com Vite.
 
-## Resultado esperado
+## Resultado esperado nesta versão
 
 Ao abrir a aplicação:
 
 1. o mapa deve iniciar em Aracati;
-2. o marcador `PH-001` deve aparecer;
-3. ao clicar no marcador, devem aparecer título, categoria, descrição e fonte;
-4. `LD-001` deve permanecer fora do mapa por estar pendente;
-5. o filtro **Lendas** deve resultar em zero registros visíveis nesta versão;
-6. o filtro **Todos** deve restaurar o patrimônio visível.
+2. **Todos** deve mostrar 17 marcadores atualmente mapeáveis;
+3. **Patrimônios** deve mostrar exatamente 16 marcadores;
+4. **Lendas** deve mostrar 1 marcador nesta etapa (`LD-010 — Mestre Romeiro`);
+5. o popup deve exibir ID, título, categoria, descrição, localização e fonte;
+6. o popup deve oferecer **Como chegar**, abrindo o Google Maps com a coordenada do ponto como destino;
+7. as 25 lendas sem `Point` não devem receber marcador artificial.
 
-## Estrutura
+## Regra de integridade
+
+`geometry: null` não significa que a narrativa foi descartada ou que sua existência documental está pendente. Significa apenas que **não há uma geometria Point publicável nesta etapa** segundo a decisão cartográfica registrada no Caderno Técnico v2.0.
+
+A sequência de desenvolvimento permanece:
 
 ```text
-rota-das-lendas-poc-v0.1/
-├── public/
-│   └── data/
-│       └── registros.geojson
-├── scripts/
-│   └── validar-dados.mjs
-├── src/
-│   ├── components/
-│   │   └── MapView.jsx
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── styles.css
-├── docs/
-│   ├── 01-decisoes-tecnicas.md
-│   ├── 02-matriz-rastreabilidade.md
-│   ├── 03-plano-testes.md
-│   ├── 04-diario-desenvolvimento.md
-│   └── evidencias/
-├── index.html
-├── package.json
-└── vite.config.js
+base validada → GeoJSON → mapa → marcadores → popup/ficha → filtros → refinamento visual → Como chegar → lendas → responsividade final
 ```
-
-## Regra de integridade central
-
-Um registro só entra na camada pública quando:
-
-- possui conteúdo suficiente;
-- possui fonte identificada;
-- possui localização validada;
-- possui coordenadas válidas;
-- `statusPublicacao` é `apto`.
-
-Registros pendentes podem continuar na base, inclusive com `geometry: null`, mas não são renderizados.
-
-## Rotina profissional sugerida
 
 Após cada incremento:
 
 ```text
-implementar → executar → validar dados → compilar → testar manualmente → registrar evidência → commit
+implementar → executar → testar → corrigir → documentar → commit → avançar
 ```
-
-Não alterar o formato dos dados durante a programação sem registrar a decisão no documento técnico.

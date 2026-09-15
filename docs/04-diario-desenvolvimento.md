@@ -1,44 +1,88 @@
 # Diário de Desenvolvimento
 
-## 04/09/2026 — POC v0.1
+## 04/09/2026 — PoC v0.1
 
-### Objetivo do incremento
+### Objetivo
 
-Comprovar tecnicamente a integração entre dados estruturados e mapa interativo, mantendo coerência com os requisitos e com a arquitetura declarada no TCC.
+Comprovar a integração React + Leaflet + OpenStreetMap + GeoJSON com um primeiro registro real, filtros e popup.
 
-### Implementado
+### Resultado
 
-- estrutura React + Vite;
-- Leaflet integrado diretamente a um componente React;
-- OpenStreetMap como mapa-base;
-- centro inicial de Aracati;
-- GeoJSON separado do código da interface;
-- regra de publicação por `statusPublicacao`;
-- primeiro registro patrimonial real (`PH-001`);
-- registro narrativo pendente (`LD-001`) mantido na base e bloqueado no mapa;
-- popup com ID, título, categoria, descrição e fonte;
-- filtros Todos / Patrimônios / Lendas;
-- legenda com letra e cor, evitando diferenciação exclusivamente cromática;
-- responsividade inicial;
-- validação automática T01–T06;
-- documentação de decisões e rastreabilidade.
+A PoC comprovou tecnicamente a arquitetura, mas utilizava a Base Digital v1.0 anterior, com regras de `apto/pendente` que foram posteriormente substituídas pelo Caderno Técnico v2.0.
 
-### Decisões defensáveis
+---
 
-1. **React foi mantido** porque já consta na metodologia do TCC.
-2. **Leaflet 1.9.4** foi escolhido por ser a versão estável, evitando pré-lançamento.
-3. **Sem backend** porque a POC não precisa de persistência dinâmica, contas ou edição multiusuário.
-4. **LD-001 não é exibido** porque o levantamento ainda classifica seu georreferenciamento como dependente de validação.
-5. **PH-001 é usado como primeiro marcador** porque possui documentação verificada, C5 atendido e coordenadas registradas no caderno técnico.
+## 05/09/2026 — MVP v0.2 — integração da Base Validada v2.1
 
-### Limitações conhecidas
+### Situação encontrada
 
-- a base ainda não contém todos os registros;
-- apenas uma categoria possui registro apto, então a diferenciação visual entre categorias ainda não pode ser demonstrada completamente;
-- testes de Chrome, Firefox e Edge ainda devem ser executados manualmente;
-- testes responsivos com captura de evidência ainda devem ser realizados;
-- o conteúdo definitivo de cada registro depende da auditoria final da Base Digital v1.0.
+Após a inclusão do arquivo `dados_v2.1.1_georreferenciado.geojson`, o mapa-base OpenStreetMap carregava, porém nenhum marcador era exibido.
 
-### Próximo incremento seguro
+### Diagnóstico
 
-Converter os demais registros patrimoniais documentalmente verificados para o GeoJSON, executar a auditoria automática e produzir a tabela de conferência `ID → dado → marcador → fonte`.
+Foram encontrados três problemas de integração:
+
+1. `src/components/Mapa.jsx` buscava `/data/dados.geojson`, mas esse arquivo não existia no diretório `public/data`;
+2. o `App.jsx` atual havia substituído a interface da PoC e deixado de utilizar `MapView.jsx`, filtros, resumo, legenda e popups documentados;
+3. `Mapa.jsx` filtrava exclusivamente a categoria `patrimonio`, impossibilitando qualquer exibição de lendas nesse componente.
+
+### Correção aplicada
+
+- criado `public/data/dados.geojson` como caminho canônico estável;
+- restaurada a arquitetura `App.jsx → MapView.jsx` já documentada na PoC;
+- regras atualizadas do esquema antigo `statusPublicacao/apto` para `status_publicacao/validado_incluir`;
+- popup adaptado aos campos da Base v2.1 e ao catálogo de fontes S01–S32;
+- preservados filtros Todos / Patrimônios / Lendas;
+- removidos arquivos obsoletos que poderiam gerar ambiguidade (`Mapa.jsx`, `registros.geojson`, `conteudos.json` antigos);
+- `scripts/validar-dados.mjs` atualizado para a Base Validada v2.1;
+- documentação sincronizada com o Caderno Técnico v2.0.
+
+### Resultado esperado do incremento
+
+- Base carregada: 42 Features;
+- Patrimônios: 16/16 com `Point` válido;
+- Lendas catalogadas: 26;
+- Lendas atualmente com `Point` publicável: 1 (`LD-010 — Mestre Romeiro`);
+- filtro Todos: 17 marcadores;
+- filtro Patrimônios: 16 marcadores;
+- filtro Lendas: 1 marcador.
+
+### Regra metodológica preservada
+
+As lendas sem `Point` continuam documentadas e não são tratadas como pendentes. A ausência de marcador significa apenas que a decisão cartográfica ainda não corresponde a um ponto coordenado publicável. Nenhuma coordenada será criada artificialmente para preencher o mapa.
+
+### Próximo checkpoint
+
+Executar `npm run check`, abrir a aplicação e comprovar visualmente os **16 patrimônios**. Só após essa evidência o checkpoint patrimonial será marcado como concluído.
+
+---
+
+## 05/09/2026 — MVP v0.3 — refinamento visual e fechamento da ficha patrimonial
+
+### Evidência de teste
+
+O pesquisador executou o protótipo localmente e testou as 16 fichas patrimoniais. Os marcadores, filtros, popups e fontes foram considerados funcionais. Uma inconsistência foi identificada em **PH-006 — Cruz das Almas**.
+
+### Correção PH-006
+
+A coordenada anterior `-4.572740, -37.767429` posicionava o marcador de forma incorreta. A posição foi corrigida para `-4.570617, -37.774423`, conforme coordenada exibida no Google Maps e conferida pelo pesquisador. A correção foi aplicada em `src/data/dados.json`, `public/data/dados.geojson` e na cópia versionada da base.
+
+### Refinamento visual aplicado
+
+- hierarquia visual do cabeçalho e painel de exploração;
+- cartões-resumo com melhor legibilidade;
+- filtros em formato segmentado;
+- marcadores e tooltips refinados;
+- controles Leaflet reposicionados;
+- popup redesenhado com categoria, ID, descrição, localização e fonte;
+- link de fonte quando a URL estiver disponível;
+- botão **Como chegar** usando a coordenada do próprio registro;
+- ajustes responsivos e suporte a `prefers-reduced-motion`.
+
+### Decisão de escopo
+
+O botão **Como chegar** abre o Google Maps externamente. Não foi implementado motor de roteamento dentro do Leaflet, preservando o princípio de menor complexidade para o MVP.
+
+### Próximo checkpoint
+
+Testar o novo popup, o botão **Como chegar**, a posição corrigida de PH-006 e o comportamento responsivo. Depois disso, avançar para a representação cartográfica das lendas.
