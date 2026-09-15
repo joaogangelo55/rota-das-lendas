@@ -7,16 +7,28 @@ const CATEGORIAS = [
   { valor: 'lenda', rotulo: 'Lendas' },
 ];
 
-function registroPublicavel(feature) {
-  const properties = feature?.properties;
-  const geometry = feature?.geometry;
+function coordenadasValidas(geometry) {
+  if (geometry?.type !== 'Point' || !Array.isArray(geometry.coordinates)) {
+    return false;
+  }
+
+  const [longitude, latitude] = geometry.coordinates;
 
   return (
+    typeof longitude === 'number' &&
+    typeof latitude === 'number' &&
+    longitude >= -180 &&
+    longitude <= 180 &&
+    latitude >= -90 &&
+    latitude <= 90
+  );
+}
+
+function registroMapeavel(feature) {
+  return (
     feature?.type === 'Feature' &&
-    properties?.statusPublicacao === 'apto' &&
-    geometry?.type === 'Point' &&
-    Array.isArray(geometry?.coordinates) &&
-    geometry.coordinates.length >= 2
+    feature?.properties?.status_publicacao === 'validado_incluir' &&
+    coordenadasValidas(feature?.geometry)
   );
 }
 
@@ -30,7 +42,7 @@ export default function App() {
 
     async function carregarBase() {
       try {
-        const resposta = await fetch('/data/registros.geojson', {
+        const resposta = await fetch('/data/dados.geojson', {
           signal: controller.signal,
         });
 
@@ -45,9 +57,23 @@ export default function App() {
         }
 
         setBase(dados);
+
+        const patrimoniosMapeaveis = dados.features.filter(
+          (feature) => registroMapeavel(feature) && feature.properties?.categoria === 'patrimonio',
+        ).length;
+
+        const lendasMapeaveis = dados.features.filter(
+          (feature) => registroMapeavel(feature) && feature.properties?.categoria === 'lenda',
+        ).length;
+
+        console.log(
+          `[Rota das Lendas] Base carregada: ${dados.features.length} registros; ` +
+          `${patrimoniosMapeaveis}/16 patrimônios mapeáveis; ` +
+          `${lendasMapeaveis} lenda(s) com geometria disponível.`,
+        );
       } catch (error) {
         if (error.name !== 'AbortError') {
-          console.error(error);
+          console.error('[Rota das Lendas] Erro ao carregar a base:', error);
           setErro('Não foi possível carregar a base cartográfica.');
         }
       }
@@ -57,40 +83,58 @@ export default function App() {
     return () => controller.abort();
   }, []);
 
-  const registrosPublicaveis = useMemo(
-    () => base?.features?.filter(registroPublicavel) ?? [],
+  const registrosMapeaveis = useMemo(
+    () => base?.features?.filter(registroMapeavel) ?? [],
     [base],
   );
 
   const registrosVisiveis = useMemo(() => {
-    if (categoriaAtiva === 'todos') return registrosPublicaveis;
+    if (categoriaAtiva === 'todos') return registrosMapeaveis;
 
-    return registrosPublicaveis.filter(
+    return registrosMapeaveis.filter(
       (feature) => feature.properties?.categoria === categoriaAtiva,
     );
-  }, [categoriaAtiva, registrosPublicaveis]);
+  }, [categoriaAtiva, registrosMapeaveis]);
 
   const totalBase = base?.features?.length ?? 0;
-  const totalPendentes = totalBase - registrosPublicaveis.length;
+  const totalPatrimonios = base?.features?.filter(
+    (feature) => feature.properties?.categoria === 'patrimonio',
+  ).length ?? 0;
+  const totalLendas = base?.features?.filter(
+    (feature) => feature.properties?.categoria === 'lenda',
+  ).length ?? 0;
+  const totalSemGeometriaPublicavel = totalBase - registrosMapeaveis.length;
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#conteudo-principal">
+        Ir para o conteúdo principal
+      </a>
+
       <header className="topbar">
-        <div>
-          <p className="eyebrow">TCC • Prova de Conceito v0.1</p>
-          <h1>Rota das Lendas</h1>
-          <p className="subtitle">
-            Mapa interativo para organização e difusão de conteúdos históricos e culturais de Aracati-CE.
-          </p>
+        <div className="topbar-inner">
+          <div className="brand-mark" aria-hidden="true">RL</div>
+          <div className="brand-copy">
+            <div className="topbar-meta">
+              <p className="eyebrow">TCC • MVP acadêmico</p>
+              <span className="version-badge">Base v2.1.1</span>
+            </div>
+            <h1>Rota das Lendas</h1>
+            <p className="subtitle">
+              Patrimônio, território, narrativa e memória em um mapa interativo de Aracati-CE.
+            </p>
+          </div>
         </div>
       </header>
 
       <main id="conteudo-principal" className="main-content">
         <section className="control-panel" aria-labelledby="filtros-titulo">
-          <div>
-            <h2 id="filtros-titulo">Explorar registros</h2>
+          <div className="control-copy">
+            <p className="section-kicker">Exploração cartográfica</p>
+            <h2 id="filtros-titulo">Explore os registros</h2>
             <p className="helper-text">
-              A camada pública exibe somente registros classificados como aptos para publicação cartográfica.
+              Patrimônios com coordenadas validadas são exibidos como marcadores. Narrativas sem ponto exato
+              continuam preservadas na base sem receber localização artificial.
             </p>
           </div>
 
@@ -112,20 +156,31 @@ export default function App() {
             <div>
               <dt>Base</dt>
               <dd>{totalBase}</dd>
+              <span>registros catalogados</span>
             </div>
             <div>
-              <dt>Aptos</dt>
-              <dd>{registrosPublicaveis.length}</dd>
+              <dt>Patrimônios</dt>
+              <dd>{totalPatrimonios}</dd>
+              <span>pontos validados</span>
             </div>
             <div>
-              <dt>Visíveis</dt>
+              <dt>Lendas</dt>
+              <dd>{totalLendas}</dd>
+              <span>narrativas catalogadas</span>
+            </div>
+            <div className="summary-highlight">
+              <dt>No mapa</dt>
               <dd>{registrosVisiveis.length}</dd>
-            </div>
-            <div>
-              <dt>Pendentes</dt>
-              <dd>{totalPendentes}</dd>
+              <span>no filtro atual</span>
             </div>
           </dl>
+
+          {base && totalSemGeometriaPublicavel > 0 ? (
+            <p className="data-note">
+              <span aria-hidden="true">●</span>
+              {totalSemGeometriaPublicavel} narrativa(s) permanecem catalogadas sem um ponto exato publicável.
+            </p>
+          ) : null}
         </section>
 
         {erro ? (
@@ -136,9 +191,10 @@ export default function App() {
           <section className="map-card" aria-labelledby="mapa-titulo">
             <div className="map-card-heading">
               <div>
-                <h2 id="mapa-titulo">Mapa de Aracati</h2>
+                <p className="section-kicker">Território de Aracati</p>
+                <h2 id="mapa-titulo">Mapa interativo</h2>
                 <p>
-                  Selecione um marcador para consultar título, categoria, descrição e fonte.
+                  Clique em um marcador para consultar a ficha e abrir a rota até o local.
                 </p>
               </div>
               <div className="legend" aria-label="Legenda das categorias">
@@ -147,7 +203,10 @@ export default function App() {
               </div>
             </div>
 
-            <MapView registros={registrosVisiveis} />
+            <MapView
+              registros={registrosVisiveis}
+              fontes={base?.fontes ?? {}}
+            />
           </section>
         )}
       </main>
