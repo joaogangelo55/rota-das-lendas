@@ -10,34 +10,37 @@ Data: 15/09/2026
 
 ## Testes funcionais
 
-- [ ] Aplicação inicia sem erro
-- [ ] Mapa Leaflet carrega corretamente
-- [ ] Filtro "Todos" funciona
-- [ ] Filtro "Patrimônios" funciona
-- [ ] Filtro "Lendas" funciona
-- [ ] Ficha de patrimônio abre corretamente
-- [ ] Ficha de lenda publicável abre corretamente
-- [ ] Fontes/referências são exibidas
-- [ ] PH-006 aparece na localização corrigida
-- [ ] Ação "Como chegar" funciona
+- [x] Aplicação inicia sem erro
+- [x] Mapa Leaflet carrega corretamente
+- [x] Filtro "Todos" funciona
+- [x] Filtro "Patrimônios" funciona
+- [x] Filtro "Lendas" funciona
+- [x] Ficha de patrimônio abre corretamente
+- [x] Ficha de lenda publicável abre corretamente
+- [x] Fontes/referências são exibidas
+- [x] PH-006 aparece na localização corrigida
+- [x] Ação "Como chegar" funciona
 
 ## Responsividade
 
-- [ ] 360 px
-- [ ] 768 px
-- [ ] 1366 px
+- [x] 360 px
+- [x] 768 px
+- [x] 1366 px
 
 ## Interface
 
-- [ ] Mapa permanece como elemento central
-- [ ] Textos permanecem legíveis
-- [ ] Filtros continuam acessíveis
-- [ ] Ficha permanece dentro da tela
-- [ ] "Como chegar" permanece acessível
-- [ ] Não foram encontrados erros visuais impeditivos
+- [x] Mapa permanece como elemento central
+- [x] Textos permanecem legíveis
+- [x] Filtros continuam acessíveis
+- [x] Ficha permanece dentro da tela
+- [x] "Como chegar" permanece acessível
+- [x] Não foram encontrados erros visuais impeditivos
 
 ## Resultado
 
-Resultado geral: PENDENTE
+Resultado geral: APROVADO PARA A v0.3.0
 
 Observações:
+- Os testes funcionais previstos para esta versão foram executados sem falha impeditiva.
+- A interface permaneceu utilizável nas larguras de 360 px, 768 px e 1366 px.
+- As lendas sem localização suficientemente validada permanecem sem geometria cartográfica pública.
