@@ -3,10 +3,10 @@
     "projeto": "Rota das Lendas",
     "versao_dados": "2.1.1",
     "data_conversao": "2026-09-05",
-    "base_documental": "Rota_das_Lendas_Caderno_Tecnico_v2.0_VALIDADO.docx",
+    "base_documental": "Rota_das_Lendas_Caderno_Tecnico_v3.0_AUDITORIA_v0.4.0.docx",
     "sistema_referencia_espacial": "WGS84 / EPSG:4326",
     "ordem_coordenadas_geojson": "[longitude, latitude]",
-    "regra_integridade": "Nenhuma coordenada foi inventada. Quando o Caderno v2.0 não publica coordenada decimal segura, latitude/longitude permanecem null.",
+    "regra_integridade": "Nenhuma coordenada é inventada. A representação cartográfica das narrativas deve respeitar o grau de precisão territorial sustentado pelas fontes, distinguindo localização específica, referência territorial e associação ampla.",
     "regra_lendas": "As lendas são tratadas como narrativas literárias/memorialísticas; eventos sobrenaturais não são apresentados como fatos históricos.",
     "contagens": {
       "patrimonios_incluidos": 16,
@@ -18,7 +18,21 @@
     },
     "data_georreferenciamento_final": "2026-09-05",
     "criterio_georreferenciamento": "Identidade + endereço/localização + coordenada sustentados por pelo menos uma fonte/referência validada; confirmação visual não exigida nesta rodada.",
-    "correcao_ph006": "PH-006 atualizado para -4.570617, -37.774423 após conferência do pesquisador no Google Maps em 05/09/2026."
+    "correcao_ph006": "PH-006 atualizado para -4.570617, -37.774423 após conferência do pesquisador no Google Maps em 05/09/2026.",
+    "auditoria_territorial_lendas": {
+      "versao": "v0.4.0",
+      "data": "2026-09-27",
+      "corpus_total": 26,
+      "no_desenvolvimento": 25,
+      "fora_desenvolvimento": [
+        "LD-018"
+      ],
+      "classificacao": {
+        "T1": 2,
+        "T2": 17,
+        "T3": 6
+      }
+    }
   },
   "fontes": {
     "S01": {
@@ -708,18 +722,19 @@
       "tematica_documentada": "assassinato; mortes/aparições de Anahí",
       "localizacao_nome": "Casa de Câmara; cadeia/quarto 7; cais/porto; rio Jaguaribe; carnaval",
       "endereco": null,
-      "latitude": null,
-      "longitude": null,
-      "tipo_geometria": "multipoint",
-      "precisao_espacial": "territorial",
-      "decisao_cartografica": "MULTIPONTO: Casa de Câmara + referência portuária/riverina",
+      "latitude": -4.562544,
+      "longitude": -37.772089,
+      "tipo_geometria": "point",
+      "precisao_espacial": "especifica",
+      "decisao_cartografica": "Usar a Casa de Câmara e Cadeia (mesma âncora do PH-002) como referência específica da narrativa. A ficha deve dizer que o marcador é referência territorial, não comprovação do evento sobrenatural.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T1"
     },
     {
       "id": "LD-002",
@@ -734,14 +749,15 @@
       "longitude": null,
       "tipo_geometria": "area_ref",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "REFERÊNCIA TERRITORIAL: Rio Jaguaribe",
+      "decisao_cartografica": "Representar o Rio Jaguaribe como território de referência, sem marcar como exato um trecho da travessia.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-003",
@@ -754,16 +770,17 @@
       "endereco": null,
       "latitude": null,
       "longitude": null,
-      "tipo_geometria": "no_exact_point",
+      "tipo_geometria": "city_ref",
       "precisao_espacial": "municipal",
-      "decisao_cartografica": "NÃO FIXAR CEMITÉRIO ESPECÍFICO: usar referência funerária genérica somente em ficha",
+      "decisao_cartografica": "Aprovar para referência ampla de Aracati. Não criar ponto no Cemitério São Pedro por associação presumida.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T3"
     },
     {
       "id": "LD-004",
@@ -778,14 +795,15 @@
       "longitude": null,
       "tipo_geometria": "multipoint",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "MULTIPONTO/TERRITORIAL: rio + referências históricas nomeadas",
+      "decisao_cartografica": "Representar rio/porto/Rua Grande como referências. Não criar ponto para o Hotel Central sem identificação cartográfica independente do edifício histórico.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-005",
@@ -800,12 +818,13 @@
       "longitude": null,
       "tipo_geometria": "multipoint",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "MULTIPONTO: Majorlândia + Matriz, sem afirmar ponto exato da aparição",
+      "decisao_cartografica": "Representar Majorlândia e Matriz como referências territoriais; não indicar ponto exato da aparição.",
       "fonte_principal": "S02",
       "fontes_complementares": [],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-006",
@@ -818,16 +837,17 @@
       "endereco": null,
       "latitude": null,
       "longitude": null,
-      "tipo_geometria": "area_ref",
-      "precisao_espacial": "territorial",
-      "decisao_cartografica": "EIXO TERRITORIAL: becos/travessa; sem escolher sobrado arbitrário",
+      "tipo_geometria": "city_ref",
+      "precisao_espacial": "municipal",
+      "decisao_cartografica": "Aprovar a narrativa no mapa por referência ampla de Aracati/área urbana, preservando Beco da Viração e Travessa Cônego na ficha como topônimos documentados.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T3"
     },
     {
       "id": "LD-007",
@@ -842,14 +862,15 @@
       "longitude": null,
       "tipo_geometria": "area_ref",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "EIXO DE RUAS: narrativa linear/territorial",
+      "decisao_cartografica": "Representar o eixo histórico central de ruas, sem associar a narrativa a um imóvel específico.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-008",
@@ -864,14 +885,15 @@
       "longitude": null,
       "tipo_geometria": "multipoint",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "MULTIPONTO: Casa de Câmara + Cemitério São Pedro + rio",
+      "decisao_cartografica": "Representar o conjunto de referências verificáveis; não condensar tudo em um “local exato”.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-009",
@@ -886,14 +908,15 @@
       "longitude": null,
       "tipo_geometria": "point",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "PONTO PRINCIPAL: Cemitério São Pedro; cabaré apenas como referência textual enquanto localização histórica não for necessária",
+      "decisao_cartografica": "Usar o Cemitério São Pedro como referência territorial verificável; manter Cabaré da Albertiza apenas como referência textual.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-010",
@@ -907,15 +930,16 @@
       "latitude": -4.56078,
       "longitude": -37.76892,
       "tipo_geometria": "point",
-      "precisao_espacial": "exata",
-      "decisao_cartografica": "PONTO: Igreja Matriz como âncora narrativa explicitamente documentada",
+      "precisao_espacial": "territorial",
+      "decisao_cartografica": "Corrigir “precisão exata” para territorial. Matriz pode funcionar como âncora associada ao sino; não afirmar que a oficina ou o fenômeno ficavam na Matriz.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-011",
@@ -930,14 +954,15 @@
       "longitude": null,
       "tipo_geometria": "multipoint",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "MULTIPONTO: Matriz + Cemitério São Pedro; área central como contexto",
+      "decisao_cartografica": "Representar Matriz/Cemitério/centro como referências, sem eleger uma coordenada de aparição.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-012",
@@ -952,14 +977,15 @@
       "longitude": null,
       "tipo_geometria": "area_ref",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "EIXO TERRITORIAL: Rua Grande/beco; evitar identificar sobrado sem fonte específica",
+      "decisao_cartografica": "Usar Rua Grande como eixo territorial. Não escolher um sobrado específico sem fonte nominal.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-013",
@@ -974,14 +1000,15 @@
       "longitude": null,
       "tipo_geometria": "city_ref",
       "precisao_espacial": "municipal",
-      "decisao_cartografica": "NÃO REPRESENTAR COMO PONTO EXATO; ficha vinculada à categoria “Aracati/centro urbano”",
+      "decisao_cartografica": "Representar em agrupamento/referência geral de Aracati.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T3"
     },
     {
       "id": "LD-014",
@@ -992,18 +1019,19 @@
       "tematica_documentada": "botija; riqueza escondida",
       "localizacao_nome": "praça/Cruz das Almas; Rio Jaguaribe",
       "endereco": null,
-      "latitude": null,
-      "longitude": null,
-      "tipo_geometria": "multipoint",
-      "precisao_espacial": "territorial",
-      "decisao_cartografica": "MULTIPONTO: Cruz das Almas + referência ao rio",
+      "latitude": -4.570617,
+      "longitude": -37.774423,
+      "tipo_geometria": "point",
+      "precisao_espacial": "especifica",
+      "decisao_cartografica": "Usar Cruz das Almas (PH-006) como âncora específica; o Rio Jaguaribe permanece referência complementar.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T1"
     },
     {
       "id": "LD-015",
@@ -1018,14 +1046,15 @@
       "longitude": null,
       "tipo_geometria": "city_ref",
       "precisao_espacial": "municipal",
-      "decisao_cartografica": "NÃO FIXAR PRÉDIO ESPECÍFICO sem associação nominal adicional; publicar com referência urbana ampla",
+      "decisao_cartografica": "Representar apenas no agrupamento geral de Aracati; não usar o Teatro Francisca Clotilde ou outro edifício por inferência.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T3"
     },
     {
       "id": "LD-016",
@@ -1040,14 +1069,15 @@
       "longitude": null,
       "tipo_geometria": "multipoint",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "REFERÊNCIA TERRITORIAL: Canoa Quebrada + sede municipal",
+      "decisao_cartografica": "Representar Canoa Quebrada e Aracati como referências territoriais, sem ponto exato do episódio.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-017",
@@ -1062,14 +1092,15 @@
       "longitude": null,
       "tipo_geometria": "area_ref",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "REFERÊNCIA TERRITORIAL: Lagoa Nova",
+      "decisao_cartografica": "Usar Lagoa Nova como referência de localidade, não como coordenada exata da botija/aparição.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-018",
@@ -1084,14 +1115,15 @@
       "longitude": null,
       "tipo_geometria": "area_ref",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "FORA DO RECORTE MUNICIPAL PRINCIPAL: catalogar, não publicar na camada Aracati-sede",
+      "decisao_cartografica": "Manter catalogada e documentalmente validada, mas não publicar na camada das 25 narrativas de Aracati.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_nao_mvp",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": null
     },
     {
       "id": "LD-019",
@@ -1106,14 +1138,15 @@
       "longitude": null,
       "tipo_geometria": "area_ref",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "REFERÊNCIA TERRITORIAL: Maloca, desde que a camada aceite localidades do município; sem ponto exato",
+      "decisao_cartografica": "Usar o bairro Maloca como referência territorial; não usar o endereço do equipamento como local do lobisomem.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-020",
@@ -1128,14 +1161,15 @@
       "longitude": null,
       "tipo_geometria": "area_ref",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "REFERÊNCIA TERRITORIAL: Várzea da Matriz",
+      "decisao_cartografica": "Usar Várzea da Matriz como referência territorial, sem ponto exato.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-021",
@@ -1148,16 +1182,17 @@
       "endereco": null,
       "latitude": null,
       "longitude": null,
-      "tipo_geometria": "no_exact_point",
+      "tipo_geometria": "city_ref",
       "precisao_espacial": "municipal",
-      "decisao_cartografica": "NÃO REPRESENTAR COMO PONTO EXATO; espaço doméstico não identificado",
+      "decisao_cartografica": "Representar no agrupamento geral de Aracati.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T3"
     },
     {
       "id": "LD-022",
@@ -1172,14 +1207,15 @@
       "longitude": null,
       "tipo_geometria": "area_ref",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "REFERÊNCIA TERRITORIAL: Várzea da Matriz",
+      "decisao_cartografica": "Usar Várzea da Matriz como referência territorial, sem ponto exato.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-023",
@@ -1194,14 +1230,15 @@
       "longitude": null,
       "tipo_geometria": "multipoint",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "MULTIPONTO/TERRITORIAL: Centro + rio; CERNE somente se identificado em fonte cartográfica",
+      "decisao_cartografica": "Representar Centro + Rio Jaguaribe; manter CERNE como referência textual, sem ponto próprio.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-024",
@@ -1216,14 +1253,15 @@
       "longitude": null,
       "tipo_geometria": "area_ref",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "REFERÊNCIA TERRITORIAL: Centro Histórico",
+      "decisao_cartografica": "Usar Centro Histórico como referência territorial.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-025",
@@ -1238,14 +1276,15 @@
       "longitude": null,
       "tipo_geometria": "area_ref",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "MULTIÁREA/TERRITORIAL: Centro + Várzea Preta",
+      "decisao_cartografica": "Representar Centro + Várzea Preta como referências territoriais, sem ponto exato do ritual.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T2"
     },
     {
       "id": "LD-026",
@@ -1260,14 +1299,15 @@
       "longitude": null,
       "tipo_geometria": "city_ref",
       "precisao_espacial": "municipal",
-      "decisao_cartografica": "NÃO REPRESENTAR COMO PONTO EXATO; vínculo municipal amplo",
+      "decisao_cartografica": "Representar no agrupamento geral de Aracati.",
       "fonte_principal": "S02",
       "fontes_complementares": [
         "S01"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": null,
-      "licenca_imagem": null
+      "licenca_imagem": null,
+      "nivel_representacao": "T3"
     }
   ]
 }
