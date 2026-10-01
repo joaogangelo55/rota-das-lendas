@@ -1,0 +1,514 @@
+{
+  "metadata": {
+    "versao": "1.0",
+    "descricao": "Fonte editorial única para narrativas, textos históricos e imagens da Identidade Cultural.",
+    "regra": "Editar este arquivo e sincronizar posteriormente com dados.json e dados.geojson.",
+    "total_registros": 42
+  },
+  "registros": {
+    "PH-001": {
+      "titulo": "Igreja de Nosso Senhor do Bonfim",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "PH-002": {
+      "titulo": "Casa de Câmara e Cadeia de Aracati",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "PH-003": {
+      "titulo": "Casa/Sobrados associados a Adolfo Caminha",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "PH-004": {
+      "titulo": "EEF Prof. Régis Bernardo / imóvel associado à Confederação do Equador",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "PH-005": {
+      "titulo": "Sobrado do Barão de Aracati / Museu Jaguaribano",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "PH-006": {
+      "titulo": "Cruz das Almas",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "PH-007": {
+      "titulo": "Igreja Matriz de Nossa Senhora do Rosário",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "PH-008": {
+      "titulo": "Igreja de Nossa Senhora do Rosário dos Homens Pretos",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "PH-009": {
+      "titulo": "Igreja Nossa Senhora dos Prazeres",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "PH-010": {
+      "titulo": "Biblioteca Pública Municipal Monsenhor Bruno",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "PH-011": {
+      "titulo": "Fábrica de Tecidos Santa Tereza",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "PH-012": {
+      "titulo": "Teatro Francisca Clotilde",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "PH-013": {
+      "titulo": "Casa Ponciano",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "PH-014": {
+      "titulo": "Mercado Público (Mercado Velho)",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "PH-015": {
+      "titulo": "Oratório/Capela do Bom Jesus dos Navegantes",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "PH-016": {
+      "titulo": "Espaço das Artes (sobrado histórico)",
+      "categoria": "patrimonio",
+      "texto_historico": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-001": {
+      "titulo": "O Baile de Carnaval",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-002": {
+      "titulo": "O Clarinete da Orquestra",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-003": {
+      "titulo": "O Rosário do Mirinho",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-004": {
+      "titulo": "No Tempo dos Pontões",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-005": {
+      "titulo": "As Lavadeiras das Pedrinhas",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-006": {
+      "titulo": "O Sobrado das Corujas",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-007": {
+      "titulo": "A Morte da Escrava",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-008": {
+      "titulo": "O Perfume do Sonho",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-009": {
+      "titulo": "O Cortejo",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-010": {
+      "titulo": "Mestre Romeiro",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-011": {
+      "titulo": "O Passeio da Moça Loura",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-012": {
+      "titulo": "O Beco do Barão",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-013": {
+      "titulo": "O Rosto do Baú",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-014": {
+      "titulo": "A Botija da Cruz das Almas",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-015": {
+      "titulo": "A Moça do Castelo (Rigolleto)",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-016": {
+      "titulo": "O Lobisomem da Várzea da Matriz",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-017": {
+      "titulo": "A Botija da Lagoa Nova",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-018": {
+      "titulo": "Assombração",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-019": {
+      "titulo": "Sufraia",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-020": {
+      "titulo": "O Castigo da Oração",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-021": {
+      "titulo": "O Galo Despertador",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-022": {
+      "titulo": "Velho Cabeleira",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-023": {
+      "titulo": "O Garupeiro",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-024": {
+      "titulo": "O Ofício",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-025": {
+      "titulo": "Oração do Soldado 33",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    },
+    "LD-026": {
+      "titulo": "O Choro do Bebê",
+      "categoria": "lenda",
+      "narrativa": null,
+      "imagem": {
+        "src": null,
+        "alt": null,
+        "credito": null,
+        "fonte": null,
+        "licenca": null
+      }
+    }
+  }
+}

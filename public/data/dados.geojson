@@ -19,6 +19,19 @@
       "T2": 17,
       "T3": 6,
       "fora_desenvolvimento": 1
+    },
+    "modelo_conteudo_identidade": {
+      "versao": "1.0",
+      "campo_lendas": "narrativa",
+      "campo_patrimonios": "texto_historico",
+      "campos_imagem": [
+        "src",
+        "alt",
+        "credito",
+        "fonte",
+        "licenca"
+      ],
+      "regra_pendencia": "Valor null indica conteúdo ainda não validado/preenchido. A descrição documental permanece como fallback até a validação do conteúdo de exibição."
     }
   },
   "fontes": {
@@ -187,9 +200,15 @@
           "S12"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
-        "geometria_disponivel": true
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -226,9 +245,15 @@
         "fonte_principal": "S13",
         "fontes_complementares": [],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
-        "geometria_disponivel": true
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -266,15 +291,21 @@
           "S06"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "fonte_georreferenciamento": "Google Maps",
         "referencia_georreferenciamento": "Place ID ChIJvYT0s3KzuQcR0_HCm7CkzO4",
         "metodo_georreferenciamento": "trilateracao_geodesica_do_mesmo_pin_google_maps",
         "precisao_estimada_m": 3,
         "observacao_georreferenciamento": "Identidade e endereço associados ao mesmo Place ID do Google Maps. Par numérico obtido por trilateração geodésica a partir de retornos de distância do mesmo pin, sem confirmação visual.",
         "data_georreferenciamento": "2026-09-05",
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -312,15 +343,21 @@
           "S08"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "fonte_georreferenciamento": "Escolas no Brasil / cadastro público da unidade",
         "referencia_georreferenciamento": "Registro da EEF Prof. Régis Bernardo de Souza",
         "metodo_georreferenciamento": "coordenada_publicada_diretamente",
         "precisao_estimada_m": null,
         "observacao_georreferenciamento": "A fonte associa diretamente nome da escola, endereço e latitude/longitude.",
         "data_georreferenciamento": "2026-09-05",
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -359,9 +396,15 @@
           "S15"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
-        "geometria_disponivel": true
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -399,15 +442,21 @@
           "S10"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "fonte_georreferenciamento": "Google Maps — Monumento Cruz das Almas",
         "referencia_georreferenciamento": "Coordenadas conferidas pelo pesquisador no Google Maps: -4.570617, -37.774423",
         "metodo_georreferenciamento": "coordenada_publicada_diretamente",
         "precisao_estimada_m": null,
         "observacao_georreferenciamento": "Correção da posição após teste manual das 16 fichas patrimoniais; o marcador anterior estava deslocado.",
         "data_georreferenciamento": "2026-09-05",
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -446,9 +495,15 @@
           "S04"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
-        "geometria_disponivel": true
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -487,9 +542,15 @@
           "S17"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
-        "geometria_disponivel": true
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -528,9 +589,15 @@
           "S19"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
-        "geometria_disponivel": true
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -568,15 +635,21 @@
           "S21"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "fonte_georreferenciamento": "Google Maps",
         "referencia_georreferenciamento": "Place ID ChIJX6gQPgCzuQcRqz7XWa1cHdk",
         "metodo_georreferenciamento": "trilateracao_geodesica_do_mesmo_pin_google_maps",
         "precisao_estimada_m": 3,
         "observacao_georreferenciamento": "Identidade e endereço associados ao mesmo Place ID do Google Maps. Par numérico obtido por trilateração geodésica a partir de retornos de distância do mesmo pin, sem confirmação visual.",
         "data_georreferenciamento": "2026-09-05",
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -615,8 +688,13 @@
           "S23"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "fonte_georreferenciamento": "Relatório técnico arqueológico / IPHAN",
         "referencia_georreferenciamento": "Fábrica Santa Tereza: UTM zona 24M, E=636541,797, N=9495766,226",
         "metodo_georreferenciamento": "conversao_utm_sad69_zona24s_para_wgs84",
@@ -628,7 +706,8 @@
         },
         "observacao_georreferenciamento": "O relatório técnico fornece a coordenada UTM do ponto de referência da Fábrica Santa Tereza. A conversão para WGS84 foi realizada para uso em GeoJSON.",
         "data_georreferenciamento": "2026-09-05",
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -667,15 +746,21 @@
           "S25"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "fonte_georreferenciamento": "Google Maps",
         "referencia_georreferenciamento": "Place ID ChIJ7QH2XPmyuQcROX6VFm2Wnps",
         "metodo_georreferenciamento": "trilateracao_geodesica_do_mesmo_pin_google_maps",
         "precisao_estimada_m": 3,
         "observacao_georreferenciamento": "Identidade e endereço associados ao mesmo Place ID do Google Maps. Par numérico obtido por trilateração geodésica a partir de retornos de distância do mesmo pin, sem confirmação visual.",
         "data_georreferenciamento": "2026-09-05",
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -713,15 +798,21 @@
           "S23"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "fonte_georreferenciamento": "Google Maps",
         "referencia_georreferenciamento": "Place ID ChIJiXDxo_yyuQcRNgik8wwIWSs",
         "metodo_georreferenciamento": "trilateracao_geodesica_do_mesmo_pin_google_maps",
         "precisao_estimada_m": 3,
         "observacao_georreferenciamento": "O Google Maps identifica o estabelecimento como Mercearia Ponciano no nº 258. Par numérico obtido por trilateração geodésica do mesmo pin.",
         "data_georreferenciamento": "2026-09-05",
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -761,9 +852,15 @@
           "S23"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
-        "geometria_disponivel": true
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -801,9 +898,15 @@
           "S23"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
-        "geometria_disponivel": true
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -841,15 +944,21 @@
           "S30"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "fonte_georreferenciamento": "Google Maps",
         "referencia_georreferenciamento": "Place ID ChIJtTxYu8KzuQcRxaQ7y8HOmIA",
         "metodo_georreferenciamento": "trilateracao_geodesica_do_mesmo_pin_google_maps",
         "precisao_estimada_m": 3,
         "observacao_georreferenciamento": "Identidade e endereço associados ao mesmo Place ID do Google Maps. Par numérico obtido por trilateração geodésica a partir de retornos de distância do mesmo pin, sem confirmação visual.",
         "data_georreferenciamento": "2026-09-05",
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "texto_historico": null
       }
     },
     {
@@ -881,8 +990,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T1",
         "ponto_referencia": {
           "nome": "Casa de Câmara e Cadeia de Aracati",
@@ -892,7 +1006,8 @@
         "fontes_ponto_referencia": [
           "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -924,8 +1039,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Casa de Câmara e Cadeia — referência próxima ao Rio Jaguaribe no núcleo histórico",
@@ -936,7 +1056,8 @@
           "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg",
           "https://www.scielo.br/j/elbc/a/fG8NmmPwy8gvfkQpNtRNc6j/?lang=pt"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -968,8 +1089,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T3",
         "ponto_referencia": {
           "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
@@ -979,7 +1105,8 @@
         "fontes_ponto_referencia": [
           "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1011,8 +1138,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Rua Grande (Rua Coronel Alexanzito) — trecho central",
@@ -1023,7 +1155,8 @@
           "https://commons.wikimedia.org/wiki/File%3ARua_Grande_02.jpg",
           "https://www.scielo.br/j/elbc/a/fG8NmmPwy8gvfkQpNtRNc6j/?lang=pt"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1053,8 +1186,13 @@
         "fonte_principal": "S02",
         "fontes_complementares": [],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Igreja Matriz de Nossa Senhora do Rosário",
@@ -1064,7 +1202,8 @@
         "fontes_ponto_referencia": [
           "https://mapcarta.com/pt/W643164090"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1096,8 +1235,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T3",
         "ponto_referencia": {
           "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
@@ -1108,7 +1252,8 @@
           "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg",
           "https://aracati.net/v3/resumo-da-evolucao-urbana/"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1140,8 +1285,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Rua Grande / Rua Coronel Alexanzito — trecho central",
@@ -1151,7 +1301,8 @@
         "fontes_ponto_referencia": [
           "https://commons.wikimedia.org/wiki/File%3ARua_Grande_02.jpg"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1183,8 +1334,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Casa de Câmara e Cadeia de Aracati",
@@ -1194,7 +1350,8 @@
         "fontes_ponto_referencia": [
           "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1226,8 +1383,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Rua São Pedro — referência junto ao Cemitério Municipal São Pedro",
@@ -1238,7 +1400,8 @@
           "https://www.waze.com/pt-BR/live-map/directions/cemiterio-municipal-sao-pedro-r.-sao-pedro-aracati?to=place.w.211158746.2111784073.2178596",
           "https://www.qualocep.com/busca-cep/62800256/"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1270,8 +1433,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Igreja Matriz de Nossa Senhora do Rosário",
@@ -1281,7 +1449,8 @@
         "fontes_ponto_referencia": [
           "https://mapcarta.com/pt/W643164090"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1313,8 +1482,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Igreja Matriz de Nossa Senhora do Rosário",
@@ -1324,7 +1498,8 @@
         "fontes_ponto_referencia": [
           "https://mapcarta.com/pt/W643164090"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1356,8 +1531,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Instituto do Museu Jaguaribano / Beco do Barão",
@@ -1368,7 +1548,8 @@
           "https://visite.museus.gov.br/instituicoes/instituto-do-museu-jaguaribano/",
           "https://patrimonioparatodosaracati.wordpress.com/2010/12/12/o-beco-do-barao-e-a-lenda-dos-casais-sumidos/"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1400,8 +1581,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T3",
         "ponto_referencia": {
           "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
@@ -1411,7 +1597,8 @@
         "fontes_ponto_referencia": [
           "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1443,8 +1630,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T1",
         "ponto_referencia": {
           "nome": "Praça Cruz das Almas",
@@ -1454,7 +1646,8 @@
         "fontes_ponto_referencia": [
           "https://aracati.ce.gov.br/informa/78/prefeitura-do-aracati-reinaugura-a-pra-a-cruz-das-"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1486,8 +1679,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T3",
         "ponto_referencia": {
           "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
@@ -1497,7 +1695,8 @@
         "fontes_ponto_referencia": [
           "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1529,8 +1728,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Símbolo da Lua e da Estrela — Canoa Quebrada",
@@ -1540,7 +1744,8 @@
         "fontes_ponto_referencia": [
           "https://mapcarta.com/pt/N4315073056"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1572,8 +1777,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Lagoa Nova — referência territorial publicada pelo SGB",
@@ -1583,7 +1793,8 @@
         "fontes_ponto_referencia": [
           "https://rigeo.sgb.gov.br/bitstream/doc/8709/1/Avaliacao_Jaguaribe.pdf"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1609,12 +1820,18 @@
           "S01"
         ],
         "status_publicacao": "validado_nao_mvp",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": null,
         "ponto_referencia": null,
         "fontes_ponto_referencia": [],
-        "geometria_disponivel": false
+        "geometria_disponivel": false,
+        "narrativa": null
       }
     },
     {
@@ -1646,8 +1863,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Rua dos Franceses / Centro Vida — referência para a região da Maloca",
@@ -1658,7 +1880,8 @@
           "https://aracati.ce.gov.br/informa/640/centro-vida-vai-promover-inclus-o-social-por-meio-",
           "https://www.qualocep.com/busca-cep/62800604/"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1690,8 +1913,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Rua Herisberto/Heriberto Cavalcante Porto — UBS Várzea da Matriz",
@@ -1702,7 +1930,8 @@
           "https://aracati.ce.gov.br/unidadesaude.php?id=16",
           "https://www.qualocep.com/busca-cep/62800420/"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1734,8 +1963,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T3",
         "ponto_referencia": {
           "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
@@ -1745,7 +1979,8 @@
         "fontes_ponto_referencia": [
           "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1777,8 +2012,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Rua Herisberto/Heriberto Cavalcante Porto — UBS Várzea da Matriz",
@@ -1789,7 +2029,8 @@
           "https://aracati.ce.gov.br/unidadesaude.php?id=16",
           "https://www.qualocep.com/busca-cep/62800420/"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1821,8 +2062,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Casa de Câmara e Cadeia — referência do centro próximo ao eixo do Rio Jaguaribe",
@@ -1832,7 +2078,8 @@
         "fontes_ponto_referencia": [
           "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1864,8 +2111,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Rua Grande / Rua Coronel Alexanzito — trecho central",
@@ -1875,7 +2127,8 @@
         "fontes_ponto_referencia": [
           "https://commons.wikimedia.org/wiki/File%3ARua_Grande_02.jpg"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1907,8 +2160,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T2",
         "ponto_referencia": {
           "nome": "Vila Cabreiro — referência próxima ao Sítio Várzea Preta",
@@ -1919,7 +2177,8 @@
           "https://iquama.aracati.ce.gov.br/publicacaoambiental/3122",
           "https://mapcarta.com/pt/19154710"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     },
     {
@@ -1951,8 +2210,13 @@
           "S01"
         ],
         "status_publicacao": "validado_incluir",
-        "imagem": null,
-        "licenca_imagem": null,
+        "imagem": {
+          "src": null,
+          "alt": null,
+          "credito": null,
+          "fonte": null,
+          "licenca": null
+        },
         "nivel_representacao": "T3",
         "ponto_referencia": {
           "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
@@ -1962,7 +2226,8 @@
         "fontes_ponto_referencia": [
           "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
         ],
-        "geometria_disponivel": true
+        "geometria_disponivel": true,
+        "narrativa": null
       }
     }
   ]

@@ -1,0 +1,287 @@
+.map-view-shell {
+  position: relative;
+}
+
+.map-record-list {
+  position: absolute;
+
+  top: 1rem;
+  right: 1rem;
+
+  z-index: 700;
+
+  width:
+    min(
+      350px,
+      calc(100% - 2rem)
+    );
+
+  max-height:
+    calc(100% - 2rem);
+
+  overflow-y:
+    auto;
+
+  padding:
+    0.35rem;
+
+  border:
+    1px solid
+    rgba(
+      207,
+      217,
+      228,
+      0.92
+    );
+
+  border-radius:
+    0.95rem;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.95
+    );
+
+  box-shadow:
+    0 14px 34px
+    rgba(
+      15,
+      33,
+      54,
+      0.18
+    );
+
+  backdrop-filter:
+    blur(8px);
+
+  scrollbar-width:
+    thin;
+
+  scrollbar-color:
+    #b5c0ce
+    transparent;
+}
+
+.map-record-list::-webkit-scrollbar {
+  width:
+    8px;
+}
+
+.map-record-list::-webkit-scrollbar-thumb {
+  border-radius:
+    999px;
+
+  background:
+    #b5c0ce;
+}
+
+.map-record-item {
+  width:
+    100%;
+
+  min-height:
+    3.15rem;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    space-between;
+
+  gap:
+    0.75rem;
+
+  padding:
+    0.58rem
+    0.65rem;
+
+  border:
+    0;
+
+  border-radius:
+    0.7rem;
+
+  background:
+    transparent;
+
+  color:
+    var(--ink);
+
+  text-align:
+    left;
+
+  cursor:
+    pointer;
+
+  transition:
+    background
+      150ms
+      ease,
+    box-shadow
+      150ms
+      ease,
+    transform
+      150ms
+      ease;
+}
+
+.map-record-item
++
+.map-record-item {
+  margin-top:
+    0.12rem;
+}
+
+.map-record-item:hover {
+  background:
+    #f2f5f8;
+}
+
+.map-record-item:active {
+  transform:
+    translateY(1px);
+}
+
+.map-record-item:focus-visible {
+  outline:
+    2px solid
+    #365f7a;
+
+  outline-offset:
+    -2px;
+}
+
+.map-record-item.is-active {
+  background:
+    #eaf0f6;
+
+  box-shadow:
+    inset
+    0 0 0 1px
+    #cbd7e3;
+}
+
+.map-record-item.is-active
+.map-record-title {
+  color:
+    #102944;
+}
+
+.map-record-title {
+  min-width:
+    0;
+
+  flex:
+    1 1 auto;
+
+  overflow:
+    hidden;
+
+  color:
+    #27354a;
+
+  font-size:
+    0.8rem;
+
+  font-weight:
+    800;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+}
+
+.map-record-meta {
+  flex:
+    0 0 auto;
+
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  gap:
+    0.38rem;
+}
+
+.map-record-list
+.popup-chip {
+  min-height:
+    1.4rem;
+
+  padding:
+    0.2rem
+    0.45rem;
+
+  font-size:
+    0.61rem;
+}
+
+.map-record-list
+.popup-id {
+  font-size:
+    0.64rem;
+}
+
+@media
+(max-width: 768px) {
+
+  .map-record-list {
+    top:
+      0.75rem;
+
+    right:
+      0.75rem;
+
+    width:
+      min(
+        310px,
+        calc(
+          100% - 1.5rem
+        )
+      );
+
+    max-height:
+      46%;
+  }
+}
+
+@media
+(max-width: 480px) {
+
+  .map-record-list {
+    width:
+      calc(
+        100% - 1.5rem
+      );
+
+    max-height:
+      40%;
+  }
+
+  .map-record-item {
+    min-height:
+      3rem;
+
+    gap:
+      0.55rem;
+
+    padding:
+      0.52rem
+      0.55rem;
+  }
+
+  .map-record-title {
+    font-size:
+      0.76rem;
+  }
+}
