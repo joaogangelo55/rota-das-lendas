@@ -9,7 +9,17 @@
     "data_georreferenciamento_final": "2026-09-05",
     "georreferenciamento_patrimonial": "16/16 patrimônios com geometria Point",
     "criterio_georreferenciamento": "Identidade + endereço/localização + coordenada sustentados por pelo menos uma fonte/referência validada; confirmação visual não exigida.",
-    "correcao_ph006": "PH-006 atualizado para -4.570617, -37.774423 após conferência do pesquisador no Google Maps em 05/09/2026."
+    "correcao_ph006": "PH-006 atualizado para -4.570617, -37.774423 após conferência do pesquisador no Google Maps em 05/09/2026.",
+    "data_sincronizacao_geojson_v040": "2026-09-30",
+    "ordem_coordenadas_geojson": "[longitude, latitude]",
+    "regra_integridade_lendas_v040": "Point cartográfico não equivale automaticamente a localização exata. T1 representa local associado específico; T2, ponto de referência territorial; T3, referência geral. LD-018 permanece catalogada fora da camada publicável.",
+    "territorializacao_lendas_v040": "25/25 lendas do desenvolvimento possuem Point; LD-018 permanece com geometry=null e status validado_nao_mvp.",
+    "classificacao_lendas_v040": {
+      "T1": 2,
+      "T2": 17,
+      "T3": 6,
+      "fora_desenvolvimento": 1
+    }
   },
   "fontes": {
     "S01": {
@@ -160,6 +170,8 @@
         "descricao": "Arquitetura religiosa; séc. XVIII. Evidência principal: restauração documentada pelo IPHAN; bem do ambiente histórico de Aracati.",
         "localizacao_nome": "Travessa Senhor do Bonfim / Farias Brito",
         "endereco": "Travessa Senhor do Bonfim, Farias Brito, Aracati-CE",
+        "latitude": -4.568264,
+        "longitude": -37.773822,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -177,8 +189,6 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.568264,
-        "longitude": -37.773822,
         "geometria_disponivel": true
       }
     },
@@ -200,6 +210,8 @@
         "descricao": "Arquitetura civil pública; administração/justiça. Evidência principal: tombamento federal individual; processo 0879-T-73.",
         "localizacao_nome": "Rua Liberato Barroso, esquina Praça da Independência",
         "endereco": "Rua Liberato Barroso, esquina com a Praça da Independência, Aracati-CE",
+        "latitude": -4.562544,
+        "longitude": -37.772089,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -216,8 +228,6 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.562544,
-        "longitude": -37.772089,
         "geometria_disponivel": true
       }
     },
@@ -239,6 +249,8 @@
         "descricao": "Memória literária; arquitetura civil. Evidência principal: MPCE confirma local de nascimento/infância; inserção no centro histórico.",
         "localizacao_nome": "Av. Cel. Alexanzito, Centro Histórico",
         "endereco": "Av. Coronel Alexanzito, 974, Farias Brito, Aracati-CE",
+        "latitude": -4.567128,
+        "longitude": -37.773761,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -256,15 +268,13 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.567128,
-        "longitude": -37.773761,
-        "geometria_disponivel": true,
         "fonte_georreferenciamento": "Google Maps",
         "referencia_georreferenciamento": "Place ID ChIJvYT0s3KzuQcR0_HCm7CkzO4",
         "metodo_georreferenciamento": "trilateracao_geodesica_do_mesmo_pin_google_maps",
         "precisao_estimada_m": 3,
         "observacao_georreferenciamento": "Identidade e endereço associados ao mesmo Place ID do Google Maps. Par numérico obtido por trilateração geodésica a partir de retornos de distância do mesmo pin, sem confirmação visual.",
-        "data_georreferenciamento": "2026-09-05"
+        "data_georreferenciamento": "2026-09-05",
+        "geometria_disponivel": true
       }
     },
     {
@@ -285,6 +295,8 @@
         "descricao": "Memória política; arquitetura civil. Evidência principal: endereço oficial + associação histórica em pesquisa acadêmica.",
         "localizacao_nome": "Av. Cel. Alexanzito, 520, Centro",
         "endereco": "Av. Coronel Alexanzito, 520, Centro, Aracati-CE",
+        "latitude": -4.563195552,
+        "longitude": -37.77220963,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -302,15 +314,13 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.563195552,
-        "longitude": -37.77220963,
-        "geometria_disponivel": true,
         "fonte_georreferenciamento": "Escolas no Brasil / cadastro público da unidade",
         "referencia_georreferenciamento": "Registro da EEF Prof. Régis Bernardo de Souza",
         "metodo_georreferenciamento": "coordenada_publicada_diretamente",
         "precisao_estimada_m": null,
         "observacao_georreferenciamento": "A fonte associa diretamente nome da escola, endereço e latitude/longitude.",
-        "data_georreferenciamento": "2026-09-05"
+        "data_georreferenciamento": "2026-09-05",
+        "geometria_disponivel": true
       }
     },
     {
@@ -331,6 +341,8 @@
         "descricao": "Arquitetura civil; museu/memória. Evidência principal: museu registrado; bem histórico e equipamento de memória.",
         "localizacao_nome": "Rua Cel. Alexanzito, 743, Centro",
         "endereco": "Rua Coronel Alexanzito, 743, Centro, Aracati-CE",
+        "latitude": -4.56496,
+        "longitude": -37.77284,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -349,8 +361,6 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.56496,
-        "longitude": -37.77284,
         "geometria_disponivel": true
       }
     },
@@ -372,6 +382,8 @@
         "descricao": "Monumento; memória religiosa e urbana. Evidência principal: sítio vinculado à implantação da vila; reconhecimento em rota estadual religiosa.",
         "localizacao_nome": "Monumento Cruz das Almas, Farias Brito, Aracati-CE",
         "endereco": "Rua José de Alencar, Farias Brito, Aracati-CE, 62800-000",
+        "latitude": -4.570617,
+        "longitude": -37.774423,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -389,15 +401,13 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.570617,
-        "longitude": -37.774423,
-        "geometria_disponivel": true,
         "fonte_georreferenciamento": "Google Maps — Monumento Cruz das Almas",
         "referencia_georreferenciamento": "Coordenadas conferidas pelo pesquisador no Google Maps: -4.570617, -37.774423",
         "metodo_georreferenciamento": "coordenada_publicada_diretamente",
         "precisao_estimada_m": null,
         "observacao_georreferenciamento": "Correção da posição após teste manual das 16 fichas patrimoniais; o marcador anterior estava deslocado.",
-        "data_georreferenciamento": "2026-09-05"
+        "data_georreferenciamento": "2026-09-05",
+        "geometria_disponivel": true
       }
     },
     {
@@ -418,6 +428,8 @@
         "descricao": "Arquitetura religiosa; arte sacra. Evidência principal: tombamento federal individual em 24/01/1957, proc. 0550-T-56.",
         "localizacao_nome": "Rua Dragão do Mar, Centro",
         "endereco": "Rua Dragão do Mar, Centro, Aracati-CE",
+        "latitude": -4.56078,
+        "longitude": -37.76892,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -436,8 +448,6 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.56078,
-        "longitude": -37.76892,
         "geometria_disponivel": true
       }
     },
@@ -459,6 +469,8 @@
         "descricao": "Arquitetura religiosa; memória afro-brasileira. Evidência principal: reconhecida e restaurada pelo município; integrante do conjunto histórico.",
         "localizacao_nome": "Centro Histórico de Aracati",
         "endereco": null,
+        "latitude": -4.566617,
+        "longitude": -37.771639,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -477,8 +489,6 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.566617,
-        "longitude": -37.771639,
         "geometria_disponivel": true
       }
     },
@@ -500,6 +510,8 @@
         "descricao": "Arquitetura religiosa; Irmandade dos Homens Pardos Livres. Evidência principal: descrição institucional + inserção no conjunto histórico.",
         "localizacao_nome": "Centro Histórico de Aracati",
         "endereco": null,
+        "latitude": -4.567998,
+        "longitude": -37.772363,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -518,8 +530,6 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.567998,
-        "longitude": -37.772363,
         "geometria_disponivel": true
       }
     },
@@ -541,6 +551,8 @@
         "descricao": "Equipamento cultural em casarão histórico. Evidência principal: MinC e Prefeitura confirmam equipamento; estudos do sítio histórico registram o prédio.",
         "localizacao_nome": "Rua/Av. Cel. Alexanzito, Centro",
         "endereco": "Av. Coronel Alexanzito, 984, Centro, Aracati-CE",
+        "latitude": -4.56719,
+        "longitude": -37.773703,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -558,15 +570,13 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.56719,
-        "longitude": -37.773703,
-        "geometria_disponivel": true,
         "fonte_georreferenciamento": "Google Maps",
         "referencia_georreferenciamento": "Place ID ChIJX6gQPgCzuQcRqz7XWa1cHdk",
         "metodo_georreferenciamento": "trilateracao_geodesica_do_mesmo_pin_google_maps",
         "precisao_estimada_m": 3,
         "observacao_georreferenciamento": "Identidade e endereço associados ao mesmo Place ID do Google Maps. Par numérico obtido por trilateração geodésica a partir de retornos de distância do mesmo pin, sem confirmação visual.",
-        "data_georreferenciamento": "2026-09-05"
+        "data_georreferenciamento": "2026-09-05",
+        "geometria_disponivel": true
       }
     },
     {
@@ -587,6 +597,8 @@
         "descricao": "Patrimônio industrial e memória do trabalho. Evidência principal: Roteiro municipal + estudo acadêmico do sítio histórico + rota acadêmica de paisagens culturais.",
         "localizacao_nome": "núcleo histórico de Aracati",
         "endereco": "Rua Dragão do Mar, Aracati-CE",
+        "latitude": -4.561177,
+        "longitude": -37.769504,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -605,9 +617,6 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.561177,
-        "longitude": -37.769504,
-        "geometria_disponivel": true,
         "fonte_georreferenciamento": "Relatório técnico arqueológico / IPHAN",
         "referencia_georreferenciamento": "Fábrica Santa Tereza: UTM zona 24M, E=636541,797, N=9495766,226",
         "metodo_georreferenciamento": "conversao_utm_sad69_zona24s_para_wgs84",
@@ -618,7 +627,8 @@
           "norte_m": 9495766.226
         },
         "observacao_georreferenciamento": "O relatório técnico fornece a coordenada UTM do ponto de referência da Fábrica Santa Tereza. A conversão para WGS84 foi realizada para uso em GeoJSON.",
-        "data_georreferenciamento": "2026-09-05"
+        "data_georreferenciamento": "2026-09-05",
+        "geometria_disponivel": true
       }
     },
     {
@@ -639,6 +649,8 @@
         "descricao": "Arquitetura/cultura; teatro e cineteatro. Evidência principal: equipamento público; contrato do IPHAN para restauro e pesquisa arqueológica.",
         "localizacao_nome": "Av. Cel. Alexanzito, 697, Centro",
         "endereco": "Av. Coronel Alexanzito, 697, Centro, Aracati-CE",
+        "latitude": -4.564662,
+        "longitude": -37.772608,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -657,15 +669,13 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.564662,
-        "longitude": -37.772608,
-        "geometria_disponivel": true,
         "fonte_georreferenciamento": "Google Maps",
         "referencia_georreferenciamento": "Place ID ChIJ7QH2XPmyuQcROX6VFm2Wnps",
         "metodo_georreferenciamento": "trilateracao_geodesica_do_mesmo_pin_google_maps",
         "precisao_estimada_m": 3,
         "observacao_georreferenciamento": "Identidade e endereço associados ao mesmo Place ID do Google Maps. Par numérico obtido por trilateração geodésica a partir de retornos de distância do mesmo pin, sem confirmação visual.",
-        "data_georreferenciamento": "2026-09-05"
+        "data_georreferenciamento": "2026-09-05",
+        "geometria_disponivel": true
       }
     },
     {
@@ -686,6 +696,8 @@
         "descricao": "Comércio tradicional; memória de sociabilidade. Evidência principal: registrada no Roteiro municipal e em tese da UFC sobre paisagens culturais urbanas.",
         "localizacao_nome": "Centro Histórico de Aracati",
         "endereco": "Av. Coronel Alexanzito, 258, Centro, Aracati-CE",
+        "latitude": -4.560889,
+        "longitude": -37.771202,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -703,15 +715,13 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.560889,
-        "longitude": -37.771202,
-        "geometria_disponivel": true,
         "fonte_georreferenciamento": "Google Maps",
         "referencia_georreferenciamento": "Place ID ChIJiXDxo_yyuQcRNgik8wwIWSs",
         "metodo_georreferenciamento": "trilateracao_geodesica_do_mesmo_pin_google_maps",
         "precisao_estimada_m": 3,
         "observacao_georreferenciamento": "O Google Maps identifica o estabelecimento como Mercearia Ponciano no nº 258. Par numérico obtido por trilateração geodésica do mesmo pin.",
-        "data_georreferenciamento": "2026-09-05"
+        "data_georreferenciamento": "2026-09-05",
+        "geometria_disponivel": true
       }
     },
     {
@@ -732,6 +742,8 @@
         "descricao": "Mercado histórico; abastecimento e sociabilidade. Evidência principal: fonte municipal + estudos acadêmicos do sítio/rota cultural.",
         "localizacao_nome": "Centro Histórico de Aracati",
         "endereco": null,
+        "latitude": -4.564335,
+        "longitude": -37.770845,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -751,8 +763,6 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.564335,
-        "longitude": -37.770845,
         "geometria_disponivel": true
       }
     },
@@ -774,6 +784,8 @@
         "descricao": "Religiosidade ligada a pescadores/navegantes. Evidência principal: fonte municipal e rota acadêmica; evitar fixar data original quando fontes divergem.",
         "localizacao_nome": "Centro Histórico de Aracati",
         "endereco": null,
+        "latitude": -4.560944,
+        "longitude": -37.770161,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -791,8 +803,6 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.560944,
-        "longitude": -37.770161,
         "geometria_disponivel": true
       }
     },
@@ -814,6 +824,8 @@
         "descricao": "Equipamento cultural contemporâneo em edificação histórica. Evidência principal: Roteiro municipal + registros administrativos atuais confirmam o equipamento e o sobrado.",
         "localizacao_nome": "Av. Cel. Alexanzito, Centro",
         "endereco": "Av. Coronel Alexanzito, 757, Centro, Aracati-CE",
+        "latitude": -4.565137,
+        "longitude": -37.772906,
         "tipo_geometria": "point",
         "precisao_espacial": "exata",
         "criterios": [
@@ -831,21 +843,25 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.565137,
-        "longitude": -37.772906,
-        "geometria_disponivel": true,
         "fonte_georreferenciamento": "Google Maps",
         "referencia_georreferenciamento": "Place ID ChIJtTxYu8KzuQcRxaQ7y8HOmIA",
         "metodo_georreferenciamento": "trilateracao_geodesica_do_mesmo_pin_google_maps",
         "precisao_estimada_m": 3,
         "observacao_georreferenciamento": "Identidade e endereço associados ao mesmo Place ID do Google Maps. Par numérico obtido por trilateração geodésica a partir de retornos de distância do mesmo pin, sem confirmação visual.",
-        "data_georreferenciamento": "2026-09-05"
+        "data_georreferenciamento": "2026-09-05",
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-001",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.772089,
+          -4.562544
+        ]
+      },
       "properties": {
         "id": "LD-001",
         "titulo": "O Baile de Carnaval",
@@ -855,9 +871,11 @@
         "tematica_documentada": "assassinato; mortes/aparições de Anahí",
         "localizacao_nome": "Casa de Câmara; cadeia/quarto 7; cais/porto; rio Jaguaribe; carnaval",
         "endereco": null,
-        "tipo_geometria": "multipoint",
-        "precisao_espacial": "territorial",
-        "decisao_cartografica": "MULTIPONTO: Casa de Câmara + referência portuária/riverina",
+        "latitude": -4.562544,
+        "longitude": -37.772089,
+        "tipo_geometria": "point",
+        "precisao_espacial": "especifica",
+        "decisao_cartografica": "Usar a Casa de Câmara e Cadeia (mesma âncora do PH-002) como referência específica da narrativa. A ficha deve dizer que o marcador é referência territorial, não comprovação do evento sobrenatural.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -865,15 +883,28 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T1",
+        "ponto_referencia": {
+          "nome": "Casa de Câmara e Cadeia de Aracati",
+          "tipo": "associado",
+          "observacao": "A Casa de Câmara é explicitamente associada ao conto e possui coordenada verificável. O Point representa o local associado, sem afirmar a ocorrência factual do episódio narrado."
+        },
+        "fontes_ponto_referencia": [
+          "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-002",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.772089,
+          -4.562544
+        ]
+      },
       "properties": {
         "id": "LD-002",
         "titulo": "O Clarinete da Orquestra",
@@ -883,9 +914,11 @@
         "tematica_documentada": "morte no rio; música; Antonino",
         "localizacao_nome": "Rio Jaguaribe; conjunto do mestre Cazuza; música",
         "endereco": null,
-        "tipo_geometria": "area_ref",
+        "latitude": -4.562544,
+        "longitude": -37.772089,
+        "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "REFERÊNCIA TERRITORIAL: Rio Jaguaribe",
+        "decisao_cartografica": "Representar o Rio Jaguaribe como território de referência, sem marcar como exato um trecho da travessia.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -893,15 +926,29 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Casa de Câmara e Cadeia — referência próxima ao Rio Jaguaribe no núcleo histórico",
+          "tipo": "proximo",
+          "observacao": "A fonte associa o conto ao Rio Jaguaribe, mas não determina um ponto exato da travessia. Usa-se um ponto conhecido e navegável do núcleo histórico associado ao eixo rio/porto, claramente rotulado como referência próxima."
+        },
+        "fontes_ponto_referencia": [
+          "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg",
+          "https://www.scielo.br/j/elbc/a/fG8NmmPwy8gvfkQpNtRNc6j/?lang=pt"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-003",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.772089,
+          -4.562544
+        ]
+      },
       "properties": {
         "id": "LD-003",
         "titulo": "O Rosário do Mirinho",
@@ -911,9 +958,11 @@
         "tematica_documentada": "assombração; rosário roubado",
         "localizacao_nome": "cemitério; jogo do bicho",
         "endereco": null,
-        "tipo_geometria": "no_exact_point",
+        "latitude": -4.562544,
+        "longitude": -37.772089,
+        "tipo_geometria": "point",
         "precisao_espacial": "municipal",
-        "decisao_cartografica": "NÃO FIXAR CEMITÉRIO ESPECÍFICO: usar referência funerária genérica somente em ficha",
+        "decisao_cartografica": "Aprovar para referência ampla de Aracati. Não criar ponto no Cemitério São Pedro por associação presumida.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -921,15 +970,28 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T3",
+        "ponto_referencia": {
+          "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
+          "tipo": "geral",
+          "observacao": "A fonte menciona apenas 'cemitério', sem identificar qual. Não se presume que seja o Cemitério São Pedro. O mapa usa uma referência geral de Aracati e informa que não há localização específica documentada."
+        },
+        "fontes_ponto_referencia": [
+          "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-004",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.772534,
+          -4.563948
+        ]
+      },
       "properties": {
         "id": "LD-004",
         "titulo": "No Tempo dos Pontões",
@@ -939,9 +1001,11 @@
         "tematica_documentada": "proeiro fantasma; viajante; travessia",
         "localizacao_nome": "Jaguaribe; porto; hotel; Silva identifica Porto José Alves e Hotel Central/Rua Grande",
         "endereco": null,
-        "tipo_geometria": "multipoint",
+        "latitude": -4.563948,
+        "longitude": -37.772534,
+        "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "MULTIPONTO/TERRITORIAL: rio + referências históricas nomeadas",
+        "decisao_cartografica": "Representar rio/porto/Rua Grande como referências. Não criar ponto para o Hotel Central sem identificação cartográfica independente do edifício histórico.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -949,15 +1013,29 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Rua Grande (Rua Coronel Alexanzito) — trecho central",
+          "tipo": "proximo",
+          "observacao": "O conto reproduzido em artigo científico informa que o viajante corre até o Hotel Central, na Rua Grande. Como o porto José Alves não possui coordenada segura nesta rodada, usa-se um ponto verificável da Rua Grande como referência territorial."
+        },
+        "fontes_ponto_referencia": [
+          "https://commons.wikimedia.org/wiki/File%3ARua_Grande_02.jpg",
+          "https://www.scielo.br/j/elbc/a/fG8NmmPwy8gvfkQpNtRNc6j/?lang=pt"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-005",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.76892,
+          -4.56078
+        ]
+      },
       "properties": {
         "id": "LD-005",
         "titulo": "As Lavadeiras das Pedrinhas",
@@ -967,23 +1045,38 @@
         "tematica_documentada": "assombração; lavadeiras",
         "localizacao_nome": "Majorlândia; Igreja Matriz",
         "endereco": null,
-        "tipo_geometria": "multipoint",
+        "latitude": -4.56078,
+        "longitude": -37.76892,
+        "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "MULTIPONTO: Majorlândia + Matriz, sem afirmar ponto exato da aparição",
+        "decisao_cartografica": "Representar Majorlândia e Matriz como referências territoriais; não indicar ponto exato da aparição.",
         "fonte_principal": "S02",
         "fontes_complementares": [],
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Igreja Matriz de Nossa Senhora do Rosário",
+          "tipo": "proximo",
+          "observacao": "Além de Majorlândia, o artigo registra que as assombrações das lavadeiras são vivenciadas diante da Igreja Matriz. A Matriz tem ponto verificável e é usada como referência territorial, não como comprovação do acontecimento."
+        },
+        "fontes_ponto_referencia": [
+          "https://mapcarta.com/pt/W643164090"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-006",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.772089,
+          -4.562544
+        ]
+      },
       "properties": {
         "id": "LD-006",
         "titulo": "O Sobrado das Corujas",
@@ -993,9 +1086,11 @@
         "tematica_documentada": "escravidão; libertação; morte de mulher escravizada",
         "localizacao_nome": "Beco da Viração; Travessa Cônego; sobrados",
         "endereco": null,
-        "tipo_geometria": "area_ref",
-        "precisao_espacial": "territorial",
-        "decisao_cartografica": "EIXO TERRITORIAL: becos/travessa; sem escolher sobrado arbitrário",
+        "latitude": -4.562544,
+        "longitude": -37.772089,
+        "tipo_geometria": "point",
+        "precisao_espacial": "municipal",
+        "decisao_cartografica": "Aprovar a narrativa no mapa por referência ampla de Aracati/área urbana, preservando Beco da Viração e Travessa Cônego na ficha como topônimos documentados.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1003,15 +1098,29 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T3",
+        "ponto_referencia": {
+          "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
+          "tipo": "geral",
+          "observacao": "As referências urbanas são documentadas, mas o sobrado específico não foi identificado com segurança. Mantém-se T3 e usa-se uma referência geral do núcleo histórico, sem atribuir o conto a um edifício específico."
+        },
+        "fontes_ponto_referencia": [
+          "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg",
+          "https://aracati.net/v3/resumo-da-evolucao-urbana/"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-007",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.772534,
+          -4.563948
+        ]
+      },
       "properties": {
         "id": "LD-007",
         "titulo": "A Morte da Escrava",
@@ -1021,9 +1130,11 @@
         "tematica_documentada": "Rosária; filha; Sr. Dias",
         "localizacao_nome": "Rua Cel. Alexanzito; Rua do Comércio; Rua Cel. Pompeu",
         "endereco": null,
-        "tipo_geometria": "area_ref",
+        "latitude": -4.563948,
+        "longitude": -37.772534,
+        "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "EIXO DE RUAS: narrativa linear/territorial",
+        "decisao_cartografica": "Representar o eixo histórico central de ruas, sem associar a narrativa a um imóvel específico.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1031,15 +1142,28 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Rua Grande / Rua Coronel Alexanzito — trecho central",
+          "tipo": "proximo",
+          "observacao": "A fonte cita a Rua Coronel Alexanzito e a antiga Rua do Comércio. Usa-se um ponto verificável da Rua Grande/Coronel Alexanzito como referência do eixo viário mencionado."
+        },
+        "fontes_ponto_referencia": [
+          "https://commons.wikimedia.org/wiki/File%3ARua_Grande_02.jpg"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-008",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.772089,
+          -4.562544
+        ]
+      },
       "properties": {
         "id": "LD-008",
         "titulo": "O Perfume do Sonho",
@@ -1049,9 +1173,11 @@
         "tematica_documentada": "pilotos; morte; visagens",
         "localizacao_nome": "Rio Jaguaribe; hidroavião; Casa de Câmara; Cemitério São Pedro",
         "endereco": null,
-        "tipo_geometria": "multipoint",
+        "latitude": -4.562544,
+        "longitude": -37.772089,
+        "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "MULTIPONTO: Casa de Câmara + Cemitério São Pedro + rio",
+        "decisao_cartografica": "Representar o conjunto de referências verificáveis; não condensar tudo em um “local exato”.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1059,15 +1185,28 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Casa de Câmara e Cadeia de Aracati",
+          "tipo": "proximo",
+          "observacao": "A Casa de Câmara é uma das referências explicitamente documentadas e possui localização verificável. O ponto representa uma das referências territoriais do conto, não um local exato do episódio."
+        },
+        "fontes_ponto_referencia": [
+          "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-009",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.7663104,
+          -4.5556908
+        ]
+      },
       "properties": {
         "id": "LD-009",
         "titulo": "O Cortejo",
@@ -1077,9 +1216,11 @@
         "tematica_documentada": "agosto; cortejo/assombração",
         "localizacao_nome": "Cabaré da Albertiza; Cemitério São Pedro",
         "endereco": null,
+        "latitude": -4.5556908,
+        "longitude": -37.7663104,
         "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "PONTO PRINCIPAL: Cemitério São Pedro; cabaré apenas como referência textual enquanto localização histórica não for necessária",
+        "decisao_cartografica": "Usar o Cemitério São Pedro como referência territorial verificável; manter Cabaré da Albertiza apenas como referência textual.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1087,9 +1228,17 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Rua São Pedro — referência junto ao Cemitério Municipal São Pedro",
+          "tipo": "proximo",
+          "observacao": "O Cemitério São Pedro é explicitamente citado. Como a fonte cartográfica disponível confirma o cemitério na Rua São Pedro e fornece ponto da própria rua, esse Point é tratado como referência próxima ao cemitério, não como centroide exato do equipamento."
+        },
+        "fontes_ponto_referencia": [
+          "https://www.waze.com/pt-BR/live-map/directions/cemiterio-municipal-sao-pedro-r.-sao-pedro-aracati?to=place.w.211158746.2111784073.2178596",
+          "https://www.qualocep.com/busca-cep/62800256/"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
@@ -1111,9 +1260,11 @@
         "tematica_documentada": "morte do carpinteiro; caixões",
         "localizacao_nome": "Matriz; sino; sons",
         "endereco": null,
+        "latitude": -4.56078,
+        "longitude": -37.76892,
         "tipo_geometria": "point",
-        "precisao_espacial": "exata",
-        "decisao_cartografica": "PONTO: Igreja Matriz como âncora narrativa explicitamente documentada",
+        "precisao_espacial": "territorial",
+        "decisao_cartografica": "Corrigir “precisão exata” para territorial. Matriz pode funcionar como âncora associada ao sino; não afirmar que a oficina ou o fenômeno ficavam na Matriz.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1121,15 +1272,28 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": -4.56078,
-        "longitude": -37.76892,
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Igreja Matriz de Nossa Senhora do Rosário",
+          "tipo": "proximo",
+          "observacao": "A Matriz é documentada por causa do sino na narrativa. O marcador é referência territorial da Matriz e não deve ser descrito como localização exata da oficina ou do acontecimento."
+        },
+        "fontes_ponto_referencia": [
+          "https://mapcarta.com/pt/W643164090"
+        ],
         "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-011",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.76892,
+          -4.56078
+        ]
+      },
       "properties": {
         "id": "LD-011",
         "titulo": "O Passeio da Moça Loura",
@@ -1139,9 +1303,11 @@
         "tematica_documentada": "assombração urbana; ruas/pessoas",
         "localizacao_nome": "ruas; Cemitério São Pedro; Igreja Matriz",
         "endereco": null,
-        "tipo_geometria": "multipoint",
+        "latitude": -4.56078,
+        "longitude": -37.76892,
+        "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "MULTIPONTO: Matriz + Cemitério São Pedro; área central como contexto",
+        "decisao_cartografica": "Representar Matriz/Cemitério/centro como referências, sem eleger uma coordenada de aparição.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1149,15 +1315,28 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Igreja Matriz de Nossa Senhora do Rosário",
+          "tipo": "proximo",
+          "observacao": "A Igreja Matriz é uma das referências explicitamente citadas e possui ponto verificável. O marcador representa uma referência do percurso narrativo, não um ponto exato da aparição."
+        },
+        "fontes_ponto_referencia": [
+          "https://mapcarta.com/pt/W643164090"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-012",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.773421,
+          -4.566806
+        ]
+      },
       "properties": {
         "id": "LD-012",
         "titulo": "O Beco do Barão",
@@ -1167,9 +1346,11 @@
         "tematica_documentada": "portal dos amantes; Barão de Messejana",
         "localizacao_nome": "Rua Grande; sobrado; beco; trilho",
         "endereco": null,
-        "tipo_geometria": "area_ref",
+        "latitude": -4.566806,
+        "longitude": -37.773421,
+        "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "EIXO TERRITORIAL: Rua Grande/beco; evitar identificar sobrado sem fonte específica",
+        "decisao_cartografica": "Usar Rua Grande como eixo territorial. Não escolher um sobrado específico sem fonte nominal.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1177,15 +1358,29 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Instituto do Museu Jaguaribano / Beco do Barão",
+          "tipo": "proximo",
+          "observacao": "Fontes culturais e acadêmicas situam o Beco do Barão junto ao Museu Jaguaribano. Usa-se a geolocalização oficial do museu como referência próxima e reproduzível."
+        },
+        "fontes_ponto_referencia": [
+          "https://visite.museus.gov.br/instituicoes/instituto-do-museu-jaguaribano/",
+          "https://patrimonioparatodosaracati.wordpress.com/2010/12/12/o-beco-do-barao-e-a-lenda-dos-casais-sumidos/"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-013",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.772089,
+          -4.562544
+        ]
+      },
       "properties": {
         "id": "LD-013",
         "titulo": "O Rosto do Baú",
@@ -1195,9 +1390,11 @@
         "tematica_documentada": "visagem; procissão; sociabilidade/rumor",
         "localizacao_nome": "sociabilidades na cidade",
         "endereco": null,
-        "tipo_geometria": "city_ref",
+        "latitude": -4.562544,
+        "longitude": -37.772089,
+        "tipo_geometria": "point",
         "precisao_espacial": "municipal",
-        "decisao_cartografica": "NÃO REPRESENTAR COMO PONTO EXATO; ficha vinculada à categoria “Aracati/centro urbano”",
+        "decisao_cartografica": "Representar em agrupamento/referência geral de Aracati.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1205,15 +1402,28 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T3",
+        "ponto_referencia": {
+          "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
+          "tipo": "geral",
+          "observacao": "A fonte não determina um lugar específico. Usa-se um ponto geral do núcleo histórico apenas para acesso cartográfico à narrativa."
+        },
+        "fontes_ponto_referencia": [
+          "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-014",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.774423,
+          -4.570617
+        ]
+      },
       "properties": {
         "id": "LD-014",
         "titulo": "A Botija da Cruz das Almas",
@@ -1223,9 +1433,11 @@
         "tematica_documentada": "botija; riqueza escondida",
         "localizacao_nome": "praça/Cruz das Almas; Rio Jaguaribe",
         "endereco": null,
-        "tipo_geometria": "multipoint",
-        "precisao_espacial": "territorial",
-        "decisao_cartografica": "MULTIPONTO: Cruz das Almas + referência ao rio",
+        "latitude": -4.570617,
+        "longitude": -37.774423,
+        "tipo_geometria": "point",
+        "precisao_espacial": "especifica",
+        "decisao_cartografica": "Usar Cruz das Almas (PH-006) como âncora específica; o Rio Jaguaribe permanece referência complementar.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1233,15 +1445,28 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T1",
+        "ponto_referencia": {
+          "nome": "Praça Cruz das Almas",
+          "tipo": "associado",
+          "observacao": "A Cruz das Almas é explicitamente associada à narrativa. A coordenada já foi validada no próprio projeto (PH-006/T12); a Prefeitura confirma a Praça Cruz das Almas na Rua Cel. Alexandrino."
+        },
+        "fontes_ponto_referencia": [
+          "https://aracati.ce.gov.br/informa/78/prefeitura-do-aracati-reinaugura-a-pra-a-cruz-das-"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-015",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.772089,
+          -4.562544
+        ]
+      },
       "properties": {
         "id": "LD-015",
         "titulo": "A Moça do Castelo (Rigolleto)",
@@ -1251,9 +1476,11 @@
         "tematica_documentada": "Anacleto; Rosário; Adeodato",
         "localizacao_nome": "“teatro do macabro” (descrição sociocultural do quadro)",
         "endereco": null,
-        "tipo_geometria": "city_ref",
+        "latitude": -4.562544,
+        "longitude": -37.772089,
+        "tipo_geometria": "point",
         "precisao_espacial": "municipal",
-        "decisao_cartografica": "NÃO FIXAR PRÉDIO ESPECÍFICO sem associação nominal adicional; publicar com referência urbana ampla",
+        "decisao_cartografica": "Representar apenas no agrupamento geral de Aracati; não usar o Teatro Francisca Clotilde ou outro edifício por inferência.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1261,15 +1488,28 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T3",
+        "ponto_referencia": {
+          "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
+          "tipo": "geral",
+          "observacao": "A auditoria não identifica um edifício específico de forma defensável. O ponto serve apenas como referência geral de Aracati."
+        },
+        "fontes_ponto_referencia": [
+          "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-016",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.69773,
+          -4.52703
+        ]
+      },
       "properties": {
         "id": "LD-016",
         "titulo": "O Lobisomem da Várzea da Matriz",
@@ -1279,9 +1519,11 @@
         "tematica_documentada": "ciúmes e morte; lobisomem",
         "localizacao_nome": "Canoa Quebrada; Aracati",
         "endereco": null,
-        "tipo_geometria": "multipoint",
+        "latitude": -4.52703,
+        "longitude": -37.69773,
+        "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "REFERÊNCIA TERRITORIAL: Canoa Quebrada + sede municipal",
+        "decisao_cartografica": "Representar Canoa Quebrada e Aracati como referências territoriais, sem ponto exato do episódio.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1289,15 +1531,28 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Símbolo da Lua e da Estrela — Canoa Quebrada",
+          "tipo": "proximo",
+          "observacao": "O artigo afirma que a narrativa envolve cenas em Canoa Quebrada e Aracati. Usa-se um ponto reconhecível de Canoa Quebrada como referência territorial; ele não representa o local exato de qualquer cena."
+        },
+        "fontes_ponto_referencia": [
+          "https://mapcarta.com/pt/N4315073056"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-017",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.965,
+          -4.6130556
+        ]
+      },
       "properties": {
         "id": "LD-017",
         "titulo": "A Botija da Lagoa Nova",
@@ -1307,9 +1562,11 @@
         "tematica_documentada": "fantasma branco; botija",
         "localizacao_nome": "Lagoa Nova",
         "endereco": null,
-        "tipo_geometria": "area_ref",
+        "latitude": -4.6130556,
+        "longitude": -37.965,
+        "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "REFERÊNCIA TERRITORIAL: Lagoa Nova",
+        "decisao_cartografica": "Usar Lagoa Nova como referência de localidade, não como coordenada exata da botija/aparição.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1317,9 +1574,16 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Lagoa Nova — referência territorial publicada pelo SGB",
+          "tipo": "proximo",
+          "observacao": "O SGB publica coordenadas geográficas para uma ocorrência denominada Lagoa Nova em Aracati. O ponto é usado como referência territorial da localidade, não como posição exata da botija ou da narrativa."
+        },
+        "fontes_ponto_referencia": [
+          "https://rigeo.sgb.gov.br/bitstream/doc/8709/1/Avaliacao_Jaguaribe.pdf"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
@@ -1335,9 +1599,11 @@
         "tematica_documentada": "sons da morte",
         "localizacao_nome": "Fortim",
         "endereco": null,
+        "latitude": null,
+        "longitude": null,
         "tipo_geometria": "area_ref",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "FORA DO RECORTE MUNICIPAL PRINCIPAL: catalogar, não publicar na camada Aracati-sede",
+        "decisao_cartografica": "Manter catalogada e documentalmente validada, mas não publicar na camada das 25 narrativas de Aracati.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1345,15 +1611,22 @@
         "status_publicacao": "validado_nao_mvp",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
+        "nivel_representacao": null,
+        "ponto_referencia": null,
+        "fontes_ponto_referencia": [],
         "geometria_disponivel": false
       }
     },
     {
       "type": "Feature",
       "id": "LD-019",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.7694502,
+          -4.5755278
+        ]
+      },
       "properties": {
         "id": "LD-019",
         "titulo": "Sufraia",
@@ -1363,9 +1636,11 @@
         "tematica_documentada": "lobisomem",
         "localizacao_nome": "Maloca",
         "endereco": null,
-        "tipo_geometria": "area_ref",
+        "latitude": -4.5755278,
+        "longitude": -37.7694502,
+        "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "REFERÊNCIA TERRITORIAL: Maloca, desde que a camada aceite localidades do município; sem ponto exato",
+        "decisao_cartografica": "Usar o bairro Maloca como referência territorial; não usar o endereço do equipamento como local do lobisomem.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1373,15 +1648,29 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Rua dos Franceses / Centro Vida — referência para a região da Maloca",
+          "tipo": "proximo",
+          "observacao": "A Prefeitura situa o Centro Vida na Rua dos Franceses, sem número, Maloca. A coordenada disponível é da Rua dos Franceses e funciona como ponto próximo da região mencionada."
+        },
+        "fontes_ponto_referencia": [
+          "https://aracati.ce.gov.br/informa/640/centro-vida-vai-promover-inclus-o-social-por-meio-",
+          "https://www.qualocep.com/busca-cep/62800604/"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-020",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.7621918,
+          -4.5567605
+        ]
+      },
       "properties": {
         "id": "LD-020",
         "titulo": "O Castigo da Oração",
@@ -1391,9 +1680,11 @@
         "tematica_documentada": "almas do outro mundo",
         "localizacao_nome": "Várzea da Matriz",
         "endereco": null,
-        "tipo_geometria": "area_ref",
+        "latitude": -4.5567605,
+        "longitude": -37.7621918,
+        "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "REFERÊNCIA TERRITORIAL: Várzea da Matriz",
+        "decisao_cartografica": "Usar Várzea da Matriz como referência territorial, sem ponto exato.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1401,15 +1692,29 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Rua Herisberto/Heriberto Cavalcante Porto — UBS Várzea da Matriz",
+          "tipo": "proximo",
+          "observacao": "A Prefeitura confirma a UBS Várzea da Matriz nessa rua; a coordenada disponível para a via é usada como referência territorial do bairro."
+        },
+        "fontes_ponto_referencia": [
+          "https://aracati.ce.gov.br/unidadesaude.php?id=16",
+          "https://www.qualocep.com/busca-cep/62800420/"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-021",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.772089,
+          -4.562544
+        ]
+      },
       "properties": {
         "id": "LD-021",
         "titulo": "O Galo Despertador",
@@ -1419,9 +1724,11 @@
         "tematica_documentada": "canto do galo; tempo",
         "localizacao_nome": "casa; tempo",
         "endereco": null,
-        "tipo_geometria": "no_exact_point",
+        "latitude": -4.562544,
+        "longitude": -37.772089,
+        "tipo_geometria": "point",
         "precisao_espacial": "municipal",
-        "decisao_cartografica": "NÃO REPRESENTAR COMO PONTO EXATO; espaço doméstico não identificado",
+        "decisao_cartografica": "Representar no agrupamento geral de Aracati.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1429,15 +1736,28 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T3",
+        "ponto_referencia": {
+          "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
+          "tipo": "geral",
+          "observacao": "A fonte não identifica a casa. Não se escolhe um imóvel arbitrário; usa-se uma referência geral de Aracati."
+        },
+        "fontes_ponto_referencia": [
+          "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-022",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.7621918,
+          -4.5567605
+        ]
+      },
       "properties": {
         "id": "LD-022",
         "titulo": "Velho Cabeleira",
@@ -1447,9 +1767,11 @@
         "tematica_documentada": "lobisomem",
         "localizacao_nome": "Várzea da Matriz",
         "endereco": null,
-        "tipo_geometria": "area_ref",
+        "latitude": -4.5567605,
+        "longitude": -37.7621918,
+        "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "REFERÊNCIA TERRITORIAL: Várzea da Matriz",
+        "decisao_cartografica": "Usar Várzea da Matriz como referência territorial, sem ponto exato.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1457,15 +1779,29 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Rua Herisberto/Heriberto Cavalcante Porto — UBS Várzea da Matriz",
+          "tipo": "proximo",
+          "observacao": "A narrativa é vinculada à Várzea da Matriz. Usa-se um ponto verificável dentro do bairro como referência territorial, sem indicar local exato."
+        },
+        "fontes_ponto_referencia": [
+          "https://aracati.ce.gov.br/unidadesaude.php?id=16",
+          "https://www.qualocep.com/busca-cep/62800420/"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-023",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.772089,
+          -4.562544
+        ]
+      },
       "properties": {
         "id": "LD-023",
         "titulo": "O Garupeiro",
@@ -1475,9 +1811,11 @@
         "tematica_documentada": "assombração",
         "localizacao_nome": "CERNE; Centro; Rio Jaguaribe",
         "endereco": null,
-        "tipo_geometria": "multipoint",
+        "latitude": -4.562544,
+        "longitude": -37.772089,
+        "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "MULTIPONTO/TERRITORIAL: Centro + rio; CERNE somente se identificado em fonte cartográfica",
+        "decisao_cartografica": "Representar Centro + Rio Jaguaribe; manter CERNE como referência textual, sem ponto próprio.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1485,15 +1823,28 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Casa de Câmara e Cadeia — referência do centro próximo ao eixo do Rio Jaguaribe",
+          "tipo": "proximo",
+          "observacao": "A fonte informa Centro e Rio Jaguaribe, mas não fornece ponto exato. Usa-se uma referência navegável do núcleo histórico ligada ao eixo rio/porto; CERNE permanece apenas na descrição textual até localização inequívoca."
+        },
+        "fontes_ponto_referencia": [
+          "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-024",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.772534,
+          -4.563948
+        ]
+      },
       "properties": {
         "id": "LD-024",
         "titulo": "O Ofício",
@@ -1503,9 +1854,11 @@
         "tematica_documentada": "mistério",
         "localizacao_nome": "Centro da cidade",
         "endereco": null,
-        "tipo_geometria": "area_ref",
+        "latitude": -4.563948,
+        "longitude": -37.772534,
+        "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "REFERÊNCIA TERRITORIAL: Centro Histórico",
+        "decisao_cartografica": "Usar Centro Histórico como referência territorial.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1513,15 +1866,28 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Rua Grande / Rua Coronel Alexanzito — trecho central",
+          "tipo": "proximo",
+          "observacao": "A fonte situa a narrativa na região central. A Rua Grande/Coronel Alexanzito é um eixo histórico central com coordenada verificável e funciona como referência territorial."
+        },
+        "fontes_ponto_referencia": [
+          "https://commons.wikimedia.org/wiki/File%3ARua_Grande_02.jpg"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-025",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.83362,
+          -4.61632
+        ]
+      },
       "properties": {
         "id": "LD-025",
         "titulo": "Oração do Soldado 33",
@@ -1531,9 +1897,11 @@
         "tematica_documentada": "ritual; oração",
         "localizacao_nome": "Centro da cidade; Várzea Preta",
         "endereco": null,
-        "tipo_geometria": "area_ref",
+        "latitude": -4.61632,
+        "longitude": -37.83362,
+        "tipo_geometria": "point",
         "precisao_espacial": "territorial",
-        "decisao_cartografica": "MULTIÁREA/TERRITORIAL: Centro + Várzea Preta",
+        "decisao_cartografica": "Representar Centro + Várzea Preta como referências territoriais, sem ponto exato do ritual.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1541,15 +1909,29 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T2",
+        "ponto_referencia": {
+          "nome": "Vila Cabreiro — referência próxima ao Sítio Várzea Preta",
+          "tipo": "proximo",
+          "observacao": "O IQUAMA identifica Sítio Várzea Preta como localizado em Vila Cabreiro. Como não há coordenada pontual publicada do sítio, usa-se a coordenada verificável de Cabreiro como referência próxima."
+        },
+        "fontes_ponto_referencia": [
+          "https://iquama.aracati.ce.gov.br/publicacaoambiental/3122",
+          "https://mapcarta.com/pt/19154710"
+        ],
+        "geometria_disponivel": true
       }
     },
     {
       "type": "Feature",
       "id": "LD-026",
-      "geometry": null,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -37.772089,
+          -4.562544
+        ]
+      },
       "properties": {
         "id": "LD-026",
         "titulo": "O Choro do Bebê",
@@ -1559,9 +1941,11 @@
         "tematica_documentada": "crianças mortas; sons",
         "localizacao_nome": "Aracati",
         "endereco": null,
-        "tipo_geometria": "city_ref",
+        "latitude": -4.562544,
+        "longitude": -37.772089,
+        "tipo_geometria": "point",
         "precisao_espacial": "municipal",
-        "decisao_cartografica": "NÃO REPRESENTAR COMO PONTO EXATO; vínculo municipal amplo",
+        "decisao_cartografica": "Representar no agrupamento geral de Aracati.",
         "fonte_principal": "S02",
         "fontes_complementares": [
           "S01"
@@ -1569,9 +1953,16 @@
         "status_publicacao": "validado_incluir",
         "imagem": null,
         "licenca_imagem": null,
-        "latitude": null,
-        "longitude": null,
-        "geometria_disponivel": false
+        "nivel_representacao": "T3",
+        "ponto_referencia": {
+          "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
+          "tipo": "geral",
+          "observacao": "A documentação associa a narrativa somente a Aracati. O ponto é deliberadamente geral e não deve ser interpretado como localização específica."
+        },
+        "fontes_ponto_referencia": [
+          "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
+        ],
+        "geometria_disponivel": true
       }
     }
   ]
