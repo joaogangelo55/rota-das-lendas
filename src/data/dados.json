@@ -211,13 +211,13 @@
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
-        "src": null,
-        "alt": null,
-        "credito": null,
+        "src": "/images/patrimonios/ph-001.webp",
+        "alt": "Fachada da Igreja de Nosso Senhor do Bonfim, em Aracati",
+        "credito": "Acervo do autor",
         "fonte": null,
         "licenca": null
       },
-      "texto_historico": null
+      "texto_historico": "Texto histórico validado..."
     },
     {
       "id": "PH-002",
@@ -989,9 +989,9 @@
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
-        "src": null,
-        "alt": null,
-        "credito": null,
+        "src": "/images/lendas/ld-004.webp",
+        "alt": "Descrição objetiva da imagem",
+        "credito": "Acervo do autor",
         "fonte": null,
         "licenca": null
       },
@@ -1005,7 +1005,7 @@
         "https://commons.wikimedia.org/wiki/File%3ARua_Grande_02.jpg",
         "https://www.scielo.br/j/elbc/a/fG8NmmPwy8gvfkQpNtRNc6j/?lang=pt"
       ],
-      "narrativa": null
+      "narrativa": "Texto da narrativa adaptada..."
     },
     {
       "id": "LD-005",

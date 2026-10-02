@@ -8,7 +8,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "test:data": "node scripts/validar-dados.mjs",
-    "check": "npm run test:data && npm run build"
+    "test:identity": "node scripts/validar-identidade.mjs",
+    "sync:identity": "node scripts/sincronizar-conteudos-identidade.mjs",
+    "check": "npm run test:data && npm run test:identity && npm run build"
   },
   "dependencies": {
     "leaflet": "1.9.4",

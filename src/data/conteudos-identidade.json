@@ -9,11 +9,11 @@
     "PH-001": {
       "titulo": "Igreja de Nosso Senhor do Bonfim",
       "categoria": "patrimonio",
-      "texto_historico": null,
+      "texto_historico": "Texto histórico validado...",
       "imagem": {
-        "src": null,
-        "alt": null,
-        "credito": null,
+        "src": "/images/patrimonios/ph-001.webp",
+        "alt": "Fachada da Igreja de Nosso Senhor do Bonfim, em Aracati",
+        "credito": "Acervo do autor",
         "fonte": null,
         "licenca": null
       }
@@ -234,14 +234,14 @@
         "licenca": null
       }
     },
-    "LD-004": {
+   "LD-004": {
       "titulo": "No Tempo dos Pontões",
       "categoria": "lenda",
-      "narrativa": null,
+      "narrativa": "Texto da narrativa adaptada...",
       "imagem": {
-        "src": null,
-        "alt": null,
-        "credito": null,
+        "src": "/images/lendas/ld-004.webp",
+        "alt": "Descrição objetiva da imagem",
+        "credito": "Acervo do autor",
         "fonte": null,
         "licenca": null
       }

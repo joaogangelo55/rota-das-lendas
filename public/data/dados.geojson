@@ -201,14 +201,14 @@
         ],
         "status_publicacao": "validado_incluir",
         "imagem": {
-          "src": null,
-          "alt": null,
-          "credito": null,
+          "src": "/images/patrimonios/ph-001.webp",
+          "alt": "Fachada da Igreja de Nosso Senhor do Bonfim, em Aracati",
+          "credito": "Acervo do autor",
           "fonte": null,
           "licenca": null
         },
         "geometria_disponivel": true,
-        "texto_historico": null
+        "texto_historico": "Texto histórico validado..."
       }
     },
     {
@@ -1139,9 +1139,9 @@
         ],
         "status_publicacao": "validado_incluir",
         "imagem": {
-          "src": null,
-          "alt": null,
-          "credito": null,
+          "src": "/images/lendas/ld-004.webp",
+          "alt": "Descrição objetiva da imagem",
+          "credito": "Acervo do autor",
           "fonte": null,
           "licenca": null
         },
@@ -1156,7 +1156,7 @@
           "https://www.scielo.br/j/elbc/a/fG8NmmPwy8gvfkQpNtRNc6j/?lang=pt"
         ],
         "geometria_disponivel": true,
-        "narrativa": null
+        "narrativa": "Texto da narrativa adaptada..."
       }
     },
     {
