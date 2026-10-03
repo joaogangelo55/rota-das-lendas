@@ -69,7 +69,8 @@ function resolverFonte(codigo, fontes) {
     };
   }
 
-  const fonte = fontes?.[codigo];
+  const fonte =
+    fontes?.[codigo];
 
   if (!fonte) {
     return {
@@ -78,7 +79,10 @@ function resolverFonte(codigo, fontes) {
   }
 
   return {
-    url: urlSegura(fonte.url),
+    url:
+      urlSegura(
+        fonte.url,
+      ),
   };
 }
 
@@ -162,6 +166,177 @@ function obterTextoIdentidade(properties) {
   );
 }
 
+function formatarTextoEmParagrafos(texto) {
+  const blocos =
+    String(texto ?? '')
+      .split(/\n\s*\n/)
+      .map(
+        (bloco) =>
+          bloco.trim(),
+      )
+      .filter(Boolean);
+
+  if (
+    blocos.length === 0
+  ) {
+    return (
+      '<p>Conteúdo ainda não disponível.</p>'
+    );
+  }
+
+  return blocos
+    .map(
+      (bloco) => {
+        const seguro =
+          escaparHtml(
+            bloco,
+          ).replaceAll(
+            '\n',
+            '<br>',
+          );
+
+        return (
+          `<p>${seguro}</p>`
+        );
+      },
+    )
+    .join('');
+}
+
+function criarHtmlImagem(properties) {
+  const imagem =
+    properties.imagem;
+
+  if (
+    !imagem ||
+    typeof imagem !==
+      'object'
+  ) {
+    return '';
+  }
+
+  const src =
+    typeof imagem.src ===
+      'string'
+      ? imagem.src.trim()
+      : '';
+
+  if (!src) {
+    return '';
+  }
+
+  const titulo =
+    properties.titulo ||
+    'registro cultural';
+
+  const alt =
+    typeof imagem.alt ===
+      'string' &&
+    imagem.alt.trim()
+      ? imagem.alt.trim()
+      : `Imagem relacionada a ${titulo}`;
+
+  const credito =
+    typeof imagem.credito ===
+      'string'
+      ? imagem.credito.trim()
+      : '';
+
+  const licenca =
+    typeof imagem.licenca ===
+      'string'
+      ? imagem.licenca.trim()
+      : '';
+
+  const fonteImagem =
+    urlSegura(
+      imagem.fonte,
+    );
+
+  const srcSeguro =
+    escaparHtml(src);
+
+  const altSeguro =
+    escaparHtml(alt);
+
+  const creditoSeguro =
+    escaparHtml(
+      credito,
+    );
+
+  const licencaSegura =
+    escaparHtml(
+      licenca,
+    );
+
+  const fonteImagemSegura =
+    escaparHtml(
+      fonteImagem,
+    );
+
+  const creditoHtml =
+    creditoSeguro
+      ? `
+        <span>
+          ${creditoSeguro}
+        </span>
+      `
+      : '';
+
+  const licencaHtml =
+    licencaSegura
+      ? `
+        <span class="popup-media-license">
+          ${licencaSegura}
+        </span>
+      `
+      : '';
+
+  const fonteHtml =
+    fonteImagemSegura
+      ? `
+        <a
+          href="${fonteImagemSegura}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Origem da imagem ↗
+        </a>
+      `
+      : '';
+
+  const possuiLegenda =
+    creditoHtml ||
+    licencaHtml ||
+    fonteHtml;
+
+  return `
+    <figure class="popup-media">
+
+      <img
+        src="${srcSeguro}"
+        alt="${altSeguro}"
+        loading="lazy"
+        decoding="async"
+        onerror="this.closest('.popup-media').style.display='none'"
+      >
+
+      ${
+        possuiLegenda
+          ? `
+            <figcaption class="popup-media-caption">
+              ${creditoHtml}
+              ${licencaHtml}
+              ${fonteHtml}
+            </figcaption>
+          `
+          : ''
+      }
+
+    </figure>
+  `;
+}
+
 function conteudoPopup(
   feature,
   fontes,
@@ -185,7 +360,7 @@ function conteudoPopup(
     );
 
   const textoIdentidade =
-    escaparHtml(
+    formatarTextoEmParagrafos(
       obterTextoIdentidade(
         p,
       ),
@@ -220,6 +395,11 @@ function conteudoPopup(
     p.categoria === 'lenda'
       ? 'popup-chip-lenda'
       : 'popup-chip-patrimonio';
+
+  const imagemHtml =
+    criarHtmlImagem(
+      p,
+    );
 
   const botaoFonte =
     fonteUrl
@@ -273,9 +453,11 @@ function conteudoPopup(
         ${titulo}
       </h3>
 
-      <p class="popup-description">
+      ${imagemHtml}
+
+      <div class="popup-description">
         ${textoIdentidade}
-      </p>
+      </div>
 
       <div class="popup-actions">
         ${botaoRota}
@@ -387,9 +569,11 @@ export default function MapView({
           zoom:
             ZOOM_INICIAL,
 
-          minZoom: 11,
+          minZoom:
+            11,
 
-          maxZoom: 19,
+          maxZoom:
+            19,
 
           zoomControl:
             false,
@@ -399,28 +583,36 @@ export default function MapView({
     L.tileLayer(
       'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
       {
-        maxZoom: 19,
+        maxZoom:
+          19,
 
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       },
-    ).addTo(mapa);
+    ).addTo(
+      mapa,
+    );
 
     L.control
       .zoom({
         position:
           'bottomright',
       })
-      .addTo(mapa);
+      .addTo(
+        mapa,
+      );
 
     L.control
       .scale({
-        imperial: false,
+        imperial:
+          false,
 
         position:
           'bottomleft',
       })
-      .addTo(mapa);
+      .addTo(
+        mapa,
+      );
 
     camadaRegistrosRef.current =
       L.layerGroup().addTo(
@@ -463,7 +655,8 @@ export default function MapView({
 
     marcadoresPorIdRef.current.clear();
 
-    const limites = [];
+    const limites =
+      [];
 
     registros.forEach(
       (feature) => {
@@ -526,7 +719,7 @@ export default function MapView({
           ),
           {
             maxWidth:
-              390,
+              420,
 
             minWidth:
               300,
@@ -656,7 +849,9 @@ export default function MapView({
           : '';
       },
     );
-  }, [registros]);
+  }, [
+    registros,
+  ]);
 
   useEffect(() => {
     if (

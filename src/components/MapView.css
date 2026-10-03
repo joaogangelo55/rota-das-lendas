@@ -232,6 +232,200 @@
     0.64rem;
 }
 
+
+/* =========================================================
+   Identidade Cultural
+   Imagem + crédito + narrativa/texto histórico
+   ========================================================= */
+
+.rota-popup
+.popup-content {
+  max-height:
+    min(
+      72vh,
+      640px
+    );
+
+  overflow-y:
+    auto;
+
+  overscroll-behavior:
+    contain;
+
+  scrollbar-width:
+    thin;
+
+  scrollbar-color:
+    #b8c3d0
+    transparent;
+}
+
+.rota-popup
+.popup-content::-webkit-scrollbar {
+  width:
+    7px;
+}
+
+.rota-popup
+.popup-content::-webkit-scrollbar-thumb {
+  border-radius:
+    999px;
+
+  background:
+    #b8c3d0;
+}
+
+
+/* Imagem principal da identidade */
+
+.rota-popup
+.popup-media {
+  margin:
+    0.8rem
+    0
+    0;
+}
+
+.rota-popup
+.popup-media img {
+  display:
+    block;
+
+  width:
+    100%;
+
+  aspect-ratio:
+    16 / 9;
+
+  object-fit:
+    cover;
+
+  border:
+    1px solid
+    #e1e7ee;
+
+  border-radius:
+    0.8rem;
+
+  background:
+    #eef2f6;
+}
+
+
+/* Crédito e origem da imagem */
+
+.rota-popup
+.popup-media-caption {
+  display:
+    flex;
+
+  flex-wrap:
+    wrap;
+
+  align-items:
+    center;
+
+  gap:
+    0.25rem
+    0.5rem;
+
+  margin-top:
+    0.38rem;
+
+  color:
+    #778397;
+
+  font-size:
+    0.66rem;
+
+  line-height:
+    1.4;
+}
+
+.rota-popup
+.popup-media-caption
+span:first-child::before {
+  content:
+    'Imagem: ';
+
+  font-weight:
+    800;
+}
+
+.rota-popup
+.popup-media-license::before {
+  content:
+    'Licença: ';
+
+  font-weight:
+    800;
+}
+
+.rota-popup
+.popup-media-caption a {
+  color:
+    #365f7a;
+
+  font-weight:
+    800;
+
+  text-decoration:
+    none;
+}
+
+.rota-popup
+.popup-media-caption a:hover {
+  text-decoration:
+    underline;
+}
+
+
+/* Narrativa / texto histórico */
+
+.rota-popup
+.popup-description {
+  margin-top:
+    0.8rem;
+}
+
+.rota-popup
+.popup-description p {
+  margin:
+    0
+    0
+    0.68rem;
+
+  color:
+    #526075;
+
+  font-size:
+    0.83rem;
+
+  line-height:
+    1.58;
+}
+
+.rota-popup
+.popup-description
+p:last-child {
+  margin-bottom:
+    0;
+}
+
+
+/* Ações */
+
+.rota-popup
+.popup-actions {
+  padding-bottom:
+    0.05rem;
+}
+
+
+/* =========================================================
+   Tablet
+   ========================================================= */
+
 @media
 (max-width: 768px) {
 
@@ -253,7 +447,21 @@
     max-height:
       46%;
   }
+
+  .rota-popup
+  .popup-content {
+    max-height:
+      min(
+        68vh,
+        560px
+      );
+  }
 }
+
+
+/* =========================================================
+   Celular
+   ========================================================= */
 
 @media
 (max-width: 480px) {
@@ -283,5 +491,20 @@
   .map-record-title {
     font-size:
       0.76rem;
+  }
+
+  .rota-popup
+  .popup-content {
+    max-height:
+      min(
+        64vh,
+        500px
+      );
+  }
+
+  .rota-popup
+  .popup-media img {
+    aspect-ratio:
+      4 / 3;
   }
 }
