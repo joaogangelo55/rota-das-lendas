@@ -33,26 +33,35 @@ function urlSegura(url) {
   }
 }
 
-function criarIcone(categoria) {
+function criarIcone(categoria, numeroRoteiro = null) {
   const letra =
     categoria === 'lenda'
       ? 'L'
       : 'P';
+
+  const conteudo =
+    numeroRoteiro ??
+    letra;
 
   const classe =
     categoria === 'lenda'
       ? 'marker-lenda'
       : 'marker-patrimonio';
 
+  const classeRoteiro =
+    numeroRoteiro
+      ? ' marker-roteiro'
+      : '';
+
   return L.divIcon({
     className: 'custom-marker-wrapper',
 
     html: `
       <span
-        class="custom-marker ${classe}"
+        class="custom-marker ${classe}${classeRoteiro}"
         aria-hidden="true"
       >
-        <span>${letra}</span>
+        <span>${conteudo}</span>
       </span>
     `,
 
@@ -63,32 +72,22 @@ function criarIcone(categoria) {
 }
 
 function resolverFonte(codigo, fontes) {
-  if (!codigo) {
-    return {
-      url: '',
-    };
-  }
-
   const fonte =
-    fontes?.[codigo];
-
-  if (!fonte) {
-    return {
-      url: '',
-    };
-  }
+    codigo
+      ? fontes?.[codigo]
+      : null;
 
   return {
     url:
       urlSegura(
-        fonte.url,
+        fonte?.url,
       ),
   };
 }
 
 function criarUrlComoChegar(feature) {
   if (
-    feature.geometry?.type !==
+    feature?.geometry?.type !==
     'Point'
   ) {
     return '';
@@ -108,12 +107,11 @@ function criarUrlComoChegar(feature) {
     return '';
   }
 
-  const destino =
-    `${latitude},${longitude}`;
-
   return (
     'https://www.google.com/maps/dir/?api=1&destination=' +
-    encodeURIComponent(destino)
+    encodeURIComponent(
+      `${latitude},${longitude}`,
+    )
   );
 }
 
@@ -122,16 +120,12 @@ function obterTextoIdentidade(properties) {
     properties.categoria ===
     'lenda'
   ) {
-    if (
+    return (
       typeof properties.narrativa ===
         'string' &&
       properties.narrativa.trim()
-    ) {
-      return properties.narrativa.trim();
-    }
-
-    return (
-      'Narrativa ainda não cadastrada para esta lenda.'
+        ? properties.narrativa.trim()
+        : 'Narrativa ainda não cadastrada para esta lenda.'
     );
   }
 
@@ -176,9 +170,7 @@ function formatarTextoEmParagrafos(texto) {
       )
       .filter(Boolean);
 
-  if (
-    blocos.length === 0
-  ) {
+  if (!blocos.length) {
     return (
       '<p>Conteúdo ainda não disponível.</p>'
     );
@@ -186,19 +178,13 @@ function formatarTextoEmParagrafos(texto) {
 
   return blocos
     .map(
-      (bloco) => {
-        const seguro =
-          escaparHtml(
-            bloco,
-          ).replaceAll(
-            '\n',
-            '<br>',
-          );
-
-        return (
-          `<p>${seguro}</p>`
-        );
-      },
+      (bloco) =>
+        `<p>${escaparHtml(
+          bloco,
+        ).replaceAll(
+          '\n',
+          '<br>',
+        )}</p>`,
     )
     .join('');
 }
@@ -253,50 +239,29 @@ function criarHtmlImagem(properties) {
       imagem.fonte,
     );
 
-  const srcSeguro =
-    escaparHtml(src);
-
-  const altSeguro =
-    escaparHtml(alt);
-
-  const creditoSeguro =
-    escaparHtml(
-      credito,
-    );
-
-  const licencaSegura =
-    escaparHtml(
-      licenca,
-    );
-
-  const fonteImagemSegura =
-    escaparHtml(
-      fonteImagem,
-    );
-
   const creditoHtml =
-    creditoSeguro
-      ? `
-        <span>
-          ${creditoSeguro}
-        </span>
-      `
+    credito
+      ? `<span>${escaparHtml(
+          credito,
+        )}</span>`
       : '';
 
   const licencaHtml =
-    licencaSegura
+    licenca
       ? `
         <span class="popup-media-license">
-          ${licencaSegura}
+          ${escaparHtml(licenca)}
         </span>
       `
       : '';
 
   const fonteHtml =
-    fonteImagemSegura
+    fonteImagem
       ? `
         <a
-          href="${fonteImagemSegura}"
+          href="${escaparHtml(
+            fonteImagem,
+          )}"
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -305,24 +270,21 @@ function criarHtmlImagem(properties) {
       `
       : '';
 
-  const possuiLegenda =
-    creditoHtml ||
-    licencaHtml ||
-    fonteHtml;
-
   return `
     <figure class="popup-media">
 
       <img
-        src="${srcSeguro}"
-        alt="${altSeguro}"
+        src="${escaparHtml(src)}"
+        alt="${escaparHtml(alt)}"
         loading="lazy"
         decoding="async"
         onerror="this.closest('.popup-media').style.display='none'"
       >
 
       ${
-        possuiLegenda
+        creditoHtml ||
+        licencaHtml ||
+        fonteHtml
           ? `
             <figcaption class="popup-media-caption">
               ${creditoHtml}
@@ -342,7 +304,8 @@ function conteudoPopup(
   fontes,
 ) {
   const p =
-    feature.properties ?? {};
+    feature.properties ??
+    {};
 
   const titulo =
     escaparHtml(
@@ -359,13 +322,6 @@ function conteudoPopup(
         'Sem categoria',
     );
 
-  const textoIdentidade =
-    formatarTextoEmParagrafos(
-      obterTextoIdentidade(
-        p,
-      ),
-    );
-
   const id =
     escaparHtml(
       feature.id ||
@@ -373,15 +329,30 @@ function conteudoPopup(
       'Sem ID',
     );
 
-  const fonteResolvida =
-    resolverFonte(
-      p.fonte_principal,
-      fontes,
+  const classeCategoria =
+    p.categoria ===
+    'lenda'
+      ? 'popup-chip-lenda'
+      : 'popup-chip-patrimonio';
+
+  const textoIdentidade =
+    formatarTextoEmParagrafos(
+      obterTextoIdentidade(
+        p,
+      ),
+    );
+
+  const imagemHtml =
+    criarHtmlImagem(
+      p,
     );
 
   const fonteUrl =
     escaparHtml(
-      fonteResolvida.url,
+      resolverFonte(
+        p.fonte_principal,
+        fontes,
+      ).url,
     );
 
   const comoChegar =
@@ -390,30 +361,6 @@ function conteudoPopup(
         feature,
       ),
     );
-
-  const classeCategoria =
-    p.categoria === 'lenda'
-      ? 'popup-chip-lenda'
-      : 'popup-chip-patrimonio';
-
-  const imagemHtml =
-    criarHtmlImagem(
-      p,
-    );
-
-  const botaoFonte =
-    fonteUrl
-      ? `
-        <a
-          class="popup-action popup-action-secondary"
-          href="${fonteUrl}"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Ver fonte
-        </a>
-      `
-      : '';
 
   const botaoRota =
     comoChegar
@@ -425,9 +372,21 @@ function conteudoPopup(
           rel="noopener noreferrer"
         >
           Como chegar
-          <span aria-hidden="true">
-            ↗
-          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      `
+      : '';
+
+  const botaoFonte =
+    fonteUrl
+      ? `
+        <a
+          class="popup-action popup-action-secondary"
+          href="${fonteUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver fonte
         </a>
       `
       : '';
@@ -536,20 +495,55 @@ export default function MapView({
   ] =
     useState('');
 
+  const [
+    modoRoteiro,
+    setModoRoteiro,
+  ] =
+    useState(false);
+
+  const [
+    roteiroIds,
+    setRoteiroIds,
+  ] =
+    useState([]);
+
   const registrosOrdenados =
-    useMemo(() => {
-      return [...registros].sort(
-        (a, b) =>
-          obterTitulo(a).localeCompare(
-            obterTitulo(b),
-            'pt-BR',
-            {
-              sensitivity:
-                'base',
-            },
+    useMemo(
+      () =>
+        [...registros].sort(
+          (a, b) =>
+            obterTitulo(
+              a,
+            ).localeCompare(
+              obterTitulo(
+                b,
+              ),
+              'pt-BR',
+              {
+                sensitivity:
+                  'base',
+              },
+            ),
+        ),
+      [registros],
+    );
+
+  const ordemRoteiroPorId =
+    useMemo(
+      () =>
+        new Map(
+          roteiroIds.map(
+            (
+              id,
+              index,
+            ) => [
+              id,
+              index + 1,
+            ],
           ),
-      );
-    }, [registros]);
+        ),
+      [roteiroIds],
+    );
 
   useEffect(() => {
     if (
@@ -660,18 +654,20 @@ export default function MapView({
 
     registros.forEach(
       (feature) => {
-        if (
-          feature.geometry?.type !==
-          'Point'
-        ) {
+        const coordenadas =
+          obterCoordenadas(
+            feature,
+          );
+
+        if (!coordenadas) {
           return;
         }
 
         const [
-          longitude,
           latitude,
+          longitude,
         ] =
-          feature.geometry.coordinates;
+          coordenadas;
 
         const categoria =
           feature.properties?.categoria;
@@ -752,11 +748,10 @@ export default function MapView({
         if (id) {
           marcador.on(
             'popupopen',
-            () => {
+            () =>
               setRegistroSelecionadoId(
                 id,
-              );
-            },
+              ),
           );
 
           marcador.on(
@@ -827,6 +822,46 @@ export default function MapView({
   ]);
 
   useEffect(() => {
+    registros.forEach(
+      (feature) => {
+        const id =
+          obterId(
+            feature,
+          );
+
+        if (!id) {
+          return;
+        }
+
+        const marcador =
+          marcadoresPorIdRef.current.get(
+            id,
+          );
+
+        if (!marcador) {
+          return;
+        }
+
+        const numeroRoteiro =
+          ordemRoteiroPorId.get(
+            id,
+          ) ??
+          null;
+
+        marcador.setIcon(
+          criarIcone(
+            feature.properties?.categoria,
+            numeroRoteiro,
+          ),
+        );
+      },
+    );
+  }, [
+    registros,
+    ordemRoteiroPorId,
+  ]);
+
+  useEffect(() => {
     setRegistroSelecionadoId(
       (
         idAtual,
@@ -835,16 +870,13 @@ export default function MapView({
           return '';
         }
 
-        const continuaVisivel =
-          registros.some(
-            (feature) =>
-              obterId(
-                feature,
-              ) ===
-              idAtual,
-          );
-
-        return continuaVisivel
+        return registros.some(
+          (feature) =>
+            obterId(
+              feature,
+            ) ===
+            idAtual,
+        )
           ? idAtual
           : '';
       },
@@ -882,6 +914,46 @@ export default function MapView({
   }, [
     registroSelecionadoId,
   ]);
+
+  function alternarRegistroNoRoteiro(
+    feature,
+  ) {
+    const id =
+      obterId(
+        feature,
+      );
+
+    if (!id) {
+      return;
+    }
+
+    setRoteiroIds(
+      (
+        idsAtuais,
+      ) => {
+        if (
+          idsAtuais.includes(
+            id,
+          )
+        ) {
+          return idsAtuais.filter(
+            (itemId) =>
+              itemId !==
+              id,
+          );
+        }
+
+        return [
+          ...idsAtuais,
+          id,
+        ];
+      },
+    );
+  }
+
+  function limparRoteiro() {
+    setRoteiroIds([]);
+  }
 
   function abrirRegistro(
     feature,
@@ -953,9 +1025,8 @@ export default function MapView({
 
     mapa.once(
       'moveend',
-      () => {
-        marcador.openPopup();
-      },
+      () =>
+        marcador.openPopup(),
     );
 
     mapa.flyTo(
@@ -971,6 +1042,24 @@ export default function MapView({
     );
   }
 
+  function lidarCliqueRegistro(
+    feature,
+  ) {
+    if (
+      modoRoteiro
+    ) {
+      alternarRegistroNoRoteiro(
+        feature,
+      );
+
+      return;
+    }
+
+    abrirRegistro(
+      feature,
+    );
+  }
+
   return (
     <div className="map-view-shell">
 
@@ -983,131 +1072,268 @@ export default function MapView({
         aria-label="Mapa interativo de Aracati com registros culturais georreferenciados"
       />
 
-      {registrosOrdenados.length >
-      0 ? (
-        <nav
-          className="map-record-list"
-          aria-label="Registros culturais visíveis no mapa"
+      <div
+        className="map-route-toolbar"
+        aria-label="Ferramentas de roteiro"
+      >
+
+        <button
+          className={
+            `map-route-toggle${
+              modoRoteiro
+                ? ' is-active'
+                : ''
+            }`
+          }
+          type="button"
+          aria-pressed={
+            modoRoteiro
+          }
+          onClick={() =>
+            setModoRoteiro(
+              (
+                ativo,
+              ) =>
+                !ativo,
+            )
+          }
         >
 
-          {registrosOrdenados.map(
-            (feature) => {
-              const p =
-                feature.properties ??
-                {};
+          <span>
+            {
+              modoRoteiro
+                ? 'Montando roteiro'
+                : 'Montar meu roteiro'
+            }
+          </span>
 
-              const id =
-                obterId(
-                  feature,
-                );
+          <span
+            className="map-route-count"
+            aria-label={
+              `${roteiroIds.length} ponto(s) no roteiro`
+            }
+          >
+            {
+              roteiroIds.length
+            }
+          </span>
 
-              const titulo =
-                obterTitulo(
-                  feature,
-                );
+        </button>
 
-              const categoria =
-                ROTULOS_CATEGORIA[
-                  p.categoria
-                ] ||
-                'Registro';
+        {
+          roteiroIds.length >
+          0
+            ? (
+              <button
+                className="map-route-clear"
+                type="button"
+                onClick={
+                  limparRoteiro
+                }
+              >
+                Limpar
+              </button>
+            )
+            : null
+        }
 
-              const classeCategoria =
-                p.categoria ===
-                'lenda'
-                  ? 'popup-chip-lenda'
-                  : 'popup-chip-patrimonio';
+        {
+          modoRoteiro
+            ? (
+              <p className="map-route-hint">
+                Clique nos registros da lista para adicionar ou remover pontos.
+              </p>
+            )
+            : null
+        }
 
-              const ativo =
-                Boolean(id) &&
-                registroSelecionadoId ===
-                  id;
+      </div>
 
-              return (
-                <button
-                  key={
-                    id ||
-                    titulo
-                  }
-                  ref={(
-                    elemento,
+      {
+        registrosOrdenados.length >
+        0
+          ? (
+            <nav
+              className="map-record-list"
+              aria-label="Registros culturais visíveis no mapa"
+            >
+
+              {
+                registrosOrdenados.map(
+                  (
+                    feature,
                   ) => {
-                    if (!id) {
-                      return;
-                    }
+                    const p =
+                      feature.properties ??
+                      {};
 
-                    if (
-                      elemento
-                    ) {
-                      botoesPorIdRef.current.set(
-                        id,
-                        elemento,
+                    const id =
+                      obterId(
+                        feature,
                       );
-                    } else {
-                      botoesPorIdRef.current.delete(
-                        id,
+
+                    const titulo =
+                      obterTitulo(
+                        feature,
                       );
-                    }
-                  }}
-                  className={
-                    `map-record-item${
-                      ativo
-                        ? ' is-active'
-                        : ''
-                    }`
-                  }
-                  type="button"
-                  onClick={() =>
-                    abrirRegistro(
-                      feature,
-                    )
-                  }
-                  aria-label={
-                    `Abrir ${categoria.toLowerCase()} ${titulo}`
-                  }
-                  aria-current={
-                    ativo
-                      ? 'true'
-                      : undefined
-                  }
-                >
 
-                  <span
-                    className="map-record-title"
-                    title={
-                      titulo
-                    }
-                  >
-                    {titulo}
-                  </span>
+                    const categoria =
+                      ROTULOS_CATEGORIA[
+                        p.categoria
+                      ] ||
+                      'Registro';
 
-                  <span
-                    className="map-record-meta"
-                    aria-hidden="true"
-                  >
+                    const classeCategoria =
+                      p.categoria ===
+                      'lenda'
+                        ? 'popup-chip-lenda'
+                        : 'popup-chip-patrimonio';
 
-                    <span
-                      className={
-                        `popup-chip ${classeCategoria}`
-                      }
-                    >
-                      {categoria}
-                    </span>
+                    const ativo =
+                      Boolean(id) &&
+                      registroSelecionadoId ===
+                        id;
 
-                    <span className="popup-id">
-                      {id ||
-                        'Sem ID'}
-                    </span>
+                    const numeroRoteiro =
+                      ordemRoteiroPorId.get(
+                        id,
+                      ) ??
+                      null;
 
-                  </span>
+                    const noRoteiro =
+                      numeroRoteiro !==
+                      null;
 
-                </button>
-              );
-            },
-          )}
+                    return (
+                      <button
+                        key={
+                          id ||
+                          titulo
+                        }
+                        ref={(
+                          elemento,
+                        ) => {
+                          if (
+                            !id
+                          ) {
+                            return;
+                          }
 
-        </nav>
-      ) : null}
+                          if (
+                            elemento
+                          ) {
+                            botoesPorIdRef.current.set(
+                              id,
+                              elemento,
+                            );
+                          } else {
+                            botoesPorIdRef.current.delete(
+                              id,
+                            );
+                          }
+                        }}
+                        className={
+                          `map-record-item${
+                            ativo
+                              ? ' is-active'
+                              : ''
+                          }${
+                            noRoteiro
+                              ? ' is-in-route'
+                              : ''
+                          }`
+                        }
+                        type="button"
+                        onClick={() =>
+                          lidarCliqueRegistro(
+                            feature,
+                          )
+                        }
+                        aria-label={
+                          modoRoteiro
+                            ? noRoteiro
+                              ? `Remover ${titulo} do roteiro`
+                              : `Adicionar ${titulo} ao roteiro`
+                            : `Abrir ${categoria.toLowerCase()} ${titulo}`
+                        }
+                        aria-current={
+                          ativo
+                            ? 'true'
+                            : undefined
+                        }
+                        aria-pressed={
+                          modoRoteiro
+                            ? noRoteiro
+                            : undefined
+                        }
+                      >
+
+                        <span className="map-record-main">
+
+                          {
+                            numeroRoteiro
+                              ? (
+                                <span
+                                  className="map-route-order"
+                                  aria-label={
+                                    `Posição ${numeroRoteiro} no roteiro`
+                                  }
+                                >
+                                  {
+                                    numeroRoteiro
+                                  }
+                                </span>
+                              )
+                              : null
+                          }
+
+                          <span
+                            className="map-record-title"
+                            title={
+                              titulo
+                            }
+                          >
+                            {
+                              titulo
+                            }
+                          </span>
+
+                        </span>
+
+                        <span
+                          className="map-record-meta"
+                          aria-hidden="true"
+                        >
+
+                          <span
+                            className={
+                              `popup-chip ${classeCategoria}`
+                            }
+                          >
+                            {
+                              categoria
+                            }
+                          </span>
+
+                          <span className="popup-id">
+                            {
+                              id ||
+                              'Sem ID'
+                            }
+                          </span>
+
+                        </span>
+
+                      </button>
+                    );
+                  },
+                )
+              }
+
+            </nav>
+          )
+          : null
+      }
 
     </div>
   );
