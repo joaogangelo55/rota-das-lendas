@@ -5,10 +5,28 @@ import './MapView.css';
 const CENTRO_ARACATI = [-4.57, -37.77];
 const ZOOM_INICIAL = 14;
 
+const CHAVE_LOCAL_STORAGE =
+  'rota-das-lendas:meu-roteiro';
+
+/*
+ * Cinco pontos garantem compatibilidade com navegador móvel:
+ *
+ * origem
+ * waypoint 1
+ * waypoint 2
+ * waypoint 3
+ * destino
+ */
+const MAX_PONTOS_ROTEIRO = 5;
+
 const ROTULOS_CATEGORIA = {
   patrimonio: 'Patrimônio',
   lenda: 'Lenda',
 };
+
+/* =========================================================
+   Utilidades
+   ========================================================= */
 
 function escaparHtml(valor = '') {
   return String(valor)
@@ -20,12 +38,16 @@ function escaparHtml(valor = '') {
 }
 
 function urlSegura(url) {
-  if (typeof url !== 'string') return '';
+  if (typeof url !== 'string') {
+    return '';
+  }
 
   try {
     const parsed = new URL(url);
 
-    return ['http:', 'https:'].includes(parsed.protocol)
+    return ['http:', 'https:'].includes(
+      parsed.protocol,
+    )
       ? parsed.toString()
       : '';
   } catch {
@@ -33,7 +55,205 @@ function urlSegura(url) {
   }
 }
 
-function criarIcone(categoria, numeroRoteiro = null) {
+function obterId(feature) {
+  return (
+    feature?.id ||
+    feature?.properties?.id ||
+    ''
+  );
+}
+
+function obterTitulo(feature) {
+  return (
+    feature?.properties?.titulo ||
+    'Sem título'
+  );
+}
+
+function obterCoordenadas(feature) {
+  if (
+    feature?.geometry?.type !== 'Point'
+  ) {
+    return null;
+  }
+
+  const [
+    longitude,
+    latitude,
+  ] = feature.geometry.coordinates ?? [];
+
+  if (
+    typeof latitude !== 'number' ||
+    typeof longitude !== 'number'
+  ) {
+    return null;
+  }
+
+  return [
+    latitude,
+    longitude,
+  ];
+}
+
+/* =========================================================
+   Roteiro
+   ========================================================= */
+
+function criarItemRoteiro(feature) {
+  const coordenadas =
+    obterCoordenadas(feature);
+
+  if (!coordenadas) {
+    return null;
+  }
+
+  const [
+    latitude,
+    longitude,
+  ] = coordenadas;
+
+  return {
+    id: obterId(feature),
+    titulo: obterTitulo(feature),
+    categoria:
+      feature.properties?.categoria ??
+      '',
+    latitude,
+    longitude,
+  };
+}
+
+function itemRoteiroValido(item) {
+  return (
+    item &&
+    typeof item === 'object' &&
+    typeof item.id === 'string' &&
+    item.id.trim() &&
+    typeof item.latitude === 'number' &&
+    typeof item.longitude === 'number'
+  );
+}
+
+function carregarRoteiroSalvo() {
+  try {
+    const salvo =
+      window.localStorage.getItem(
+        CHAVE_LOCAL_STORAGE,
+      );
+
+    if (!salvo) {
+      return [];
+    }
+
+    const dados =
+      JSON.parse(salvo);
+
+    if (!Array.isArray(dados)) {
+      return [];
+    }
+
+    const idsEncontrados =
+      new Set();
+
+    return dados
+      .filter(itemRoteiroValido)
+      .filter((item) => {
+        if (
+          idsEncontrados.has(item.id)
+        ) {
+          return false;
+        }
+
+        idsEncontrados.add(
+          item.id,
+        );
+
+        return true;
+      })
+      .slice(
+        0,
+        MAX_PONTOS_ROTEIRO,
+      );
+  } catch (error) {
+    console.warn(
+      '[Rota das Lendas] Não foi possível recuperar o roteiro salvo.',
+      error,
+    );
+
+    return [];
+  }
+}
+
+function criarUrlGoogleMapsRoteiro(
+  roteiro,
+) {
+  if (
+    !Array.isArray(roteiro) ||
+    roteiro.length < 2
+  ) {
+    return '';
+  }
+
+  const primeiro =
+    roteiro[0];
+
+  const ultimo =
+    roteiro[
+      roteiro.length - 1
+    ];
+
+  const intermediarios =
+    roteiro.slice(
+      1,
+      -1,
+    );
+
+  const coordenada = (
+    item,
+  ) =>
+    `${item.latitude},${item.longitude}`;
+
+  const parametros =
+    new URLSearchParams({
+      api: '1',
+
+      origin:
+        coordenada(
+          primeiro,
+        ),
+
+      destination:
+        coordenada(
+          ultimo,
+        ),
+    });
+
+  if (
+    intermediarios.length >
+    0
+  ) {
+    parametros.set(
+      'waypoints',
+
+      intermediarios
+        .map(coordenada)
+        .join('|'),
+    );
+  }
+
+  return (
+    `https://www.google.com/maps/dir/?${parametros.toString()}`
+  );
+}
+
+/* =========================================================
+   Marcadores
+   ========================================================= */
+
+function criarIcone(
+  categoria,
+  numeroRoteiro = null,
+) {
   const letra =
     categoria === 'lenda'
       ? 'L'
@@ -54,24 +274,39 @@ function criarIcone(categoria, numeroRoteiro = null) {
       : '';
 
   return L.divIcon({
-    className: 'custom-marker-wrapper',
+    className:
+      'custom-marker-wrapper',
 
     html: `
       <span
         class="custom-marker ${classe}${classeRoteiro}"
         aria-hidden="true"
       >
-        <span>${conteudo}</span>
+        <span>
+          ${conteudo}
+        </span>
       </span>
     `,
 
-    iconSize: [38, 38],
-    iconAnchor: [19, 19],
-    popupAnchor: [0, -20],
+    iconSize:
+      [38, 38],
+
+    iconAnchor:
+      [19, 19],
+
+    popupAnchor:
+      [0, -20],
   });
 }
 
-function resolverFonte(codigo, fontes) {
+/* =========================================================
+   Fontes
+   ========================================================= */
+
+function resolverFonte(
+  codigo,
+  fontes,
+) {
   const fonte =
     codigo
       ? fontes?.[codigo]
@@ -85,27 +320,26 @@ function resolverFonte(codigo, fontes) {
   };
 }
 
-function criarUrlComoChegar(feature) {
-  if (
-    feature?.geometry?.type !==
-    'Point'
-  ) {
+/* =========================================================
+   Como chegar
+   ========================================================= */
+
+function criarUrlComoChegar(
+  feature,
+) {
+  const coordenadas =
+    obterCoordenadas(
+      feature,
+    );
+
+  if (!coordenadas) {
     return '';
   }
 
   const [
-    longitude,
     latitude,
-  ] =
-    feature.geometry.coordinates ??
-    [];
-
-  if (
-    typeof latitude !== 'number' ||
-    typeof longitude !== 'number'
-  ) {
-    return '';
-  }
+    longitude,
+  ] = coordenadas;
 
   return (
     'https://www.google.com/maps/dir/?api=1&destination=' +
@@ -115,17 +349,29 @@ function criarUrlComoChegar(feature) {
   );
 }
 
-function obterTextoIdentidade(properties) {
+/* =========================================================
+   Conteúdo das identidades
+   ========================================================= */
+
+function obterTextoIdentidade(
+  properties,
+) {
   if (
     properties.categoria ===
     'lenda'
   ) {
-    return (
+    if (
       typeof properties.narrativa ===
         'string' &&
       properties.narrativa.trim()
-        ? properties.narrativa.trim()
-        : 'Narrativa ainda não cadastrada para esta lenda.'
+    ) {
+      return (
+        properties.narrativa.trim()
+      );
+    }
+
+    return (
+      'Narrativa ainda não cadastrada para esta lenda.'
     );
   }
 
@@ -138,7 +384,9 @@ function obterTextoIdentidade(properties) {
         'string' &&
       properties.texto_historico.trim()
     ) {
-      return properties.texto_historico.trim();
+      return (
+        properties.texto_historico.trim()
+      );
     }
 
     if (
@@ -146,7 +394,9 @@ function obterTextoIdentidade(properties) {
         'string' &&
       properties.descricao.trim()
     ) {
-      return properties.descricao.trim();
+      return (
+        properties.descricao.trim()
+      );
     }
 
     return (
@@ -160,7 +410,9 @@ function obterTextoIdentidade(properties) {
   );
 }
 
-function formatarTextoEmParagrafos(texto) {
+function formatarTextoEmParagrafos(
+  texto,
+) {
   const blocos =
     String(texto ?? '')
       .split(/\n\s*\n/)
@@ -170,26 +422,38 @@ function formatarTextoEmParagrafos(texto) {
       )
       .filter(Boolean);
 
-  if (!blocos.length) {
+  if (
+    blocos.length === 0
+  ) {
     return (
       '<p>Conteúdo ainda não disponível.</p>'
     );
   }
 
   return blocos
-    .map(
-      (bloco) =>
-        `<p>${escaparHtml(
+    .map((bloco) => {
+      const seguro =
+        escaparHtml(
           bloco,
         ).replaceAll(
           '\n',
           '<br>',
-        )}</p>`,
-    )
+        );
+
+      return (
+        `<p>${seguro}</p>`
+      );
+    })
     .join('');
 }
 
-function criarHtmlImagem(properties) {
+/* =========================================================
+   Imagens
+   ========================================================= */
+
+function criarHtmlImagem(
+  properties,
+) {
   const imagem =
     properties.imagem;
 
@@ -241,16 +505,24 @@ function criarHtmlImagem(properties) {
 
   const creditoHtml =
     credito
-      ? `<span>${escaparHtml(
-          credito,
-        )}</span>`
+      ? `
+        <span>
+          ${escaparHtml(
+            credito,
+          )}
+        </span>
+      `
       : '';
 
   const licencaHtml =
     licenca
       ? `
-        <span class="popup-media-license">
-          ${escaparHtml(licenca)}
+        <span
+          class="popup-media-license"
+        >
+          ${escaparHtml(
+            licenca,
+          )}
         </span>
       `
       : '';
@@ -270,23 +542,34 @@ function criarHtmlImagem(properties) {
       `
       : '';
 
+  const possuiLegenda =
+    creditoHtml ||
+    licencaHtml ||
+    fonteHtml;
+
   return `
-    <figure class="popup-media">
+    <figure
+      class="popup-media"
+    >
 
       <img
-        src="${escaparHtml(src)}"
-        alt="${escaparHtml(alt)}"
+        src="${escaparHtml(
+          src,
+        )}"
+        alt="${escaparHtml(
+          alt,
+        )}"
         loading="lazy"
         decoding="async"
         onerror="this.closest('.popup-media').style.display='none'"
       >
 
       ${
-        creditoHtml ||
-        licencaHtml ||
-        fonteHtml
+        possuiLegenda
           ? `
-            <figcaption class="popup-media-caption">
+            <figcaption
+              class="popup-media-caption"
+            >
               ${creditoHtml}
               ${licencaHtml}
               ${fonteHtml}
@@ -299,13 +582,16 @@ function criarHtmlImagem(properties) {
   `;
 }
 
+/* =========================================================
+   Popup
+   ========================================================= */
+
 function conteudoPopup(
   feature,
   fontes,
 ) {
   const p =
-    feature.properties ??
-    {};
+    feature.properties ?? {};
 
   const titulo =
     escaparHtml(
@@ -324,14 +610,14 @@ function conteudoPopup(
 
   const id =
     escaparHtml(
-      feature.id ||
-      p.id ||
+      obterId(
+        feature,
+      ) ||
       'Sem ID',
     );
 
   const classeCategoria =
-    p.categoria ===
-    'lenda'
+    p.categoria === 'lenda'
       ? 'popup-chip-lenda'
       : 'popup-chip-patrimonio';
 
@@ -372,7 +658,9 @@ function conteudoPopup(
           rel="noopener noreferrer"
         >
           Como chegar
-          <span aria-hidden="true">↗</span>
+          <span aria-hidden="true">
+            ↗
+          </span>
         </a>
       `
       : '';
@@ -392,9 +680,13 @@ function conteudoPopup(
       : '';
 
   return `
-    <article class="popup-content">
+    <article
+      class="popup-content"
+    >
 
-      <div class="popup-topline">
+      <div
+        class="popup-topline"
+      >
 
         <span
           class="popup-chip ${classeCategoria}"
@@ -402,7 +694,9 @@ function conteudoPopup(
           ${categoria}
         </span>
 
-        <span class="popup-id">
+        <span
+          class="popup-id"
+        >
           ${id}
         </span>
 
@@ -414,11 +708,15 @@ function conteudoPopup(
 
       ${imagemHtml}
 
-      <div class="popup-description">
+      <div
+        class="popup-description"
+      >
         ${textoIdentidade}
       </div>
 
-      <div class="popup-actions">
+      <div
+        class="popup-actions"
+      >
         ${botaoRota}
         ${botaoFonte}
       </div>
@@ -427,48 +725,9 @@ function conteudoPopup(
   `;
 }
 
-function obterId(feature) {
-  return (
-    feature?.id ||
-    feature?.properties?.id ||
-    ''
-  );
-}
-
-function obterTitulo(feature) {
-  return (
-    feature?.properties?.titulo ||
-    'Sem título'
-  );
-}
-
-function obterCoordenadas(feature) {
-  if (
-    feature?.geometry?.type !==
-    'Point'
-  ) {
-    return null;
-  }
-
-  const [
-    longitude,
-    latitude,
-  ] =
-    feature.geometry.coordinates ??
-    [];
-
-  if (
-    typeof latitude !== 'number' ||
-    typeof longitude !== 'number'
-  ) {
-    return null;
-  }
-
-  return [
-    latitude,
-    longitude,
-  ];
-}
+/* =========================================================
+   Componente
+   ========================================================= */
 
 export default function MapView({
   registros,
@@ -484,66 +743,135 @@ export default function MapView({
     useRef(null);
 
   const marcadoresPorIdRef =
-    useRef(new Map());
+    useRef(
+      new Map(),
+    );
 
   const botoesPorIdRef =
-    useRef(new Map());
+    useRef(
+      new Map(),
+    );
 
   const [
     registroSelecionadoId,
     setRegistroSelecionadoId,
-  ] =
-    useState('');
+  ] = useState('');
 
   const [
     modoRoteiro,
     setModoRoteiro,
-  ] =
-    useState(false);
+  ] = useState(false);
 
+  /*
+   * O roteiro passa a armazenar também as coordenadas.
+   *
+   * Isso permite:
+   * - persistir com localStorage;
+   * - trocar os filtros sem perder pontos;
+   * - gerar a rota do Google Maps;
+   * - preservar a ordem escolhida.
+   */
   const [
-    roteiroIds,
-    setRoteiroIds,
-  ] =
-    useState([]);
+    roteiro,
+    setRoteiro,
+  ] = useState(
+    carregarRoteiroSalvo,
+  );
+
+  /* =======================================================
+     Ordenação da lista
+     ======================================================= */
 
   const registrosOrdenados =
-    useMemo(
-      () =>
-        [...registros].sort(
-          (a, b) =>
+    useMemo(() => {
+      return [
+        ...registros,
+      ].sort(
+        (a, b) =>
+          obterTitulo(
+            a,
+          ).localeCompare(
             obterTitulo(
-              a,
-            ).localeCompare(
-              obterTitulo(
-                b,
-              ),
-              'pt-BR',
-              {
-                sensitivity:
-                  'base',
-              },
+              b,
             ),
-        ),
-      [registros],
-    );
+            'pt-BR',
+            {
+              sensitivity:
+                'base',
+            },
+          ),
+      );
+    }, [
+      registros,
+    ]);
+
+  /* =======================================================
+     Índice do roteiro
+     ======================================================= */
 
   const ordemRoteiroPorId =
+    useMemo(() => {
+      return new Map(
+        roteiro.map(
+          (
+            item,
+            index,
+          ) => [
+            item.id,
+            index + 1,
+          ],
+        ),
+      );
+    }, [
+      roteiro,
+    ]);
+
+  const urlGoogleMaps =
     useMemo(
       () =>
-        new Map(
-          roteiroIds.map(
-            (
-              id,
-              index,
-            ) => [
-              id,
-              index + 1,
-            ],
-          ),
+        criarUrlGoogleMapsRoteiro(
+          roteiro,
         ),
-      [roteiroIds],
+      [
+        roteiro,
+      ],
     );
+
+  /* =======================================================
+     Persistência local
+     ======================================================= */
+
+  useEffect(() => {
+    try {
+      if (
+        roteiro.length === 0
+      ) {
+        window.localStorage.removeItem(
+          CHAVE_LOCAL_STORAGE,
+        );
+
+        return;
+      }
+
+      window.localStorage.setItem(
+        CHAVE_LOCAL_STORAGE,
+        JSON.stringify(
+          roteiro,
+        ),
+      );
+    } catch (error) {
+      console.warn(
+        '[Rota das Lendas] Não foi possível salvar o roteiro.',
+        error,
+      );
+    }
+  }, [
+    roteiro,
+  ]);
+
+  /* =======================================================
+     Inicialização do mapa
+     ======================================================= */
 
   useEffect(() => {
     if (
@@ -631,6 +959,10 @@ export default function MapView({
     };
   }, []);
 
+  /* =======================================================
+     Renderização dos registros do mapa
+     ======================================================= */
+
   useEffect(() => {
     const mapa =
       mapaRef.current;
@@ -666,8 +998,7 @@ export default function MapView({
         const [
           latitude,
           longitude,
-        ] =
-          coordenadas;
+        ] = coordenadas;
 
         const categoria =
           feature.properties?.categoria;
@@ -682,6 +1013,11 @@ export default function MapView({
             feature,
           );
 
+        const numeroRoteiro =
+          ordemRoteiroPorId.get(
+            id,
+          ) ?? null;
+
         const marcador =
           L.marker(
             [
@@ -692,6 +1028,7 @@ export default function MapView({
               icon:
                 criarIcone(
                   categoria,
+                  numeroRoteiro,
                 ),
 
               keyboard:
@@ -748,10 +1085,11 @@ export default function MapView({
         if (id) {
           marcador.on(
             'popupopen',
-            () =>
+            () => {
               setRegistroSelecionadoId(
                 id,
-              ),
+              );
+            },
           );
 
           marcador.on(
@@ -761,8 +1099,7 @@ export default function MapView({
                 (
                   idAtual,
                 ) =>
-                  idAtual ===
-                  id
+                  idAtual === id
                     ? ''
                     : idAtual,
               );
@@ -788,9 +1125,15 @@ export default function MapView({
       },
     );
 
+    /*
+     * Mantemos o comportamento atual de enquadramento.
+     *
+     * Posteriormente podemos fixar o núcleo histórico
+     * como enquadramento inicial, se desejado.
+     */
+
     if (
-      limites.length >
-      1
+      limites.length > 1
     ) {
       mapa.fitBounds(
         limites,
@@ -803,8 +1146,7 @@ export default function MapView({
         },
       );
     } else if (
-      limites.length ===
-      1
+      limites.length === 1
     ) {
       mapa.setView(
         limites[0],
@@ -819,47 +1161,12 @@ export default function MapView({
   }, [
     registros,
     fontes,
-  ]);
-
-  useEffect(() => {
-    registros.forEach(
-      (feature) => {
-        const id =
-          obterId(
-            feature,
-          );
-
-        if (!id) {
-          return;
-        }
-
-        const marcador =
-          marcadoresPorIdRef.current.get(
-            id,
-          );
-
-        if (!marcador) {
-          return;
-        }
-
-        const numeroRoteiro =
-          ordemRoteiroPorId.get(
-            id,
-          ) ??
-          null;
-
-        marcador.setIcon(
-          criarIcone(
-            feature.properties?.categoria,
-            numeroRoteiro,
-          ),
-        );
-      },
-    );
-  }, [
-    registros,
     ordemRoteiroPorId,
   ]);
+
+  /* =======================================================
+     Seleção atualmente aberta
+     ======================================================= */
 
   useEffect(() => {
     setRegistroSelecionadoId(
@@ -870,13 +1177,16 @@ export default function MapView({
           return '';
         }
 
-        return registros.some(
-          (feature) =>
-            obterId(
-              feature,
-            ) ===
-            idAtual,
-        )
+        const continuaVisivel =
+          registros.some(
+            (feature) =>
+              obterId(
+                feature,
+              ) ===
+              idAtual,
+          );
+
+        return continuaVisivel
           ? idAtual
           : '';
       },
@@ -884,6 +1194,10 @@ export default function MapView({
   }, [
     registros,
   ]);
+
+  /* =======================================================
+     Scroll automático da lista
+     ======================================================= */
 
   useEffect(() => {
     if (
@@ -915,45 +1229,66 @@ export default function MapView({
     registroSelecionadoId,
   ]);
 
+  /* =======================================================
+     Adicionar / remover do roteiro
+     ======================================================= */
+
   function alternarRegistroNoRoteiro(
     feature,
   ) {
-    const id =
-      obterId(
+    const novoItem =
+      criarItemRoteiro(
         feature,
       );
 
-    if (!id) {
+    if (
+      !novoItem ||
+      !novoItem.id
+    ) {
       return;
     }
 
-    setRoteiroIds(
+    setRoteiro(
       (
-        idsAtuais,
+        roteiroAtual,
       ) => {
-        if (
-          idsAtuais.includes(
-            id,
-          )
-        ) {
-          return idsAtuais.filter(
-            (itemId) =>
-              itemId !==
-              id,
+        const jaExiste =
+          roteiroAtual.some(
+            (item) =>
+              item.id ===
+              novoItem.id,
+          );
+
+        if (jaExiste) {
+          return roteiroAtual.filter(
+            (item) =>
+              item.id !==
+              novoItem.id,
           );
         }
 
+        if (
+          roteiroAtual.length >=
+          MAX_PONTOS_ROTEIRO
+        ) {
+          return roteiroAtual;
+        }
+
         return [
-          ...idsAtuais,
-          id,
+          ...roteiroAtual,
+          novoItem,
         ];
       },
     );
   }
 
   function limparRoteiro() {
-    setRoteiroIds([]);
+    setRoteiro([]);
   }
+
+  /* =======================================================
+     Abrir ficha
+     ======================================================= */
 
   function abrirRegistro(
     feature,
@@ -987,8 +1322,7 @@ export default function MapView({
     const [
       latitude,
       longitude,
-    ] =
-      coordenadas;
+    ] = coordenadas;
 
     const destino =
       L.latLng(
@@ -1015,9 +1349,7 @@ export default function MapView({
       id,
     );
 
-    if (
-      !precisaMover
-    ) {
+    if (!precisaMover) {
       marcador.openPopup();
 
       return;
@@ -1025,8 +1357,9 @@ export default function MapView({
 
     mapa.once(
       'moveend',
-      () =>
-        marcador.openPopup(),
+      () => {
+        marcador.openPopup();
+      },
     );
 
     mapa.flyTo(
@@ -1042,12 +1375,14 @@ export default function MapView({
     );
   }
 
+  /* =======================================================
+     Clique da lista
+     ======================================================= */
+
   function lidarCliqueRegistro(
     feature,
   ) {
-    if (
-      modoRoteiro
-    ) {
+    if (modoRoteiro) {
       alternarRegistroNoRoteiro(
         feature,
       );
@@ -1060,21 +1395,27 @@ export default function MapView({
     );
   }
 
+  /* =======================================================
+     Interface
+     ======================================================= */
+
   return (
     <div className="map-view-shell">
 
       <div
-        ref={
-          elementoMapaRef
-        }
+        ref={elementoMapaRef}
         className="map-container"
         role="region"
         aria-label="Mapa interativo de Aracati com registros culturais georreferenciados"
       />
 
+      {/* ===================================================
+          Ferramentas de roteiro
+          =================================================== */}
+
       <div
         className="map-route-toolbar"
-        aria-label="Ferramentas de roteiro"
+        aria-label="Ferramentas do roteiro personalizado"
       >
 
         <button
@@ -1089,14 +1430,14 @@ export default function MapView({
           aria-pressed={
             modoRoteiro
           }
-          onClick={() =>
+          onClick={() => {
             setModoRoteiro(
               (
                 ativo,
               ) =>
                 !ativo,
-            )
-          }
+            );
+          }}
         >
 
           <span>
@@ -1110,19 +1451,18 @@ export default function MapView({
           <span
             className="map-route-count"
             aria-label={
-              `${roteiroIds.length} ponto(s) no roteiro`
+              `${roteiro.length} ponto(s) selecionado(s)`
             }
           >
             {
-              roteiroIds.length
+              roteiro.length
             }
           </span>
 
         </button>
 
         {
-          roteiroIds.length >
-          0
+          roteiro.length > 0
             ? (
               <button
                 className="map-route-clear"
@@ -1138,16 +1478,48 @@ export default function MapView({
         }
 
         {
+          roteiro.length >= 2 &&
+          urlGoogleMaps
+            ? (
+              <a
+                className="map-route-open"
+                href={
+                  urlGoogleMaps
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Abrir no Google Maps
+                <span aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            )
+            : null
+        }
+
+        {
           modoRoteiro
             ? (
-              <p className="map-route-hint">
-                Clique nos registros da lista para adicionar ou remover pontos.
+              <p
+                className="map-route-hint"
+              >
+                {
+                  roteiro.length <
+                  MAX_PONTOS_ROTEIRO
+                    ? `Escolha os pontos na ordem da visita. Clique novamente para remover. Máximo de ${MAX_PONTOS_ROTEIRO} pontos.`
+                    : `Limite de ${MAX_PONTOS_ROTEIRO} pontos atingido. Remova um ponto para escolher outro.`
+                }
               </p>
             )
             : null
         }
 
       </div>
+
+      {/* ===================================================
+          Lista lateral
+          =================================================== */}
 
       {
         registrosOrdenados.length >
@@ -1204,24 +1576,27 @@ export default function MapView({
                       numeroRoteiro !==
                       null;
 
+                    const limiteAtingido =
+                      modoRoteiro &&
+                      !noRoteiro &&
+                      roteiro.length >=
+                        MAX_PONTOS_ROTEIRO;
+
                     return (
                       <button
                         key={
                           id ||
                           titulo
                         }
+
                         ref={(
                           elemento,
                         ) => {
-                          if (
-                            !id
-                          ) {
+                          if (!id) {
                             return;
                           }
 
-                          if (
-                            elemento
-                          ) {
+                          if (elemento) {
                             botoesPorIdRef.current.set(
                               id,
                               elemento,
@@ -1232,6 +1607,7 @@ export default function MapView({
                             );
                           }
                         }}
+
                         className={
                           `map-record-item${
                             ativo
@@ -1243,12 +1619,19 @@ export default function MapView({
                               : ''
                           }`
                         }
+
                         type="button"
-                        onClick={() =>
+
+                        disabled={
+                          limiteAtingido
+                        }
+
+                        onClick={() => {
                           lidarCliqueRegistro(
                             feature,
-                          )
-                        }
+                          );
+                        }}
+
                         aria-label={
                           modoRoteiro
                             ? noRoteiro
@@ -1256,11 +1639,13 @@ export default function MapView({
                               : `Adicionar ${titulo} ao roteiro`
                             : `Abrir ${categoria.toLowerCase()} ${titulo}`
                         }
+
                         aria-current={
                           ativo
                             ? 'true'
                             : undefined
                         }
+
                         aria-pressed={
                           modoRoteiro
                             ? noRoteiro
@@ -1268,7 +1653,9 @@ export default function MapView({
                         }
                       >
 
-                        <span className="map-record-main">
+                        <span
+                          className="map-record-main"
+                        >
 
                           {
                             numeroRoteiro
@@ -1315,7 +1702,9 @@ export default function MapView({
                             }
                           </span>
 
-                          <span className="popup-id">
+                          <span
+                            className="popup-id"
+                          >
                             {
                               id ||
                               'Sem ID'

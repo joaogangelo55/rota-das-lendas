@@ -1,4 +1,6 @@
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const caminhoJson = new URL(
   '../src/data/dados.json',
@@ -8,6 +10,10 @@ const caminhoJson = new URL(
 const caminhoGeojson = new URL(
   '../public/data/dados.geojson',
   import.meta.url,
+);
+
+const diretorioPublic = fileURLToPath(
+  new URL('../public/', import.meta.url),
 );
 
 function lerJson(caminho) {
@@ -55,22 +61,46 @@ function valorNuloOuTexto(
   );
 }
 
+function textoNaoVazio(
+  valor,
+) {
+  return (
+    typeof valor === 'string' &&
+    valor.trim().length > 0
+  );
+}
+
 function textoValidoOuNull(
   valor,
 ) {
-  if (valor === null) {
-    return true;
-  }
+  return (
+    valor === null ||
+    textoNaoVazio(valor)
+  );
+}
 
+function urlHttpValida(
+  valor,
+) {
   if (
-    typeof valor !== 'string'
+    typeof valor !== 'string' ||
+    !valor.trim()
   ) {
     return false;
   }
 
-  return (
-    valor.trim().length > 0
-  );
+  try {
+    const url = new URL(
+      valor,
+    );
+
+    return (
+      url.protocol === 'http:' ||
+      url.protocol === 'https:'
+    );
+  } catch {
+    return false;
+  }
 }
 
 function obterIdGeojson(
@@ -232,6 +262,9 @@ const patrimonios =
 const lendas =
   dados.lendas ?? [];
 
+const fontes =
+  dados.fontes ?? {};
+
 const features =
   geojson.features ?? [];
 
@@ -245,9 +278,17 @@ const featuresPorId =
     ),
   );
 
+const registrosCanonicos = [
+  ...patrimonios,
+  ...lendas,
+];
+
 /* =========================================================
-   T13 — narrativas das lendas
+   T13 — estrutura das narrativas
    ========================================================= */
+
+const quantidadeErrosAntesT13 =
+  erros.length;
 
 for (
   const lenda of
@@ -260,7 +301,8 @@ for (
 }
 
 if (
-  erros.length === 0
+  erros.length ===
+  quantidadeErrosAntesT13
 ) {
   console.log(
     `PASSOU — T13: ${lendas.length} lendas possuem campo narrativa estruturado.`,
@@ -268,7 +310,7 @@ if (
 }
 
 /* =========================================================
-   T14 — textos históricos dos patrimônios
+   T14 — estrutura dos textos históricos
    ========================================================= */
 
 const quantidadeErrosAntesT14 =
@@ -294,16 +336,11 @@ if (
 }
 
 /* =========================================================
-   T15 — estrutura e sincronização do conteúdo da identidade
+   T15 — sincronização JSON ↔ GeoJSON
    ========================================================= */
 
 const quantidadeErrosAntesT15 =
   erros.length;
-
-const registrosCanonicos = [
-  ...patrimonios,
-  ...lendas,
-];
 
 for (
   const registro of
@@ -402,7 +439,253 @@ if (
 }
 
 /* =========================================================
-   Resultado
+   T16 — 26/26 lendas com narrativa
+   ========================================================= */
+
+const quantidadeErrosAntesT16 =
+  erros.length;
+
+for (
+  const lenda of
+  lendas
+) {
+  if (
+    !textoNaoVazio(
+      lenda.narrativa,
+    )
+  ) {
+    falhar(
+      lenda.id ?? 'Lenda sem ID',
+      'narrativa final não está preenchida.',
+    );
+  }
+}
+
+if (
+  erros.length ===
+  quantidadeErrosAntesT16
+) {
+  console.log(
+    `PASSOU — T16: ${lendas.length}/${lendas.length} lendas possuem narrativa preenchida.`,
+  );
+}
+
+/* =========================================================
+   T17 — 16/16 patrimônios com texto
+   ========================================================= */
+
+const quantidadeErrosAntesT17 =
+  erros.length;
+
+for (
+  const patrimonio of
+  patrimonios
+) {
+  if (
+    !textoNaoVazio(
+      patrimonio.texto_historico,
+    )
+  ) {
+    falhar(
+      patrimonio.id ?? 'Patrimônio sem ID',
+      'texto histórico final não está preenchido.',
+    );
+  }
+}
+
+if (
+  erros.length ===
+  quantidadeErrosAntesT17
+) {
+  console.log(
+    `PASSOU — T17: ${patrimonios.length}/${patrimonios.length} patrimônios possuem texto histórico preenchido.`,
+  );
+}
+
+/* =========================================================
+   T18 — imagens locais realmente existem
+   ========================================================= */
+
+const quantidadeErrosAntesT18 =
+  erros.length;
+
+let imagensLocaisVerificadas = 0;
+
+for (
+  const registro of
+  registrosCanonicos
+) {
+  const src =
+    typeof registro.imagem?.src === 'string'
+      ? registro.imagem.src.trim()
+      : '';
+
+  if (!src) {
+    continue;
+  }
+
+  if (
+    src.startsWith('http://') ||
+    src.startsWith('https://')
+  ) {
+    continue;
+  }
+
+  if (
+    !src.startsWith('/')
+  ) {
+    falhar(
+      registro.id ?? 'Registro sem ID',
+      `imagem local deve iniciar com "/": ${src}`,
+    );
+
+    continue;
+  }
+
+  const caminhoRelativo =
+    src.replace(
+      /^\/+/,
+      '',
+    );
+
+  const caminhoArquivo =
+    path.resolve(
+      diretorioPublic,
+      caminhoRelativo,
+    );
+
+  const caminhoPublicResolvido =
+    path.resolve(
+      diretorioPublic,
+    );
+
+  if (
+    !caminhoArquivo.startsWith(
+      `${caminhoPublicResolvido}${path.sep}`,
+    )
+  ) {
+    falhar(
+      registro.id ?? 'Registro sem ID',
+      `caminho de imagem inválido: ${src}`,
+    );
+
+    continue;
+  }
+
+  imagensLocaisVerificadas += 1;
+
+  if (
+    !fs.existsSync(
+      caminhoArquivo,
+    )
+  ) {
+    falhar(
+      registro.id ?? 'Registro sem ID',
+      `arquivo de imagem não encontrado: ${src}`,
+    );
+
+    continue;
+  }
+
+  const estatistica =
+    fs.statSync(
+      caminhoArquivo,
+    );
+
+  if (
+    !estatistica.isFile()
+  ) {
+    falhar(
+      registro.id ?? 'Registro sem ID',
+      `referência de imagem não aponta para arquivo: ${src}`,
+    );
+  }
+}
+
+if (
+  erros.length ===
+  quantidadeErrosAntesT18
+) {
+  console.log(
+    `PASSOU — T18: ${imagensLocaisVerificadas} referências locais de imagem apontam para arquivos existentes.`,
+  );
+}
+
+/* =========================================================
+   T19 — fontes principais rastreáveis
+   ========================================================= */
+
+const quantidadeErrosAntesT19 =
+  erros.length;
+
+for (
+  const registro of
+  registrosCanonicos
+) {
+  const id =
+    registro.id ??
+    'Registro sem ID';
+
+  const codigoFonte =
+    typeof registro.fonte_principal === 'string'
+      ? registro.fonte_principal.trim()
+      : '';
+
+  if (!codigoFonte) {
+    falhar(
+      id,
+      'fonte_principal não está preenchida.',
+    );
+
+    continue;
+  }
+
+  const fonte =
+    fontes[codigoFonte];
+
+  if (!fonte) {
+    falhar(
+      id,
+      `fonte_principal ${codigoFonte} não existe no catálogo de fontes.`,
+    );
+
+    continue;
+  }
+
+  if (
+    !textoNaoVazio(
+      fonte.referencia,
+    )
+  ) {
+    falhar(
+      id,
+      `fonte ${codigoFonte} não possui referência textual.`,
+    );
+  }
+
+  if (
+    !urlHttpValida(
+      fonte.url,
+    )
+  ) {
+    falhar(
+      id,
+      `fonte ${codigoFonte} não possui URL HTTP/HTTPS válida.`,
+    );
+  }
+}
+
+if (
+  erros.length ===
+  quantidadeErrosAntesT19
+) {
+  console.log(
+    `PASSOU — T19: ${registrosCanonicos.length}/${registrosCanonicos.length} registros possuem fonte principal rastreável no catálogo S01–S32.`,
+  );
+}
+
+/* =========================================================
+   RESULTADO FINAL
    ========================================================= */
 
 if (
@@ -411,7 +694,7 @@ if (
   console.error('');
 
   console.error(
-    'FALHOU — validação da Identidade Cultural v1.0.',
+    'FALHOU — validação final da Identidade Cultural.',
   );
 
   console.error('');
@@ -431,9 +714,9 @@ if (
 console.log('');
 
 console.log(
-  'RESULTADO: modelo de narrativa, texto histórico e imagem válido.',
+  'RESULTADO: Identidade Cultural validada para o fechamento do protótipo.',
 );
 
 console.log(
-  `Resumo — ${lendas.length} lendas; ${patrimonios.length} patrimônios; ${registrosCanonicos.length} registros editoriais.`,
+  `Resumo — ${lendas.length} lendas; ${patrimonios.length} patrimônios; ${registrosCanonicos.length} registros; ${imagensLocaisVerificadas} imagens locais verificadas.`,
 );
