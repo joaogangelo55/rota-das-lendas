@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import './MapView.css';
 
-const CENTRO_ARACATI = [-4.57, -37.77];
-const ZOOM_INICIAL = 14;
+// Centro aproximado do núcleo histórico: referência de navegação, não um novo registro cultural.
+const CENTRO_ARACATI = [-4.566, -37.772];
+const ZOOM_INICIAL = 15;
 
 const CHAVE_LOCAL_STORAGE =
   'rota-das-lendas:meu-roteiro';
@@ -253,25 +254,20 @@ function criarUrlGoogleMapsRoteiro(
 function criarIcone(
   categoria,
   numeroRoteiro = null,
+  quantidade = 1,
 ) {
-  const letra =
-    categoria === 'lenda'
-      ? 'L'
-      : 'P';
-
-  const conteudo =
-    numeroRoteiro ??
-    letra;
-
-  const classe =
-    categoria === 'lenda'
-      ? 'marker-lenda'
-      : 'marker-patrimonio';
-
-  const classeRoteiro =
-    numeroRoteiro
-      ? ' marker-roteiro'
-      : '';
+  const letra = categoria === 'lenda' ? 'L' : 'P';
+  const agrupado = quantidade > 1;
+  // O número mostra quantos REGISTROS compartilham as coordenadas,
+  // sem inventar deslocamentos geográficos no mapa.
+  const conteudo = agrupado ? quantidade : numeroRoteiro ?? letra;
+  const classe = categoria === 'lenda'
+    ? 'marker-lenda'
+    : categoria === 'patrimonio'
+      ? 'marker-patrimonio'
+      : 'marker-misto';
+  const classeRoteiro = !agrupado && numeroRoteiro ? ' marker-roteiro' : '';
+  const classeGrupo = agrupado ? ' marker-agrupado' : '';
 
   return L.divIcon({
     className:
@@ -279,7 +275,7 @@ function criarIcone(
 
     html: `
       <span
-        class="custom-marker ${classe}${classeRoteiro}"
+        class="custom-marker ${classe}${classeRoteiro}${classeGrupo}"
         aria-hidden="true"
       >
         <span>
@@ -726,6 +722,63 @@ function conteudoPopup(
 }
 
 /* =========================================================
+   Registros que compartilham a mesma coordenada
+   ========================================================= */
+
+function agruparPorCoordenadas(registros) {
+  const grupos = new Map();
+
+  registros.forEach((feature) => {
+    const coordenadas = obterCoordenadas(feature);
+    if (!coordenadas) return;
+    // Compara as coordenadas registradas, sem arredondá-las ou alterá-las.
+    const chave = JSON.stringify(coordenadas);
+    if (!grupos.has(chave)) {
+      grupos.set(chave, { coordenadas, registros: [] });
+    }
+    grupos.get(chave).registros.push(feature);
+  });
+
+  return [...grupos.values()];
+}
+
+function criarHtmlGrupo(registrosDoLocal, fontes, idAberto = '') {
+  const quantidade = registrosDoLocal.length;
+  const linhas = [...registrosDoLocal]
+    .sort((a, b) => obterTitulo(a).localeCompare(obterTitulo(b), 'pt-BR'))
+    .map((feature) => {
+      const id = obterId(feature);
+      const titulo = escaparHtml(obterTitulo(feature));
+      const categoria = feature.properties?.categoria === 'lenda' ? 'Lenda' : 'Patrimônio';
+      const aberto = id === idAberto ? ' open' : '';
+
+      // <details>/<summary> funcionam por toque, teclado e leitor de tela,
+      // sem dependências extras e sem mover os registros no mapa.
+      return `
+        <details class="popup-grupo-registro"${aberto}>
+          <summary class="popup-grupo-item">
+            <span class="popup-grupo-item-titulo">${titulo}</span>
+            <small>${categoria}</small>
+          </summary>
+          <div class="popup-grupo-detalhe">${conteudoPopup(feature, fontes)}</div>
+        </details>
+      `;
+    }).join('');
+
+  return `
+    <section class="popup-grupo" aria-label="Registros compartilhando este ponto">
+      <div class="popup-grupo-header">
+        <span class="popup-grupo-contador">${quantidade} registros</span>
+        <h3>Histórias neste ponto</h3>
+        <p>Estes registros compartilham uma mesma coordenada de referência.
+          Toque em um título para ler a narrativa.</p>
+      </div>
+      <div class="popup-grupo-itens">${linhas}</div>
+    </section>
+  `;
+}
+
+/* =========================================================
    Componente
    ========================================================= */
 
@@ -747,10 +800,15 @@ export default function MapView({
       new Map(),
     );
 
+  const gruposPorIdRef = useRef(new Map());
+
   const botoesPorIdRef =
     useRef(
       new Map(),
     );
+
+  // Distingue uma troca de filtro da atualização visual dos números do roteiro.
+  const registrosAnterioresRef = useRef(null);
 
   const [
     registroSelecionadoId,
@@ -761,6 +819,10 @@ export default function MapView({
     modoRoteiro,
     setModoRoteiro,
   ] = useState(false);
+
+  // No celular, a lista só ocupa espaço quando a pessoa solicita.
+  const [listaAberta, setListaAberta] = useState(false);
+  const [popupAberto, setPopupAberto] = useState(false);
 
   /*
    * O roteiro passa a armazenar também as coordenadas.
@@ -944,8 +1006,22 @@ export default function MapView({
     mapaRef.current =
       mapa;
 
+    // Leaflet precisa ser avisado quando o contêiner muda de tamanho
+    // (orientação do celular, barra do navegador ou layout responsivo).
+    const elemento = elementoMapaRef.current;
+    const atualizarTamanho = () => mapa.invalidateSize({ pan: false, animate: false });
+    const observador = typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(atualizarTamanho)
+      : null;
+    if (elemento) observador?.observe(elemento);
+    window.addEventListener('resize', atualizarTamanho);
+    window.requestAnimationFrame(atualizarTamanho);
+
     return () => {
+      observador?.disconnect();
+      window.removeEventListener('resize', atualizarTamanho);
       marcadoresPorIdRef.current.clear();
+      gruposPorIdRef.current.clear();
 
       botoesPorIdRef.current.clear();
 
@@ -978,185 +1054,113 @@ export default function MapView({
     }
 
     camada.clearLayers();
-
     marcadoresPorIdRef.current.clear();
+    gruposPorIdRef.current.clear();
 
-    const limites =
-      [];
+    const limites = [];
+    const grupos = agruparPorCoordenadas(registros);
 
-    registros.forEach(
-      (feature) => {
-        const coordenadas =
-          obterCoordenadas(
-            feature,
-          );
+    grupos.forEach(({ coordenadas, registros: registrosDoLocal }) => {
+      const [latitude, longitude] = coordenadas;
+      const quantidade = registrosDoLocal.length;
+      const agrupado = quantidade > 1;
+      const categorias = new Set(registrosDoLocal.map(
+        (feature) => feature.properties?.categoria,
+      ));
+      const categoria = categorias.size === 1
+        ? registrosDoLocal[0].properties?.categoria
+        : 'misto';
+      const featureUnica = registrosDoLocal[0];
+      const idUnico = obterId(featureUnica);
+      const tituloUnico = obterTitulo(featureUnica);
+      const numeroRoteiro = agrupado
+        ? null
+        : ordemRoteiroPorId.get(idUnico) ?? null;
 
-        if (!coordenadas) {
-          return;
-        }
+      const marcador = L.marker([latitude, longitude], {
+        icon: criarIcone(categoria, numeroRoteiro, quantidade),
+        keyboard: true,
+        title: agrupado
+          ? `${quantidade} registros compartilham este ponto. Toque para escolher.`
+          : tituloUnico,
+        alt: agrupado
+          ? `Abrir os ${quantidade} registros neste ponto`
+          : `Abrir informações de ${tituloUnico}`,
+        riseOnHover: true,
+      });
 
-        const [
-          latitude,
-          longitude,
-        ] = coordenadas;
+      const conteudoInicial = agrupado
+        ? criarHtmlGrupo(registrosDoLocal, fontes)
+        : conteudoPopup(featureUnica, fontes);
 
-        const categoria =
-          feature.properties?.categoria;
+      marcador.bindPopup(conteudoInicial, {
+        maxWidth: 420,
+        minWidth: agrupado ? 250 : 300,
+        className: 'rota-popup',
+        autoPanPadding: [24, 24],
+      });
 
-        const titulo =
-          obterTitulo(
-            feature,
-          );
-
-        const id =
-          obterId(
-            feature,
-          );
-
-        const numeroRoteiro =
-          ordemRoteiroPorId.get(
-            id,
-          ) ?? null;
-
-        const marcador =
-          L.marker(
-            [
-              latitude,
-              longitude,
-            ],
-            {
-              icon:
-                criarIcone(
-                  categoria,
-                  numeroRoteiro,
-                ),
-
-              keyboard:
-                true,
-
-              title:
-                titulo,
-
-              alt:
-                `Abrir informações de ${titulo}`,
-
-              riseOnHover:
-                true,
-            },
-          );
-
-        marcador.bindPopup(
-          conteudoPopup(
-            feature,
-            fontes,
-          ),
-          {
-            maxWidth:
-              420,
-
-            minWidth:
-              300,
-
-            className:
-              'rota-popup',
-
-            autoPanPadding:
-              [24, 24],
-          },
-        );
-
-        marcador.bindTooltip(
-          titulo,
-          {
-            direction:
-              'top',
-
-            offset:
-              [0, -18],
-
-            opacity:
-              0.96,
-
-            className:
-              'rota-tooltip',
-          },
-        );
-
-        if (id) {
-          marcador.on(
-            'popupopen',
-            () => {
-              setRegistroSelecionadoId(
-                id,
-              );
-            },
-          );
-
-          marcador.on(
-            'popupclose',
-            () => {
-              setRegistroSelecionadoId(
-                (
-                  idAtual,
-                ) =>
-                  idAtual === id
-                    ? ''
-                    : idAtual,
-              );
-            },
-          );
-        }
-
-        marcador.addTo(
-          camada,
-        );
-
-        if (id) {
-          marcadoresPorIdRef.current.set(
-            id,
-            marcador,
-          );
-        }
-
-        limites.push([
-          latitude,
-          longitude,
-        ]);
-      },
-    );
-
-    /*
-     * Mantemos o comportamento atual de enquadramento.
-     *
-     * Posteriormente podemos fixar o núcleo histórico
-     * como enquadramento inicial, se desejado.
-     */
-
-    if (
-      limites.length > 1
-    ) {
-      mapa.fitBounds(
-        limites,
+      marcador.bindTooltip(
+        agrupado ? `${quantidade} registros neste ponto` : tituloUnico,
         {
-          padding:
-            [44, 44],
-
-          maxZoom:
-            16,
+          direction: 'top',
+          offset: [0, -18],
+          opacity: 0.96,
+          className: 'rota-tooltip',
         },
       );
-    } else if (
-      limites.length === 1
-    ) {
-      mapa.setView(
-        limites[0],
-        16,
-      );
-    } else {
-      mapa.setView(
-        CENTRO_ARACATI,
-        ZOOM_INICIAL,
-      );
+
+      if (agrupado) {
+        marcador.on('popupopen', () => {
+          setPopupAberto(true);
+          setListaAberta(false);
+        });
+        marcador.on('popupclose', () => {
+          setPopupAberto(false);
+          setRegistroSelecionadoId('');
+        });
+      } else if (idUnico) {
+        marcador.on('popupopen', () => {
+          setPopupAberto(true);
+          setRegistroSelecionadoId(idUnico);
+          setListaAberta(false);
+        });
+        marcador.on('popupclose', () => {
+          setPopupAberto(false);
+          setRegistroSelecionadoId((idAtual) =>
+            idAtual === idUnico ? '' : idAtual,
+          );
+        });
+      }
+
+      marcador.addTo(camada);
+
+      registrosDoLocal.forEach((feature) => {
+        const id = obterId(feature);
+        if (!id) return;
+        marcadoresPorIdRef.current.set(id, marcador);
+        gruposPorIdRef.current.set(id, registrosDoLocal);
+      });
+
+      limites.push([latitude, longitude]);
+    });
+
+    // Desktop mantém o enquadramento dos registros ao mudar de categoria.
+    // No celular, iniciamos pelo centro histórico e damos ao usuário
+    // controles explícitos para ver todos os pontos ou voltar ao centro.
+    // Alterar o roteiro NÃO deve mexer no zoom ou no ponto de vista.
+    const conjuntoMudou = registrosAnterioresRef.current !== registros;
+    registrosAnterioresRef.current = registros;
+    const telaMaior = window.matchMedia('(min-width: 769px)').matches;
+
+    if (telaMaior && conjuntoMudou) {
+      if (limites.length > 1) {
+        mapa.fitBounds(limites, { padding: [44, 44], maxZoom: 16 });
+      } else if (limites.length === 1) {
+        mapa.setView(limites[0], 16);
+      } else {
+        mapa.setView(CENTRO_ARACATI, ZOOM_INICIAL);
+      }
     }
   }, [
     registros,
@@ -1200,9 +1204,8 @@ export default function MapView({
      ======================================================= */
 
   useEffect(() => {
-    if (
-      !registroSelecionadoId
-    ) {
+    if (!registroSelecionadoId ||
+        (window.matchMedia('(max-width: 768px)').matches && !listaAberta)) {
       return;
     }
 
@@ -1227,6 +1230,7 @@ export default function MapView({
     });
   }, [
     registroSelecionadoId,
+    listaAberta,
   ]);
 
   /* =======================================================
@@ -1345,6 +1349,13 @@ export default function MapView({
 
     mapa.closePopup();
 
+    const registrosDoLocal = gruposPorIdRef.current.get(id) ?? [];
+    if (registrosDoLocal.length > 1) {
+      marcador.setPopupContent(
+        criarHtmlGrupo(registrosDoLocal, fontes, id),
+      );
+    }
+
     setRegistroSelecionadoId(
       id,
     );
@@ -1390,9 +1401,28 @@ export default function MapView({
       return;
     }
 
+    // No celular, recolhe a lista para que a ficha fique visível.
+    setListaAberta(false);
     abrirRegistro(
       feature,
     );
+  }
+
+  function centralizarMapa() {
+    mapaRef.current?.setView(CENTRO_ARACATI, ZOOM_INICIAL, { animate: true });
+  }
+
+  function enquadrarRegistros() {
+    const mapa = mapaRef.current;
+    if (!mapa) return;
+    const posicoes = registros.map(obterCoordenadas).filter(Boolean);
+    if (posicoes.length > 1) {
+      mapa.fitBounds(posicoes, { padding: [32, 32], maxZoom: 16, animate: true });
+    } else if (posicoes.length === 1) {
+      mapa.setView(posicoes[0], 16, { animate: true });
+    } else {
+      centralizarMapa();
+    }
   }
 
   /* =======================================================
@@ -1400,7 +1430,7 @@ export default function MapView({
      ======================================================= */
 
   return (
-    <div className="map-view-shell">
+    <div className={`map-view-shell${listaAberta ? ' has-list-open' : ''}${popupAberto ? ' has-popup-open' : ''}`}>
 
       <div
         ref={elementoMapaRef}
@@ -1408,6 +1438,15 @@ export default function MapView({
         role="region"
         aria-label="Mapa interativo de Aracati com registros culturais georreferenciados"
       />
+
+      <div className="map-view-actions" aria-label="Controles de localização do mapa">
+        <button type="button" onClick={centralizarMapa} title="Voltar ao centro histórico">
+          Centro
+        </button>
+        <button type="button" onClick={enquadrarRegistros} title="Mostrar todos os registros da categoria">
+          Ver todos
+        </button>
+      </div>
 
       {/* ===================================================
           Ferramentas de roteiro
@@ -1431,12 +1470,8 @@ export default function MapView({
             modoRoteiro
           }
           onClick={() => {
-            setModoRoteiro(
-              (
-                ativo,
-              ) =>
-                !ativo,
-            );
+            setModoRoteiro((ativo) => !ativo);
+            setListaAberta(true);
           }}
         >
 
@@ -1525,10 +1560,27 @@ export default function MapView({
         registrosOrdenados.length >
         0
           ? (
+            <>
+            <button
+              className="map-record-trigger"
+              type="button"
+              aria-expanded={listaAberta}
+              aria-controls="map-record-items"
+              onClick={() => setListaAberta((aberta) => !aberta)}
+            >
+              <span>{listaAberta ? 'Fechar registros' : 'Ver registros'}</span>
+              <span className="map-record-trigger-count">{registrosOrdenados.length}</span>
+              <span aria-hidden="true">{listaAberta ? '⌄' : '⌃'}</span>
+            </button>
             <nav
-              className="map-record-list"
+              id="map-record-items"
+              className={`map-record-list${listaAberta ? ' is-open' : ''}`}
               aria-label="Registros culturais visíveis no mapa"
             >
+              <div className="map-record-list-header">
+                <strong>{registrosOrdenados.length} registros mapeados</strong>
+                <span>{modoRoteiro ? 'Selecione os pontos do roteiro' : 'Toque para abrir a ficha'}</span>
+              </div>
 
               {
                 registrosOrdenados.map(
@@ -1720,6 +1772,7 @@ export default function MapView({
               }
 
             </nav>
+            </>
           )
           : null
       }

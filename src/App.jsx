@@ -94,23 +94,21 @@ export default function App() {
     );
   }, [categoriaAtiva, registrosMapeaveis]);
 
-  const totalBase = base?.features?.length ?? 0;
-
-  const totalPatrimonios =
-    base?.features?.filter(
-      (feature) => feature.properties?.categoria === 'patrimonio',
-    ).length ?? 0;
-
-  const totalLendas =
-    base?.features?.filter(
-      (feature) => feature.properties?.categoria === 'lenda',
-    ).length ?? 0;
+  // Os totais dos filtros representam os pontos efetivamente visíveis no mapa.
+  // A base também contém registros que ainda não podem ser georreferenciados.
+  const totalMapeaveis = registrosMapeaveis.length;
+  const totalPatrimonios = registrosMapeaveis.filter(
+    (feature) => feature.properties?.categoria === 'patrimonio',
+  ).length;
+  const totalLendas = registrosMapeaveis.filter(
+    (feature) => feature.properties?.categoria === 'lenda',
+  ).length;
 
   const itensExplorar = [
     {
       valor: 'todos',
       rotulo: 'Explorar tudo',
-      quantidade: totalBase,
+      quantidade: totalMapeaveis,
     },
     {
       valor: 'lenda',
