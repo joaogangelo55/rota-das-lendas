@@ -1,0 +1,136 @@
+{
+  "versao": 2,
+  "observacao": "Os títulos são extraídos da base local; as imagens só devem ser acrescentadas com autorização de reprodução e disponibilização.",
+  "contos": {
+    "LD-001": {
+      "id": "LD-001",
+      "titulo": "O Baile de Carnaval",
+      "paginas": []
+    },
+    "LD-002": {
+      "id": "LD-002",
+      "titulo": "O Clarinete da Orquestra",
+      "paginas": []
+    },
+    "LD-003": {
+      "id": "LD-003",
+      "titulo": "O Rosário do Mirinho",
+      "paginas": []
+    },
+    "LD-004": {
+      "id": "LD-004",
+      "titulo": "No Tempo dos Pontões",
+      "paginas": []
+    },
+    "LD-005": {
+      "id": "LD-005",
+      "titulo": "As Lavadeiras das Pedrinhas",
+      "paginas": []
+    },
+    "LD-006": {
+      "id": "LD-006",
+      "titulo": "O Sobrado das Corujas",
+      "paginas": []
+    },
+    "LD-007": {
+      "id": "LD-007",
+      "titulo": "A Morte da Escrava",
+      "paginas": []
+    },
+    "LD-008": {
+      "id": "LD-008",
+      "titulo": "O Perfume do Sonho",
+      "paginas": []
+    },
+    "LD-009": {
+      "id": "LD-009",
+      "titulo": "O Cortejo",
+      "paginas": []
+    },
+    "LD-010": {
+      "id": "LD-010",
+      "titulo": "Mestre Romeiro",
+      "paginas": []
+    },
+    "LD-011": {
+      "id": "LD-011",
+      "titulo": "O Passeio da Moça Loura",
+      "paginas": []
+    },
+    "LD-012": {
+      "id": "LD-012",
+      "titulo": "O Beco do Barão",
+      "paginas": []
+    },
+    "LD-013": {
+      "id": "LD-013",
+      "titulo": "O Rosto do Baú",
+      "paginas": []
+    },
+    "LD-014": {
+      "id": "LD-014",
+      "titulo": "A Botija da Cruz das Almas",
+      "paginas": []
+    },
+    "LD-015": {
+      "id": "LD-015",
+      "titulo": "A Moça do Castelo (Rigolleto)",
+      "paginas": []
+    },
+    "LD-016": {
+      "id": "LD-016",
+      "titulo": "O Lobisomem da Várzea da Matriz",
+      "paginas": []
+    },
+    "LD-017": {
+      "id": "LD-017",
+      "titulo": "A Botija da Lagoa Nova",
+      "paginas": []
+    },
+    "LD-018": {
+      "id": "LD-018",
+      "titulo": "Assombração",
+      "paginas": []
+    },
+    "LD-019": {
+      "id": "LD-019",
+      "titulo": "Sufraia",
+      "paginas": []
+    },
+    "LD-020": {
+      "id": "LD-020",
+      "titulo": "O Castigo da Oração",
+      "paginas": []
+    },
+    "LD-021": {
+      "id": "LD-021",
+      "titulo": "O Galo Despertador",
+      "paginas": []
+    },
+    "LD-022": {
+      "id": "LD-022",
+      "titulo": "Velho Cabeleira",
+      "paginas": []
+    },
+    "LD-023": {
+      "id": "LD-023",
+      "titulo": "O Garupeiro",
+      "paginas": []
+    },
+    "LD-024": {
+      "id": "LD-024",
+      "titulo": "O Ofício",
+      "paginas": []
+    },
+    "LD-025": {
+      "id": "LD-025",
+      "titulo": "Oração do Soldado 33",
+      "paginas": []
+    },
+    "LD-026": {
+      "id": "LD-026",
+      "titulo": "O Choro do Bebê",
+      "paginas": []
+    }
+  }
+}

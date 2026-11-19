@@ -1,12 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import MapView from './components/MapView.jsx';
 
-const CATEGORIAS = [
-  { valor: 'todos', rotulo: 'Todos' },
-  { valor: 'patrimonio', rotulo: 'Patrimônios' },
-  { valor: 'lenda', rotulo: 'Lendas' },
-];
-
 function coordenadasValidas(geometry) {
   if (geometry?.type !== 'Point' || !Array.isArray(geometry.coordinates)) {
     return false;
@@ -59,17 +53,21 @@ export default function App() {
         setBase(dados);
 
         const patrimoniosMapeaveis = dados.features.filter(
-          (feature) => registroMapeavel(feature) && feature.properties?.categoria === 'patrimonio',
+          (feature) =>
+            registroMapeavel(feature) &&
+            feature.properties?.categoria === 'patrimonio',
         ).length;
 
         const lendasMapeaveis = dados.features.filter(
-          (feature) => registroMapeavel(feature) && feature.properties?.categoria === 'lenda',
+          (feature) =>
+            registroMapeavel(feature) &&
+            feature.properties?.categoria === 'lenda',
         ).length;
 
         console.log(
           `[Rota das Lendas] Base carregada: ${dados.features.length} registros; ` +
-          `${patrimoniosMapeaveis}/16 patrimônios mapeáveis; ` +
-          `${lendasMapeaveis} lenda(s) com geometria disponível.`,
+            `${patrimoniosMapeaveis}/16 patrimônios mapeáveis; ` +
+            `${lendasMapeaveis} lenda(s) com geometria disponível.`,
         );
       } catch (error) {
         if (error.name !== 'AbortError') {
@@ -96,14 +94,33 @@ export default function App() {
     );
   }, [categoriaAtiva, registrosMapeaveis]);
 
-  const totalBase = base?.features?.length ?? 0;
-  const totalPatrimonios = base?.features?.filter(
+  // Os totais dos filtros representam os pontos efetivamente visíveis no mapa.
+  // A base também contém registros que ainda não podem ser georreferenciados.
+  const totalMapeaveis = registrosMapeaveis.length;
+  const totalPatrimonios = registrosMapeaveis.filter(
     (feature) => feature.properties?.categoria === 'patrimonio',
-  ).length ?? 0;
-  const totalLendas = base?.features?.filter(
+  ).length;
+  const totalLendas = registrosMapeaveis.filter(
     (feature) => feature.properties?.categoria === 'lenda',
-  ).length ?? 0;
-  const totalSemGeometriaPublicavel = totalBase - registrosMapeaveis.length;
+  ).length;
+
+  const itensExplorar = [
+    {
+      valor: 'todos',
+      rotulo: 'Explorar tudo',
+      quantidade: totalMapeaveis,
+    },
+    {
+      valor: 'lenda',
+      rotulo: 'Lendas',
+      quantidade: totalLendas,
+    },
+    {
+      valor: 'patrimonio',
+      rotulo: 'Patrimônio',
+      quantidade: totalPatrimonios,
+    },
+  ];
 
   return (
     <div className="app-shell">
@@ -113,74 +130,51 @@ export default function App() {
 
       <header className="topbar">
         <div className="topbar-inner">
-          <div className="brand-mark" aria-hidden="true">RL</div>
-          <div className="brand-copy">
-            <div className="topbar-meta">
-              <p className="eyebrow">TCC • MVP acadêmico</p>
-              <span className="version-badge">Base v2.1.1</span>
+          <div className="brand-block">
+            <div className="brand-mark">
+              <img
+                src="/images/logo-rota-das-lendas.png"
+                alt="Logo Rota das Lendas"
+              />
             </div>
-            <h1>Rota das Lendas</h1>
-            <p className="subtitle">
-              Patrimônio, território, narrativa e memória em um mapa interativo de Aracati-CE.
-            </p>
+
+            <div className="brand-copy">
+              <h1>Rota das Lendas</h1>
+              <p className="brand-location">Aracati - Ceará - Brasil</p>
+            </div>
           </div>
         </div>
       </header>
 
       <main id="conteudo-principal" className="main-content">
-        <section className="control-panel" aria-labelledby="filtros-titulo">
-          <div className="control-copy">
-            <p className="section-kicker">Exploração cartográfica</p>
-            <h2 id="filtros-titulo">Explore os registros</h2>
-            <p className="helper-text">
-              Patrimônios com coordenadas validadas são exibidos como marcadores. Narrativas sem ponto exato
-              continuam preservadas na base sem receber localização artificial.
-            </p>
+        <section className="control-panel" aria-labelledby="explorar-titulo">
+          <div className="control-panel-header">
+            <div>
+              <p className="section-kicker">Explorar</p>
+            </div>
+            <h2 id="explorar-titulo">Categorias</h2>
           </div>
 
-          <div className="filter-group" aria-label="Filtrar registros por categoria">
-            {CATEGORIAS.map((categoria) => (
+          <div
+            className="explore-list"
+            role="group"
+            aria-label="Filtrar registros por categoria"
+          >
+            {itensExplorar.map((item) => (
               <button
-                key={categoria.valor}
-                className="filter-button"
+                key={item.valor}
+                className={`explore-item ${
+                  categoriaAtiva === item.valor ? 'is-active' : ''
+                }`}
                 type="button"
-                aria-pressed={categoriaAtiva === categoria.valor}
-                onClick={() => setCategoriaAtiva(categoria.valor)}
+                aria-pressed={categoriaAtiva === item.valor}
+                onClick={() => setCategoriaAtiva(item.valor)}
               >
-                {categoria.rotulo}
+                <span className="explore-item-label">{item.rotulo}</span>
+                <span className="explore-item-count">{item.quantidade}</span>
               </button>
             ))}
           </div>
-
-          <dl className="summary-grid" aria-label="Resumo da base carregada">
-            <div>
-              <dt>Base</dt>
-              <dd>{totalBase}</dd>
-              <span>registros catalogados</span>
-            </div>
-            <div>
-              <dt>Patrimônios</dt>
-              <dd>{totalPatrimonios}</dd>
-              <span>pontos validados</span>
-            </div>
-            <div>
-              <dt>Lendas</dt>
-              <dd>{totalLendas}</dd>
-              <span>narrativas catalogadas</span>
-            </div>
-            <div className="summary-highlight">
-              <dt>No mapa</dt>
-              <dd>{registrosVisiveis.length}</dd>
-              <span>no filtro atual</span>
-            </div>
-          </dl>
-
-          {base && totalSemGeometriaPublicavel > 0 ? (
-            <p className="data-note">
-              <span aria-hidden="true">●</span>
-              {totalSemGeometriaPublicavel} narrativa(s) permanecem catalogadas sem um ponto exato publicável.
-            </p>
-          ) : null}
         </section>
 
         {erro ? (
@@ -197,9 +191,20 @@ export default function App() {
                   Clique em um marcador para consultar a ficha e abrir a rota até o local.
                 </p>
               </div>
+
               <div className="legend" aria-label="Legenda das categorias">
-                <span><i className="legend-symbol legend-patrimonio" aria-hidden="true">P</i> Patrimônio</span>
-                <span><i className="legend-symbol legend-lenda" aria-hidden="true">L</i> Lenda</span>
+                <span>
+                  <i className="legend-symbol legend-patrimonio" aria-hidden="true">
+                    P
+                  </i>
+                  Patrimônio
+                </span>
+                <span>
+                  <i className="legend-symbol legend-lenda" aria-hidden="true">
+                    L
+                  </i>
+                  Lenda
+                </span>
               </div>
             </div>
 
