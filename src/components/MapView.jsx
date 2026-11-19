@@ -20,6 +20,22 @@ const CHAVE_LOCAL_STORAGE =
  */
 const MAX_PONTOS_ROTEIRO = 5;
 
+/* LIVRO ANTERO: referencia bibliografica no popup */
+const URL_LIVRO_ANTERO =
+  'https://www.touchelivros.com.br/historias-de-assombracao-do-aracati/';
+
+const URL_LIVRO_ANTERO_2006 =
+  'https://fliphtml5.com/dynut/pdxb/HIST%C3%93RIAS_DE_ASSOMBRA%C3%87%C3%83O_DO_ARACATI/';
+
+// CLASSIFICACAO PROVISORIA. Verificar os titulos no sumario original de 2006.
+// Os primeiros 13 registros seguem a ORDEM DA LISTA ACADEMICA de 26 contos;
+// ainda nao ha comprovacao de correspondencia completa com a primeira edicao.
+const CANDIDATOS_EDICAO_2006 = new Set([
+  'LD-001', 'LD-002', 'LD-003', 'LD-004', 'LD-005',
+  'LD-006', 'LD-007', 'LD-008', 'LD-009', 'LD-010',
+  'LD-011', 'LD-012', 'LD-013',
+]);
+
 const ROTULOS_CATEGORIA = {
   patrimonio: 'Patrimônio',
   lenda: 'Lenda',
@@ -644,6 +660,34 @@ function conteudoPopup(
       ),
     );
 
+  // Exibe a caixa apenas para as lendas de Antero cadastradas com fonte S02.
+  // A fonte academica original continua acessivel em "Ver fonte".
+  // IMPORTANTE: a associacao com a primeira edicao ainda e provisoria.
+  const paginaLivro = CANDIDATOS_EDICAO_2006.has(obterId(feature))
+    ? URL_LIVRO_ANTERO_2006
+    : URL_LIVRO_ANTERO;
+
+  const referenciaLivro =
+    p.categoria === 'lenda' && p.fonte_principal === 'S02'
+      ? `
+        <section
+          class="popup-book-reference"
+          aria-label="Referencia ao livro de Antero Pereira Filho"
+        >
+          <a
+            class="popup-action popup-action-secondary popup-book-button"
+            href="/leitor-livro.html?conto=${encodeURIComponent(obterId(feature))}"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Leia mais sobre esta lenda (abre em nova aba)"
+          >
+            Leia mais
+            <span aria-hidden="true">↗</span>
+          </a>
+        </section>
+      `
+      : '';
+
   const botaoRota =
     comoChegar
       ? `
@@ -709,6 +753,8 @@ function conteudoPopup(
       >
         ${textoIdentidade}
       </div>
+
+      ${referenciaLivro}
 
       <div
         class="popup-actions"

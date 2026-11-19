@@ -1,0 +1,502 @@
+{
+  "versao": "1.0",
+  "projeto": "Rota das Lendas",
+  "tipo": "Resumos narrativos autorais baseados na segunda edição digitalizada (2016)",
+  "fonte": "PDF de 119 páginas fornecido pelo pesquisador",
+  "contos": {
+    "LD-001": {
+      "id": "LD-001",
+      "titulo": "O Baile de Carnaval",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "13–17",
+      "paginas_pdf": "12–16",
+      "cenario": "Casa de Câmara e Cadeia, cais e rio Jaguaribe",
+      "paragrafos": [
+        "Na antiga Aracati, quando os bailes aconteciam no salão superior da Casa de Câmara e Cadeia, a história de Anahí ainda era lembrada. Ela havia se apaixonado por Donato, marinheiro que prometera casamento e uma vida longe da cidade. Depois da partida dele, porém, a promessa nunca se cumpriu. Anahí passou anos procurando notícias no cais e esperando inutilmente pelo seu retorno.",
+        "Já tomada pela dor e pela esperança de partir, Anahí aproximou-se de outro homem do mar. A relação terminou em tragédia: o marinheiro foi encontrado morto, ferido por um punhal que trazia o nome de Donato. Presa no temido quarto 7 da cadeia, Anahí morreu sem recuperar a vida que imaginara.",
+        "Anos depois, durante um baile de carnaval, Baldomero dançou com uma jovem morena de olhar melancólico, que desapareceu antes do amanhecer. Ao consultar um jornal antigo, reconheceu a fotografia de Anahí. Soube então que a mulher com quem passara a noite já estava morta havia muito tempo."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 160
+    },
+    "LD-002": {
+      "id": "LD-002",
+      "titulo": "O Clarinete da Orquestra",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "18–20",
+      "paginas_pdf": "17–19",
+      "cenario": "Rio Jaguaribe, Fortim e Barreira Preta",
+      "paragrafos": [
+        "O conjunto do maestro Cazuza animava festas em Aracati e nas localidades próximas. Entre seus músicos destacava-se Antonino, clarinetista admirado pelos chorinhos que tocava. Depois de uma apresentação no Fortim, o grupo voltou de barco pelo rio Jaguaribe durante a madrugada.",
+        "Perto da Barreira Preta, uma rajada de vento lançou a peça da embarcação contra Antonino, que caiu nas águas profundas e desapareceu. Os companheiros ficaram abalados e interromperam as apresentações por um período. Quando voltaram a tocar, outro músico deveria assumir o clarinete, mas não conseguiu comparecer.",
+        "Na primeira música, todos ouviram um solo de clarinete, embora ninguém estivesse tocando o instrumento. Os músicos reconheceram o estilo de Antonino e passaram a acreditar que ele ainda acompanhava a orquestra. Com as mudanças do repertório, o som misterioso se tornou raro. Segundo a narrativa, nas noites escuras ainda seria possível ouvi-lo vindo das águas da Barreira Preta."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 147
+    },
+    "LD-003": {
+      "id": "LD-003",
+      "titulo": "O Rosário do Mirinho",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "21–24",
+      "paginas_pdf": "20–23",
+      "cenario": "Cemitério de Aracati e antigas salinas",
+      "paragrafos": [
+        "Mirinho era conhecido por sua sorte no jogo do bicho e pelo rosário de contas que carregava como amuleto. Ao morrer, pediu para ser sepultado com o objeto. Seu amigo Urubu respeitou o desejo, mesmo diante da insistência de Rosa Ermira, que acreditava ser capaz de descobrir números premiados por meio daquele rosário.",
+        "Na noite seguinte ao enterro, Rosa entrou escondida no cemitério, abriu a sepultura e retirou o amuleto. Em casa, tentou usá-lo em uma oração para obter sorte. Em vez de receber os números, passou a ouvir uma voz que exigia a devolução do rosário. O chamado se repetia cada vez mais perto.",
+        "Aterrorizada, ela correu de volta ao cemitério e lançou o rosário ao chão, onde as contas pareceram espalhar uma luz sobrenatural. A história continuou a circular entre os trabalhadores das salinas, como lembrança de que a cobiça não deixa em paz nem os vivos nem os mortos."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 152
+    },
+    "LD-004": {
+      "id": "LD-004",
+      "titulo": "No Tempo dos Pontões",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "25–27",
+      "paginas_pdf": "24–26",
+      "cenario": "Porto José Alves e travessia do rio Jaguaribe",
+      "paragrafos": [
+        "Antes da construção da ponte sobre o Jaguaribe, a passagem entre as margens dependia dos pontões, embarcações que transportavam pessoas e mercadorias durante o dia. Um viajante chegou ao Porto José Alves tarde da noite, quando o serviço já deveria ter terminado, e se preparou para esperar o amanhecer.",
+        "No escuro, avistou uma embarcação aproximando-se. O homem que conduzia o pontão ofereceu a travessia e explicou que aquela era uma noite especial: ele e seus companheiros estariam procurando as pessoas que morreram afogadas no rio. Durante o percurso, falou de vozes e rostos que surgiriam nas águas, mas o viajante não conseguia perceber nada.",
+        "Ao chegar à outra margem, o passageiro colocou sua mala em terra e virou-se para pagar. O pontão e o barqueiro haviam desaparecido. Apavorado, correu até o hotel na Rua Grande para contar o ocorrido. Na manhã seguinte, a mala continuava no local onde a deixara, tornando ainda mais inquietante a lembrança da travessia."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 158
+    },
+    "LD-005": {
+      "id": "LD-005",
+      "titulo": "As Lavadeiras das Pedrinhas",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "28–30",
+      "paginas_pdf": "27–29",
+      "cenario": "Pedrinhas, entre Majorlândia e Quixaba, e Igreja Matriz",
+      "paragrafos": [
+        "As lavadeiras de Aracati caminhavam longas distâncias até as Pedrinhas, onde a água que brotava das falésias era valorizada para lavar roupas. Depois de um dia de trabalho, um grupo iniciou o retorno à cidade durante a madrugada. Deriva, atrasada pelo peso de sua trouxa, passou diante da Igreja Matriz e percebeu luzes e cânticos vindos do interior.",
+        "Embora fosse uma hora incomum, a lavadeira entrou para rezar. Viu um sacerdote celebrando uma missa solene e pessoas elegantemente vestidas, nenhuma delas conhecida. A cerimônia parecia durar muito tempo, mas os presentes permaneciam em silêncio ao deixar a igreja.",
+        "Quando Deriva saiu, encontrou novamente a madrugada escura, como se o tempo não tivesse avançado. Ao olhar para trás, viu a Matriz fechada, sem qualquer luz. O sino começou então a tocar, e ela compreendeu, tomada pelo medo, que teria assistido à chamada missa dos mortos."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 144
+    },
+    "LD-006": {
+      "id": "LD-006",
+      "titulo": "O Sobrado das Corujas",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "31–36",
+      "paginas_pdf": "30–35",
+      "cenario": "Sobrado das Corujas, no Beco da Viração",
+      "paragrafos": [
+        "Um antigo sobrado de Aracati, abandonado depois da partida de seus proprietários, ganhou o nome de Sobrado das Corujas por causa da ave que ocupava sua parte mais alta. O edifício, antes sinal de riqueza, passou a ser associado à solidão e às histórias de assombração.",
+        "Certa madrugada, o trabalhador Manuel Fineza atravessou o beco e percebeu o sobrado iluminado e cheio de vozes. Ao entrar, encontrou uma reunião de homens e mulheres de outra época, reunidos em torno de uma mesa para tratar da libertação das pessoas escravizadas. Manuel observou a cena sem ser notado. Quando saiu, tudo voltou ao silêncio e à escuridão, e a porta se fechou com violência.",
+        "Os sinais de suas sandálias ainda apareceriam na poeira do imóvel. Muito tempo depois, ao visitar uma exposição sobre a abolição em Aracati, Manuel reconheceu numa fotografia os participantes daquela reunião inexplicável. A imagem ligou sua experiência ao passado que permanecia associado ao sobrado."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 156
+    },
+    "LD-007": {
+      "id": "LD-007",
+      "titulo": "A Morte da Escrava",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "37–43",
+      "paginas_pdf": "36–42",
+      "cenario": "Rua do Comércio, antigos sobrados e Barreira dos Vianas",
+      "paragrafos": [
+        "Rosário era uma mulher escravizada que havia sido separada de sua filha pequena quando passou a viver na casa de um senhor chamado Dias, em Aracati. Ele prometera reunir mãe e filha, mas o tempo passava sem que isso acontecesse. Desesperada, Rosário se envolveu em um furto, segundo a narrativa, na esperança de conseguir dinheiro para reencontrar a criança.",
+        "Submetida a castigos violentos, foi aprisionada, fugiu e acabou capturada novamente. Sua morte provocou versões conflitantes e acusações contra os proprietários da casa. O conto menciona jornais e depoimentos daquele período, mas a apresentação literária desses elementos não substitui a verificação histórica independente.",
+        "Depois da morte de Rosário, espalhou-se a história de que, sempre que havia crianças no sobrado, ouviam-se lamentos vindos do porão. Aos adultos, pareciam gemidos de sofrimento; às crianças, soavam como uma cantiga de ninar. A assombração expressa, na narrativa, a violência da escravidão e a dor de uma mãe privada de sua filha."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 156
+    },
+    "LD-008": {
+      "id": "LD-008",
+      "titulo": "O Perfume do Sonho",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "44–47",
+      "paginas_pdf": "43–46",
+      "cenario": "Rio Jaguaribe, monumento dos aviadores e Cemitério São Pedro",
+      "paragrafos": [
+        "Rosely presenciou, ainda jovem, um acidente com aviadores alemães no rio Jaguaribe. Comovida com a morte dos pilotos, passou a levar flores ao local da tragédia e, depois, ao monumento construído em homenagem a eles. Anos mais tarde, durante a Segunda Guerra Mundial, o monumento foi destruído e Rosely interrompeu suas visitas.",
+        "Foi então que começou a sonhar com um jovem louro, que falava uma língua desconhecida e deixava no quarto um perfume de flores que parecia permanecer mesmo depois de ela acordar. A presença se repetia e despertava sentimentos que Rosely julgava esquecidos.",
+        "Quando a aparição deixou de ocorrer, Rosely decidiu visitar o túmulo dos aviadores no Cemitério São Pedro. Seguindo a fragrância que reconhecia dos sonhos, chegou a uma sepultura florida. Entre as plantas, uma orquídea vermelha se destacava. Para a personagem, a flor era o sinal de um afeto que unia memória, perda e sonho."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 148
+    },
+    "LD-009": {
+      "id": "LD-009",
+      "titulo": "O Cortejo",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "48–50",
+      "paginas_pdf": "47–49",
+      "cenario": "Cemitério São Pedro e caminho do Tanque Salgado",
+      "paragrafos": [
+        "Nas noites antigas de Aracati, sepultamentos de pessoas pobres podiam exigir longas caminhadas, com o corpo levado em uma rede até o cemitério. Essa prática aparece na história de J. Penha, que voltava sozinho de madrugada depois de passar algumas horas em um estabelecimento próximo ao campo-santo.",
+        "No caminho, encontrou um grupo de homens que carregava um morto numa rede. Pensando tratar-se de um enterro, cumprimentou os participantes, mas ninguém respondeu. Só depois, ao chegar à sua bodega, percebeu o quanto era estranho haver um cortejo naquela hora.",
+        "Na manhã seguinte, o coveiro Manuel Toalhinha afirmou que nenhum sepultamento havia ocorrido durante a noite. Contou então uma tradição sobre um vaqueiro morto, cujo corpo teria chegado tarde demais ao cemitério. Sem conseguir sepultura, seu cortejo vagaria de um campo-santo a outro, à procura do descanso que lhe fora negado."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 139
+    },
+    "LD-010": {
+      "id": "LD-010",
+      "titulo": "Mestre Romeiro",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "51–52",
+      "paginas_pdf": "50–51",
+      "cenario": "Travessa da Cacimba da Rua e Igreja Matriz",
+      "paragrafos": [
+        "Em uma época em que os caixões eram encomendados a carpinteiros, o trabalho de mestre Romeiro acompanhava o luto das famílias de Aracati. O som de seu martelo podia atravessar a madrugada, enquanto ele preparava cuidadosamente as urnas funerárias. As cores e os ornamentos variavam conforme os costumes de cada sepultamento.",
+        "Com o passar dos anos, as funerárias passaram a oferecer caixões prontos. Quando mestre Romeiro morreu, já não foi necessário construir sua própria urna: ela veio de um estabelecimento comercial, como acontecia com outras famílias da cidade.",
+        "Na noite posterior ao enterro, moradores que passaram perto da antiga oficina juraram ouvir, novamente, as marteladas características do carpinteiro. Nada parecia ter mudado no ritmo daquele trabalho, embora seu autor já estivesse morto. A história transforma o ruído de uma profissão desaparecida em lembrança insistente da presença de mestre Romeiro na cidade."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 141
+    },
+    "LD-011": {
+      "id": "LD-011",
+      "titulo": "O Passeio da Moça Loura",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "53–54",
+      "paginas_pdf": "52–53",
+      "cenario": "Igreja do Bonfim, Rua Grande, Matriz e Cemitério São Pedro",
+      "paragrafos": [
+        "Quando a noite tomava conta das ruas de Aracati, moradores diziam ver uma jovem de cabelos louros acompanhada por uma luz intensa. Ela saía de um sobrado próximo ao Bonfim, passava pela igreja e seguia pelas ruas quase sem tocar o chão. Ninguém conseguia distinguir seu rosto, e sua passagem provocava fascínio e medo.",
+        "A aparição costumava desaparecer nas proximidades da Matriz, e alguns relacionavam seu destino aos encantamentos atribuídos ao rei Dom Sebastião. Muitos observavam tudo de longe, sem coragem de segui-la.",
+        "Certa noite, porém, um forasteiro decidiu acompanhá-la. A jovem mudou o caminho habitual e seguiu até o Cemitério São Pedro. Diante do portão, voltou-se para o rapaz e revelou um rosto assustador, semelhante ao de uma caveira. O encontro encerrou a curiosidade do visitante e reforçou a crença de que aquela moça pertencia ao mundo dos mortos."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 140
+    },
+    "LD-012": {
+      "id": "LD-012",
+      "titulo": "O Beco do Barão",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "55–57",
+      "paginas_pdf": "54–56",
+      "cenario": "Beco do Barão e sobrados da Rua Grande",
+      "paragrafos": [
+        "Entre dois sobrados antigos de Aracati, corria a história de que um beco se fechava misteriosamente depois da meia-noite e faria desaparecer quem tentasse atravessá-lo. O medo afastava os moradores, mas a origem do boato escondia um segredo bem diferente.",
+        "Um comerciante que vivia em um dos sobrados mantinha um relacionamento proibido com uma mulher do prédio vizinho. Para se encontrar com ela sem ser visto, espalhou a lenda do beco perigoso e instalou um trilho de ferro entre as construções. À noite, atravessava de um imóvel ao outro equilibrando-se pelo alto, enquanto os demais evitavam passar ali.",
+        "Um marinheiro, perdido depois da meia-noite, presenciou a travessia e imaginou ver um casal flutuando no ar. Seu relato espalhou ainda mais o mistério. A narrativa liga o medo do fechamento do beco à tentativa de ocultar um encontro amoroso e à permanência dessa memória na paisagem dos sobrados."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 147
+    },
+    "LD-013": {
+      "id": "LD-013",
+      "titulo": "O Rosto do Baú",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "58–61",
+      "paginas_pdf": "57–60",
+      "cenario": "Rua Grande e Igreja do Bonfim",
+      "paragrafos": [
+        "Dona Hilda era conhecida por observar a vida dos vizinhos e espalhar comentários sobre tudo o que acontecia na cidade. Numa madrugada, viu uma procissão à luz de velas atravessar a Rua Grande. Um dos participantes, um homem de sorriso inquietante, entregou-lhe uma vela, que ela guardou dentro de um baú.",
+        "No dia seguinte, ninguém soube explicar a passagem daquele cortejo. Ao abrir o baú para provar sua história, Hilda viu ali o rosto do mesmo homem. Assustada, contou o que estava acontecendo, mas ninguém mais conseguia enxergar a imagem. Sua insistência virou assunto de toda Aracati.",
+        "Depois de procurar orientação religiosa e cumprir uma penitência, Hilda voltou a abrir o baú e não encontrou mais o rosto. Ainda assim, sua reputação ficou abalada: as pessoas passaram a duvidar até dos relatos verdadeiros que ela contava. O conto associa a assombração ao hábito de julgar e comentar maldosamente a vida alheia."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 151
+    },
+    "LD-014": {
+      "id": "LD-014",
+      "titulo": "A Botija da Cruz das Almas",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "62–66",
+      "paginas_pdf": "61–65",
+      "cenario": "Cruz das Almas e margens do rio Jaguaribe",
+      "paragrafos": [
+        "Carcaça desejava enriquecer sem esforço e sonhava em encontrar uma botija, como eram chamados os tesouros ocultos nas histórias populares. Um dia, uma presença misteriosa lhe indicou um lugar próximo à Cruz das Almas e ordenou que procurasse uma pedra escura, seguindo uma contagem de passos. A advertência era clara: deveria ir sozinho.",
+        "Carcaça, porém, contou a descoberta a seus companheiros Aloprado e Sabino. Os três seguiram as instruções e encontraram uma tesoura escondida sob a pedra. Quando Carcaça abriu o objeto, um buraco apareceu no solo, revelando um brilho que parecia vir de pedras preciosas. Dominado pela cobiça, ele afastou os amigos e recolheu o tesouro.",
+        "Ao chegar em casa, ouviu novamente a advertência desobedecida. As riquezas se transformaram em carvão, que incendiou a moradia. Depois do fogo, restou no local apenas uma pedra semelhante à que havia marcado o esconderijo da botija. A narrativa apresenta a ambição como origem da própria ruína."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 154
+    },
+    "LD-015": {
+      "id": "LD-015",
+      "titulo": "A Moça do Castelo (Rigolleto)",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "67–76",
+      "paginas_pdf": "66–75",
+      "cenario": "Castelo do Sítio Santarém e festas de São João",
+      "paragrafos": [
+        "No chamado Castelo, uma propriedade próxima a Aracati, vivia Rosário, filha do caseiro Anacleto Rosa. O pai a mantinha isolada, temendo que ela se afastasse dele. Quando Adeodato, sobrinho do proprietário, conheceu Rosário, os dois se apaixonaram e planejaram fugir durante a festa de São João, usando roupas combinadas para se reconhecerem entre os convidados.",
+        "Anacleto descobriu o plano e contratou um homem para matar o rapaz. A emboscada fracassou de maneira trágica: o assassino confundiu as roupas e atingiu o próprio Anacleto. Rosário e Adeodato, que haviam permanecido afastados da festa, sobreviveram àquela noite, mas a jovem se isolou após a morte do pai.",
+        "Com o tempo, o dono do Castelo apaixonou-se por Rosário. Sem conseguir conquistar seu afeto, matou-a com um cordão de ouro e escondeu seu corpo sob o piso do sótão. Segundo a lenda, nas noites de São João ainda se veria uma moça vestida de vermelho junto à janela do antigo Castelo."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 157
+    },
+    "LD-016": {
+      "id": "LD-016",
+      "titulo": "O Lobisomem da Várzea da Matriz",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "77–81",
+      "paginas_pdf": "76–80",
+      "cenario": "Várzea da Matriz e caminho de Canoa Quebrada",
+      "paragrafos": [
+        "Na véspera da Sexta-Feira Santa, Antônio agrediu a própria mãe, que lhe lançou uma maldição: ele acabaria se transformando em um bicho. Tempos depois, nas noites de lua cheia, o homem teria começado a assumir uma forma monstruosa, misturando traços humanos e de porco. Os moradores passaram a conhecê-lo como Antônio Quaresma.",
+        "Sua esposa foi atacada por uma criatura durante a noite. O vizinho Cláudio Peixeiro passou a suspeitar da verdadeira identidade do monstro, e o segredo acabou provocando ciúmes e desconfiança entre os dois homens. Antônio acreditava que Cláudio se interessava por sua mulher e decidiu atacá-lo.",
+        "Quando Cláudio voltava de Canoa Quebrada carregando peixes, foi surpreendido pelo lobisomem. Com medo de morrer, chamou Antônio pelo nome e pediu proteção a um santo. A criatura recuou, como se tivesse sido desmascarada, e desapareceu na escuridão. A história relaciona a transformação à violência familiar e ao peso da maldição materna."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 150
+    },
+    "LD-017": {
+      "id": "LD-017",
+      "titulo": "A Botija da Lagoa Nova",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "82–84",
+      "paginas_pdf": "81–83",
+      "cenario": "Lagoa Nova, região das Aroeiras",
+      "paragrafos": [
+        "Uma menina que morava perto da Lagoa Nova começou a relatar encontros com uma mulher vestida de branco e de longos cabelos louros. A aparição pedia orações e indicava um tesouro enterrado junto a um cabeço próximo à lagoa. Assustada, a criança recusava-se a cumprir a tarefa.",
+        "A família passou a rezar pela alma desconhecida. Depois, a irmã mais velha da menina sonhou com a mesma mulher, identificada como Maria da Conceição, e recebeu instruções para encontrar a botija. Apesar da promessa de ouro, também não teve coragem de ir ao local indicado. Outras pessoas ainda teriam recebido mensagens relacionadas àquela alma e à necessidade de uma missa.",
+        "Com o tempo, surgiu perto do esconderijo uma quixabeira de crescimento surpreendente. Durante o dia, sua sombra acolhia trabalhadores; à noite, ninguém queria se aproximar. O som das folhas e das raízes passou a ser entendido como o lamento da mulher ligada ao tesouro que ninguém ousou retirar."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 156
+    },
+    "LD-018": {
+      "id": "LD-018",
+      "titulo": "Assombração",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Raimundo Herculano de Moura",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "85–87",
+      "paginas_pdf": "84–86",
+      "cenario": "Galego, Gamboa dos Três Irmãos e Pedra do Chapéu, no Fortim",
+      "paragrafos": [
+        "Na localidade de Galego, próxima ao Fortim, o pescador Pedro Conrado costumava lançar sua tarrafa nas águas do Jaguaribe para garantir alimento à família. A região da Gamboa dos Três Irmãos já era cercada por lembranças de antigos afogamentos, transmitidas entre os moradores.",
+        "Certa madrugada, enquanto pescava sozinho, Pedro ouviu três gritos agudos que pareciam sair de dentro da água. Assustado, recolheu a tarrafa e correu para casa. Mesmo se afastando, continuava a ouvir os sons, como se o perseguissem ao longo do caminho.",
+        "Os gritos teriam alcançado um tanque de alvenaria próximo à Pedra do Chapéu, onde se transformaram em lamentos e ruídos de águas revoltas. Pedro escapou, mas nunca esqueceu a noite. O relato, escrito por Raimundo Herculano de Moura e incluído na coletânea de Antero Pereira Filho, preserva uma experiência que a tradição local associou às águas e às perdas humanas do rio."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 146
+    },
+    "LD-019": {
+      "id": "LD-019",
+      "titulo": "Sufraia",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "88–90",
+      "paginas_pdf": "87–89",
+      "cenario": "Maloca, Várzea Preta e arredores do Sítio Santarém",
+      "paragrafos": [
+        "Sufraia já causava medo pela aparência incomum, mas a tradição dizia que, nas noites de lua cheia, se transformava em um bezerro preto. Moradores próximos à Maloca comentavam suas investidas pelas estradas e cercados da região.",
+        "Certa noite, um homem foi perseguido por esse animal e só conseguiu escapar porque seu cachorro, Tuninha, enfrentou o bezerro e o mordeu na perna. Ferido, Sufraia correu para se esconder entre as carnaúbas da Várzea Preta, aguardando o momento de recuperar sua forma humana.",
+        "Porém, passou tempo demais escondido e não percebeu o sinal que, segundo a crença, marcava o fim da transformação. Ao tentar regressar para casa, sofreu uma mudança incompleta: ficou com características de homem e de animal. Desde então, vagaria pelos arredores em busca de comida, assustando quem o encontrasse. A ironia do final é que o antigo perseguidor passou a temer até o latido dos cães."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 147
+    },
+    "LD-020": {
+      "id": "LD-020",
+      "titulo": "O Castigo da Oração",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "91–93",
+      "paginas_pdf": "90–92",
+      "cenario": "Várzea do Aracati e as três carnaubeiras",
+      "paragrafos": [
+        "Em uma área deserta da várzea, três carnaubeiras eram conhecidas como as Três Irmãs e cercadas por histórias de rituais e pedidos dirigidos a forças sobrenaturais. Numa noite de agosto, Cambeba e seu ajudante Barrão foram até o local para realizar uma cerimônia escondida.",
+        "Quando os sinos anunciaram meia-noite, a escuridão foi cortada por um clarão. Cambeba teria assumido a aparência de um animal e desaparecido num buraco aberto no chão. Barrão, que vestia uma batina usada no ritual, ouviu uma presença ameaçadora dizer que somente aquela roupa o impediria de ter o mesmo destino.",
+        "Apavorado, Barrão tentou fugir, mas caminhou durante toda a noite em círculos, sem conseguir sair da área das carnaubeiras. A tradição conta que ele passou a viver naquele descampado, agarrado ao cordão da batina como se fosse sua proteção. Viajantes noturnos ainda afirmariam escutar os passos do homem ao redor das árvores."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 147
+    },
+    "LD-021": {
+      "id": "LD-021",
+      "titulo": "O Galo Despertador",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "94–98",
+      "paginas_pdf": "93–97",
+      "cenario": "Casa de Margarida e residência de sua irmã",
+      "paragrafos": [
+        "Quando a cantora de rádio Margarida morreu, sua irmã recebeu como herança um relógio despertador de louça em forma de galo. A nova dona não precisava do aparelho e o levou para casa apenas como enfeite, sem dar corda no mecanismo.",
+        "Na manhã seguinte, exatamente às seis horas, o galo começou a cantar com uma intensidade impossível de ignorar. A mulher se assustou, tentou desligá-lo e até o escondeu no banheiro. No entanto, o canto se repetiu no mesmo horário, apesar de o relógio estar parado. Depois, colocou o objeto coberto por um pano no quintal e passou a noite fora.",
+        "Ao voltar, encontrou os vizinhos reclamando do barulho que os despertara. Decidiu então renunciar à herança e devolveu o galo à antiga casa de Margarida. Ali, sobre a cômoda em que sempre ficara, o despertador permaneceu silencioso. A história associa o objeto à lembrança persistente de sua primeira proprietária."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 150
+    },
+    "LD-022": {
+      "id": "LD-022",
+      "titulo": "Velho Cabeleira",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "99–103",
+      "paginas_pdf": "98–102",
+      "cenario": "Infunca, Porto dos Barcos e margens do Jaguaribe",
+      "paragrafos": [
+        "Na Infunca, em Aracati, o comerciante de porcos conhecido como Cabeleira era apontado como um lobisomem que aterrorizava as noites de sexta-feira. Diziam que ele desaparecia nas moitas perto do rio e voltava transformado numa criatura de focinho semelhante ao de um porco.",
+        "Abílio Marques, pescador que costumava circular de madrugada, percebeu coincidências entre as aparições do monstro e os caminhos percorridos por Cabeleira. Decidido a esclarecer o mistério, escondeu-se perto da margem do Jaguaribe com um instrumento de pesca de ponta afiada.",
+        "Quando a criatura surgiu, Abílio a atingiu na coxa. Ferido e sangrando, o lobisomem começou a recuperar a forma humana. Ao segui-lo, os moradores encontraram Cabeleira escondido entre os arbustos. Ele reconheceu que era a criatura temida e afirmou que o encanto havia terminado: segundo a tradição narrada, um lobisomem ferido a ponto de derramar sangue na terra não voltaria a se transformar."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 146
+    },
+    "LD-023": {
+      "id": "LD-023",
+      "titulo": "O Garupeiro",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "104–107",
+      "paginas_pdf": "103–106",
+      "cenario": "Ponte Juscelino Kubitschek e região da Cacimba do Povo",
+      "paragrafos": [
+        "No tempo em que as ruas de Aracati ficavam escuras após o desligamento da iluminação pública, Boboca mantinha um bar frequentado por funcionários da companhia de eletricidade. Certa noite, ofereceu carona em sua lambreta a Cícero, que havia perdido o transporte para o alojamento do outro lado do Jaguaribe.",
+        "Depois de deixar o amigo na empresa, Boboca voltou sozinho pela ponte. No meio do percurso, sentiu algo pousar na garupa da motocicleta. O peso alterou o movimento do veículo, embora ele não conseguisse enxergar ninguém. Acelerou cada vez mais, mas a presença invisível continuava colada às suas costas.",
+        "Perto da entrada da Cacimba do Povo, a pressão desapareceu tão de repente quanto começara. Boboca conseguiu chegar ao bar, assustado e sem explicação para o que vivera. O conto transforma um trajeto noturno comum em experiência de medo, marcada pela escuridão da cidade e pela sensação de um passageiro impossível."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 149
+    },
+    "LD-024": {
+      "id": "LD-024",
+      "titulo": "O Ofício",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "108–111",
+      "paginas_pdf": "107–110",
+      "cenario": "Várzea do Prado, Sobrado das Corujas e Rua Grande",
+      "paragrafos": [
+        "Luzia, moradora da Várzea do Prado, falava de uma antiga oração de Nossa Senhora que, segundo a tradição, avisaria a pessoa sobre a proximidade de sua própria morte. Os vizinhos não levavam a sério suas palavras e julgavam exageradas as histórias que ela repetia.",
+        "Um dia, enquanto torrava café e conversava em casa, Luzia anunciou que morreria naquela mesma tarde. Pouco depois, um vento forte a atingiu quando se aproximou da porta, e ela caiu sem vida diante dos presentes. Ao examinar seus pertences, a família encontrou uma oração antiga escondida atrás de uma imagem religiosa.",
+        "O conto amplia o mistério ao relacionar o objeto a antigas irmandades de Aracati e ao Sobrado das Corujas. Relata que imagens semelhantes teriam sido escondidas para impedir o uso daquela oração, mas uma delas teria permanecido em circulação. O verdadeiro paradeiro do ofício continuou envolto em segredo."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 144
+    },
+    "LD-025": {
+      "id": "LD-025",
+      "titulo": "Oração do Soldado 33",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "112–114",
+      "paginas_pdf": "111–113",
+      "cenario": "Várzea Preta e carnaubais",
+      "paragrafos": [
+        "Oscarina e Ambrósia acreditavam que uma oração conhecida como Soldado 33 poderia revelar números premiados do jogo do bicho. Na tentativa de mudar de vida, resolveram realizar à meia-noite um ritual escondido num carnaubal afastado da cidade.",
+        "Enquanto entoavam a oração, uma luz intensa atravessou as árvores e o barulho de um cavalo rompeu o silêncio. As duas viram um soldado montado num animal preto, identificado pelo número 33 no quepe. Em vez de lhes oferecer sorte, a aparição avançou sobre elas com um chicote de fogo.",
+        "As mulheres fugiram apavoradas e, segundo a narrativa, ficaram marcadas pelo número que buscavam invocar. Depois de um longo período afastadas da convivência dos moradores, voltaram transformadas pela experiência. Oscarina passou a vestir roupas militares, enquanto Ambrósia ficou conhecida pela marca que carregava. A promessa de riqueza tornou-se, assim, uma história de punição e medo."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 142
+    },
+    "LD-026": {
+      "id": "LD-026",
+      "titulo": "O Choro do Bebê",
+      "tipo": "reconto_resumido",
+      "autoria_texto_base": "Antero Pereira Filho",
+      "obra": "Histórias de Assombração do Aracati",
+      "edicao": 2,
+      "ano": 2016,
+      "paginas_impressas": "115–120",
+      "paginas_pdf": "114–119",
+      "cenario": "Estrada do Jaguaribe e origem lendária da Lagoa Nova",
+      "paragrafos": [
+        "Durante a grande seca de 1877, Raimundo e Maria deixaram o sertão dos Inhamuns em busca de sobrevivência. Maria estava grávida, e o casal encontrou abrigo num casebre abandonado perto de Aracati, onde Raimundo saía para procurar alimento.",
+        "Em uma dessas idas à cidade, ele foi obrigado a embarcar com outros retirantes num navio e não pôde voltar. Sozinha, enfraquecida pela fome, Maria entrou em trabalho de parto. Conseguiu dar à luz, mas morreu depois de caminhar em direção a uma poça de água que imaginava existir no terreno seco.",
+        "Algum tempo depois, viajantes ouviram o choro de uma criança e encontraram o bebê vivo junto ao corpo da mãe. Sem saber se sobreviveria, realizaram um batismo improvisado. Naquela noite, uma chuva intensa encheu a depressão do terreno, dando origem, na narrativa, à Lagoa Nova. A tradição acrescenta que, de sete em sete anos, o choro volta a ser ouvido como lembrança das crianças mortas durante a seca."
+      ],
+      "nota": "Síntese em linguagem própria da Rota das Lendas. Os acontecimentos sobrenaturais pertencem à narrativa, não são comprovações históricas.",
+      "palavras": 158
+    }
+  }
+}

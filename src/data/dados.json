@@ -52,6 +52,18 @@
         "licenca"
       ],
       "regra_pendencia": "Valor null indica conteúdo ainda não validado/preenchido. A descrição documental permanece como fallback até a validação do conteúdo de exibição."
+    },
+    "revisao_territorial_2ed_2016": {
+      "data": "2026-11-18",
+      "fonte_documental_revisao": "S33",
+      "catalogo_total": 26,
+      "reutilizacoes_de_coordenadas_cartografadas": 14,
+      "coordenadas_a_conferir": 11,
+      "fora_do_mvp": [
+        "LD-018"
+      ],
+      "integridade": "O ponto não prova o acontecimento da narrativa.",
+      "situacao": "revisao_documental_concluida_geocodificacao_parcial"
     }
   },
   "fontes": {
@@ -182,6 +194,11 @@
     "S32": {
       "referencia": "ROTEIRO VIRTUAL ARACATI. Universo municipal de 20 pontos culturais, incluindo Casa Coe, Casa de Beni Carvalho e Casa de Jacques Klein.",
       "url": "https://roteirovirtual.aracati.ce.gov.br/"
+    },
+    "S33": {
+      "referencia": "PEREIRA FILHO, Antero. Histórias de assombração do Aracati. 2. ed. Fortaleza: Expressão Gráfica e Editora, 2016. 120 p. ISBN 978-85-420-0893-7.",
+      "url": null,
+      "nota": "Obra consultada em exemplar digitalizado fornecido pelo pesquisador; edição de 2016."
     }
   },
   "patrimonios": [
@@ -864,16 +881,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: assassinato; mortes/aparições de Anahí. Referência territorial documentada: Casa de Câmara; cadeia/quarto 7; cais/porto; rio Jaguaribe; carnaval.",
       "tematica_documentada": "assassinato; mortes/aparições de Anahí",
-      "localizacao_nome": "Casa de Câmara; cadeia/quarto 7; cais/porto; rio Jaguaribe; carnaval",
+      "localizacao_nome": "Casa de Câmara e Cadeia",
       "endereco": null,
       "latitude": -4.562544,
       "longitude": -37.772089,
       "tipo_geometria": "point",
       "precisao_espacial": "especifica",
-      "decisao_cartografica": "Usar a Casa de Câmara e Cadeia (mesma âncora do PH-002) como referência específica da narrativa. A ficha deve dizer que o marcador é referência territorial, não comprovação do evento sobrenatural.",
+      "decisao_cartografica": "Referência bibliográfica: Casa de Câmara e Cadeia. O baile e a prisão são associados ao prédio; o porto pertence a outros momentos da narrativa. A coordenada é referência mapeada no projeto, sem comprovar o episódio literário.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -885,14 +903,30 @@
       },
       "nivel_representacao": "T1",
       "ponto_referencia": {
-        "nome": "Casa de Câmara e Cadeia de Aracati",
+        "nome": "Casa de Câmara e Cadeia",
         "tipo": "associado",
-        "observacao": "A Casa de Câmara é explicitamente associada ao conto e possui coordenada verificável. O Point representa o local associado, sem afirmar a ocorrência factual do episódio narrado."
+        "observacao": "O baile e a prisão são associados ao prédio; o porto pertence a outros momentos da narrativa. Coordenada reutilizada de PH-002."
       },
       "fontes_ponto_referencia": [
         "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
       ],
-      "narrativa": "Segundo a narrativa registrada por Antero Pereira Filho, Anahí vivia a expectativa de um casamento que não se realizou. O abandono e o sofrimento conduzem a jovem a um episódio trágico que termina com a morte de um marinheiro e sua prisão na antiga Casa de Câmara e Cadeia, onde permanece até morrer.\n\nA história, porém, continua depois de sua morte. Anos mais tarde, durante um baile de carnaval realizado no andar superior da Casa de Câmara, Baldomero dança durante a noite com uma bela mulher desconhecida. No dia seguinte, ao consultar uma antiga edição do Jornal Jaguaribe, reconhece em uma fotografia de Anahí a mesma mulher com quem havia dançado.\n\nA narrativa transforma o antigo prédio, que reuniu espaços de festa e de prisão, em cenário onde memória, tragédia e assombração se encontram."
+      "narrativa": "Segundo a narrativa registrada por Antero Pereira Filho, Anahí vivia a expectativa de um casamento que não se realizou. O abandono e o sofrimento conduzem a jovem a um episódio trágico que termina com a morte de um marinheiro e sua prisão na antiga Casa de Câmara e Cadeia, onde permanece até morrer.\n\nA história, porém, continua depois de sua morte. Anos mais tarde, durante um baile de carnaval realizado no andar superior da Casa de Câmara, Baldomero dança durante a noite com uma bela mulher desconhecida. No dia seguinte, ao consultar uma antiga edição do Jornal Jaguaribe, reconhece em uma fotografia de Anahí a mesma mulher com quem havia dançado.\n\nA narrativa transforma o antigo prédio, que reuniu espaços de festa e de prisão, em cenário onde memória, tragédia e assombração se encontram.",
+      "referencias_territoriais_secundarias": "Quarto 7 da antiga cadeia; cais, porto e rio Jaguaribe",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          13,
+          17
+        ],
+        "nivel_proposto": "T1",
+        "situacao_coordenada": "reutilizavel_com_ressalvas",
+        "local_prioritario": "Casa de Câmara e Cadeia",
+        "ponto_reutilizado": "PH-002",
+        "justificativa": "O baile e a prisão são associados ao prédio; o porto pertence a outros momentos da narrativa.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-002",
@@ -901,16 +935,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: morte no rio; música; Antonino. Referência territorial documentada: Rio Jaguaribe; conjunto do mestre Cazuza; música.",
       "tematica_documentada": "morte no rio; música; Antonino",
-      "localizacao_nome": "Rio Jaguaribe; conjunto do mestre Cazuza; música",
+      "localizacao_nome": "Rio Jaguaribe — trecho da Barreira Preta",
       "endereco": null,
       "latitude": -4.562544,
       "longitude": -37.772089,
       "tipo_geometria": "point",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "Representar o Rio Jaguaribe como território de referência, sem marcar como exato um trecho da travessia.",
+      "decisao_cartografica": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. O livro cita Barreira Preta, mas não fixa o ponto exato no rio. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -924,13 +959,29 @@
       "ponto_referencia": {
         "nome": "Casa de Câmara e Cadeia — referência próxima ao Rio Jaguaribe no núcleo histórico",
         "tipo": "proximo",
-        "observacao": "A fonte associa o conto ao Rio Jaguaribe, mas não determina um ponto exato da travessia. Usa-se um ponto conhecido e navegável do núcleo histórico associado ao eixo rio/porto, claramente rotulado como referência próxima."
+        "observacao": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. O livro cita Barreira Preta, mas não fixa o ponto exato no rio. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato."
       },
       "fontes_ponto_referencia": [
         "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg",
         "https://www.scielo.br/j/elbc/a/fG8NmmPwy8gvfkQpNtRNc6j/?lang=pt"
       ],
-      "narrativa": "Antonino era lembrado como um músico destacado do conjunto de Mestre Cazuza. Depois de uma apresentação, morreu afogado durante a travessia do rio Jaguaribe. Com sua morte, o grupo deixou de contar com o clarinete que ele tocava.\n\nNas apresentações seguintes, porém, dizia-se que o som do instrumento voltava a ser ouvido, com o estilo que todos reconheciam como sendo o de Antonino, mesmo sem existir outro clarinetista no conjunto.\n\nSegundo a tradição registrada, em madrugadas escuras ainda seria possível ouvir ao longe o som de um clarinete nas proximidades do Jaguaribe, como se a música viesse das profundezas das águas."
+      "narrativa": "Antonino era lembrado como um músico destacado do conjunto de Mestre Cazuza. Depois de uma apresentação, morreu afogado durante a travessia do rio Jaguaribe. Com sua morte, o grupo deixou de contar com o clarinete que ele tocava.\n\nNas apresentações seguintes, porém, dizia-se que o som do instrumento voltava a ser ouvido, com o estilo que todos reconheciam como sendo o de Antonino, mesmo sem existir outro clarinetista no conjunto.\n\nSegundo a tradição registrada, em madrugadas escuras ainda seria possível ouvir ao longe o som de um clarinete nas proximidades do Jaguaribe, como se a música viesse das profundezas das águas.",
+      "referencias_territoriais_secundarias": "Travessia Aracati–Fortim; margem do rio; mirante indicado pelo pesquisador, não identificado no conto",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          18,
+          20
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "pendente_confirmacao",
+        "local_prioritario": "Rio Jaguaribe — trecho da Barreira Preta",
+        "ponto_reutilizado": null,
+        "justificativa": "O livro cita Barreira Preta, mas não fixa o ponto exato no rio.",
+        "origem_referencias": "livro+informacao_pesquisador",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-003",
@@ -939,16 +990,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: assombração; rosário roubado. Referência territorial documentada: cemitério; jogo do bicho.",
       "tematica_documentada": "assombração; rosário roubado",
-      "localizacao_nome": "cemitério; jogo do bicho",
+      "localizacao_nome": "Cemitério não identificado",
       "endereco": null,
       "latitude": -4.562544,
       "longitude": -37.772089,
       "tipo_geometria": "point",
       "precisao_espacial": "municipal",
-      "decisao_cartografica": "Aprovar para referência ampla de Aracati. Não criar ponto no Cemitério São Pedro por associação presumida.",
+      "decisao_cartografica": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. Não atribuir automaticamente ao Cemitério São Pedro. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -962,12 +1014,28 @@
       "ponto_referencia": {
         "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
         "tipo": "geral",
-        "observacao": "A fonte menciona apenas 'cemitério', sem identificar qual. Não se presume que seja o Cemitério São Pedro. O mapa usa uma referência geral de Aracati e informa que não há localização específica documentada."
+        "observacao": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. Não atribuir automaticamente ao Cemitério São Pedro. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato."
       },
       "fontes_ponto_referencia": [
         "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
       ],
-      "narrativa": "O Rosário do Mirinho é uma narrativa de assombração construída em torno do roubo de um rosário. Na memória registrada por Antero Pereira Filho, o objeto passa a estar associado a manifestações sobrenaturais e a referências do cotidiano aracatiense, especialmente o cemitério e o jogo do bicho.\n\nA história articula religiosidade popular, medo e crenças compartilhadas na cidade, transformando o rosário roubado em elemento central de uma lembrança marcada pelo sobrenatural."
+      "narrativa": "O Rosário do Mirinho é uma narrativa de assombração construída em torno do roubo de um rosário. Na memória registrada por Antero Pereira Filho, o objeto passa a estar associado a manifestações sobrenaturais e a referências do cotidiano aracatiense, especialmente o cemitério e o jogo do bicho.\n\nA história articula religiosidade popular, medo e crenças compartilhadas na cidade, transformando o rosário roubado em elemento central de uma lembrança marcada pelo sobrenatural.",
+      "referencias_territoriais_secundarias": "Sepultamento de Mirinho; salinas no contexto narrativo",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          21,
+          24
+        ],
+        "nivel_proposto": "T3",
+        "situacao_coordenada": "pendente_confirmacao",
+        "local_prioritario": "Cemitério não identificado",
+        "ponto_reutilizado": null,
+        "justificativa": "Não atribuir automaticamente ao Cemitério São Pedro.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-004",
@@ -976,16 +1044,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: proeiro fantasma; viajante; travessia. Referência territorial documentada: Jaguaribe; porto; hotel; Silva identifica Porto José Alves e Hotel Central/Rua Grande.",
       "tematica_documentada": "proeiro fantasma; viajante; travessia",
-      "localizacao_nome": "Jaguaribe; porto; hotel; Silva identifica Porto José Alves e Hotel Central/Rua Grande",
+      "localizacao_nome": "Rio Jaguaribe — antiga travessia de pontões",
       "endereco": null,
       "latitude": -4.563948,
       "longitude": -37.772534,
       "tipo_geometria": "point",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "Representar rio/porto/Rua Grande como referências. Não criar ponto para o Hotel Central sem identificação cartográfica independente do edifício histórico.",
+      "decisao_cartografica": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. O cais/ponto exato de embarque exige pesquisa histórica e geográfica. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -999,13 +1068,29 @@
       "ponto_referencia": {
         "nome": "Rua Grande (Rua Coronel Alexanzito) — trecho central",
         "tipo": "proximo",
-        "observacao": "O conto reproduzido em artigo científico informa que o viajante corre até o Hotel Central, na Rua Grande. Como o porto José Alves não possui coordenada segura nesta rodada, usa-se um ponto verificável da Rua Grande como referência territorial."
+        "observacao": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. O cais/ponto exato de embarque exige pesquisa histórica e geográfica. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato."
       },
       "fontes_ponto_referencia": [
         "https://commons.wikimedia.org/wiki/File%3ARua_Grande_02.jpg",
         "https://www.scielo.br/j/elbc/a/fG8NmmPwy8gvfkQpNtRNc6j/?lang=pt"
       ],
-      "narrativa": "Antes da construção da ponte sobre o rio Jaguaribe, pessoas, mercadorias e veículos atravessavam o rio em pontões que operavam durante o dia a partir do Porto José Alves. Certa noite, um viajante vindo de Fortaleza chegou depois do horário e imaginou que teria de aguardar até a manhã seguinte.\n\nNo escuro, porém, surgiu um pontão. O proeiro aceitou levá-lo e, durante a travessia, falou sobre os mortos nas águas do Jaguaribe e sobre aquela noite especialmente sombria.\n\nAo alcançar a margem de Aracati, o viajante desembarcou e procurou dinheiro para pagar a passagem. Quando se voltou, a embarcação e o barqueiro haviam desaparecido. Assustado, correu em direção à cidade. A história preserva a memória dos antigos pontões ao transformá-los em cenário de uma travessia entre o cotidiano e o sobrenatural."
+      "narrativa": "Antes da construção da ponte sobre o rio Jaguaribe, pessoas, mercadorias e veículos atravessavam o rio em pontões que operavam durante o dia a partir do Porto José Alves. Certa noite, um viajante vindo de Fortaleza chegou depois do horário e imaginou que teria de aguardar até a manhã seguinte.\n\nNo escuro, porém, surgiu um pontão. O proeiro aceitou levá-lo e, durante a travessia, falou sobre os mortos nas águas do Jaguaribe e sobre aquela noite especialmente sombria.\n\nAo alcançar a margem de Aracati, o viajante desembarcou e procurou dinheiro para pagar a passagem. Quando se voltou, a embarcação e o barqueiro haviam desaparecido. Assustado, correu em direção à cidade. A história preserva a memória dos antigos pontões ao transformá-los em cenário de uma travessia entre o cotidiano e o sobrenatural.",
+      "referencias_territoriais_secundarias": "Porto José Alves; margem oriental; proximidade do dique indicada pelo pesquisador",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          25,
+          27
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "pendente_confirmacao",
+        "local_prioritario": "Rio Jaguaribe — antiga travessia de pontões",
+        "ponto_reutilizado": null,
+        "justificativa": "O cais/ponto exato de embarque exige pesquisa histórica e geográfica.",
+        "origem_referencias": "livro+informacao_pesquisador",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-005",
@@ -1014,15 +1099,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: assombração; lavadeiras. Referência territorial documentada: Majorlândia; Igreja Matriz.",
       "tematica_documentada": "assombração; lavadeiras",
-      "localizacao_nome": "Majorlândia; Igreja Matriz",
+      "localizacao_nome": "Igreja Matriz de Nossa Senhora do Rosário",
       "endereco": null,
       "latitude": -4.56078,
       "longitude": -37.76892,
       "tipo_geometria": "point",
-      "precisao_espacial": "territorial",
-      "decisao_cartografica": "Representar Majorlândia e Matriz como referências territoriais; não indicar ponto exato da aparição.",
+      "precisao_espacial": "especifica",
+      "decisao_cartografica": "Referência bibliográfica: Igreja Matriz de Nossa Senhora do Rosário. O marcador na Matriz identifica o episódio religioso central, não as Pedrinhas. A coordenada é referência mapeada no projeto, sem comprovar o episódio literário.",
       "fonte_principal": "S02",
-      "fontes_complementares": [],
+      "fontes_complementares": [
+        "S33"
+      ],
       "status_publicacao": "validado_incluir",
       "imagem": {
         "src": "/images/patrimonios/ph-007.jpg",
@@ -1031,16 +1118,32 @@
         "fonte": "https://roteirovirtual.aracati.ce.gov.br/",
         "licenca": null
       },
-      "nivel_representacao": "T2",
+      "nivel_representacao": "T1",
       "ponto_referencia": {
         "nome": "Igreja Matriz de Nossa Senhora do Rosário",
-        "tipo": "proximo",
-        "observacao": "Além de Majorlândia, o artigo registra que as assombrações das lavadeiras são vivenciadas diante da Igreja Matriz. A Matriz tem ponto verificável e é usada como referência territorial, não como comprovação do acontecimento."
+        "tipo": "associado",
+        "observacao": "O marcador na Matriz identifica o episódio religioso central, não as Pedrinhas. Coordenada reutilizada de PH-007."
       },
       "fontes_ponto_referencia": [
         "https://mapcarta.com/pt/W643164090"
       ],
-      "narrativa": "Antigamente, lavadeiras de Aracati percorriam longas distâncias até as Pedrinhas, localidade entre Majorlândia e Quixaba onde havia água considerada adequada para a lavagem das roupas. Carregando grandes trouxas, faziam o caminho em grupo e muitas vezes retornavam durante a noite para escapar do calor do dia.\n\nCerta madrugada, quando passavam diante da Igreja Matriz, uma das lavadeiras, Deriva, percebeu uma celebração no interior do templo. Encantada com a solenidade, entrou e permaneceu ali por algum tempo. As pessoas estavam bem vestidas, mas, apesar de conhecer muita gente da cidade, ela não reconheceu ninguém. Também parecia não ser notada pelos presentes.\n\nQuando todos começaram a deixar a igreja em silêncio, Deriva imaginou que a manhã já estivesse próxima. Ao atravessar a porta, porém, encontrou novamente a escuridão da madrugada, como se o tempo não tivesse passado. Assustada, pegou a trouxa que deixara do lado de fora e seguiu seu caminho, levando consigo a lembrança daquela estranha celebração."
+      "narrativa": "Antigamente, lavadeiras de Aracati percorriam longas distâncias até as Pedrinhas, localidade entre Majorlândia e Quixaba onde havia água considerada adequada para a lavagem das roupas. Carregando grandes trouxas, faziam o caminho em grupo e muitas vezes retornavam durante a noite para escapar do calor do dia.\n\nCerta madrugada, quando passavam diante da Igreja Matriz, uma das lavadeiras, Deriva, percebeu uma celebração no interior do templo. Encantada com a solenidade, entrou e permaneceu ali por algum tempo. As pessoas estavam bem vestidas, mas, apesar de conhecer muita gente da cidade, ela não reconheceu ninguém. Também parecia não ser notada pelos presentes.\n\nQuando todos começaram a deixar a igreja em silêncio, Deriva imaginou que a manhã já estivesse próxima. Ao atravessar a porta, porém, encontrou novamente a escuridão da madrugada, como se o tempo não tivesse passado. Assustada, pegou a trouxa que deixara do lado de fora e seguiu seu caminho, levando consigo a lembrança daquela estranha celebração.",
+      "referencias_territoriais_secundarias": "Pedrinhas, em Majorlândia, origem das lavadeiras e local do trabalho",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          28,
+          30
+        ],
+        "nivel_proposto": "T1",
+        "situacao_coordenada": "reutilizavel_com_ressalvas",
+        "local_prioritario": "Igreja Matriz de Nossa Senhora do Rosário",
+        "ponto_reutilizado": "PH-007",
+        "justificativa": "O marcador na Matriz identifica o episódio religioso central, não as Pedrinhas.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-006",
@@ -1049,16 +1152,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: escravidão; libertação; morte de mulher escravizada. Referência territorial documentada: Beco da Viração; Travessa Cônego; sobrados.",
       "tematica_documentada": "escravidão; libertação; morte de mulher escravizada",
-      "localizacao_nome": "Beco da Viração; Travessa Cônego; sobrados",
+      "localizacao_nome": "Antigo Sobrado das Corujas — Beco da Viração",
       "endereco": null,
       "latitude": -4.562544,
       "longitude": -37.772089,
       "tipo_geometria": "point",
       "precisao_espacial": "municipal",
-      "decisao_cartografica": "Aprovar a narrativa no mapa por referência ampla de Aracati/área urbana, preservando Beco da Viração e Travessa Cônego na ficha como topônimos documentados.",
+      "decisao_cartografica": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. Confirmar o terreno histórico antes de marcar um edifício hoje não identificável. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1072,13 +1176,29 @@
       "ponto_referencia": {
         "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
         "tipo": "geral",
-        "observacao": "As referências urbanas são documentadas, mas o sobrado específico não foi identificado com segurança. Mantém-se T3 e usa-se uma referência geral do núcleo histórico, sem atribuir o conto a um edifício específico."
+        "observacao": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. Confirmar o terreno histórico antes de marcar um edifício hoje não identificável. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato."
       },
       "fontes_ponto_referencia": [
         "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg",
         "https://aracati.net/v3/resumo-da-evolucao-urbana/"
       ],
-      "narrativa": "O Sobrado das Corujas associa uma antiga edificação de Aracati às memórias da escravidão. A narrativa envolve a condição de pessoas escravizadas, a libertação e a morte de uma velha mulher, colocando o sobrado e seu entorno como cenário de uma lembrança marcada pela violência do período escravista.\n\nO conto relaciona essa memória ao Beco da Viração, à Travessa Cônego e aos antigos sobrados da cidade. O elemento sobrenatural funciona, assim, como forma de fazer permanecer no presente uma história vinculada às desigualdades e aos sofrimentos do passado."
+      "narrativa": "O Sobrado das Corujas associa uma antiga edificação de Aracati às memórias da escravidão. A narrativa envolve a condição de pessoas escravizadas, a libertação e a morte de uma velha mulher, colocando o sobrado e seu entorno como cenário de uma lembrança marcada pela violência do período escravista.\n\nO conto relaciona essa memória ao Beco da Viração, à Travessa Cônego e aos antigos sobrados da cidade. O elemento sobrenatural funciona, assim, como forma de fazer permanecer no presente uma história vinculada às desigualdades e aos sofrimentos do passado.",
+      "referencias_territoriais_secundarias": "Rua Conselheiro Liberato Barroso; Travessa Cônego João Paulo; sobrado desaparecido segundo informação local",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          31,
+          36
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "pendente_confirmacao",
+        "local_prioritario": "Antigo Sobrado das Corujas — Beco da Viração",
+        "ponto_reutilizado": null,
+        "justificativa": "Confirmar o terreno histórico antes de marcar um edifício hoje não identificável.",
+        "origem_referencias": "livro+informacao_pesquisador",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-007",
@@ -1087,16 +1207,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: Rosária; filha; Sr. Dias. Referência territorial documentada: Rua Cel. Alexanzito; Rua do Comércio; Rua Cel. Pompeu.",
       "tematica_documentada": "Rosária; filha; Sr. Dias",
-      "localizacao_nome": "Rua Cel. Alexanzito; Rua do Comércio; Rua Cel. Pompeu",
+      "localizacao_nome": "Rua do Comércio (atual Avenida Coronel Alexanzito)",
       "endereco": null,
       "latitude": -4.563948,
       "longitude": -37.772534,
       "tipo_geometria": "point",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "Representar o eixo histórico central de ruas, sem associar a narrativa a um imóvel específico.",
+      "decisao_cartografica": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. Rua identificável, sobrado sem número ou lote cartográfico confirmado. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1110,12 +1231,28 @@
       "ponto_referencia": {
         "nome": "Rua Grande / Rua Coronel Alexanzito — trecho central",
         "tipo": "proximo",
-        "observacao": "A fonte cita a Rua Coronel Alexanzito e a antiga Rua do Comércio. Usa-se um ponto verificável da Rua Grande/Coronel Alexanzito como referência do eixo viário mencionado."
+        "observacao": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. Rua identificável, sobrado sem número ou lote cartográfico confirmado. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato."
       },
       "fontes_ponto_referencia": [
         "https://commons.wikimedia.org/wiki/File%3ARua_Grande_02.jpg"
       ],
-      "narrativa": "A Morte da Escrava é uma narrativa ligada à experiência da escravidão em Aracati. Entre os personagens registrados estão Rosária, sua filha e o Sr. Dias, enquanto ruas do atual centro histórico aparecem como referências territoriais da história.\n\nO conto recupera a memória da violência imposta às pessoas escravizadas e transforma essa experiência em narrativa de assombração. Ruas como a Coronel Alexanzito, a antiga Rua do Comércio e a Coronel Pompeu tornam-se parte de uma paisagem onde passado, sofrimento e memória permanecem conectados."
+      "narrativa": "A Morte da Escrava é uma narrativa ligada à experiência da escravidão em Aracati. Entre os personagens registrados estão Rosária, sua filha e o Sr. Dias, enquanto ruas do atual centro histórico aparecem como referências territoriais da história.\n\nO conto recupera a memória da violência imposta às pessoas escravizadas e transforma essa experiência em narrativa de assombração. Ruas como a Coronel Alexanzito, a antiga Rua do Comércio e a Coronel Pompeu tornam-se parte de uma paisagem onde passado, sofrimento e memória permanecem conectados.",
+      "referencias_territoriais_secundarias": "Sobrado do senhor Dias; Rua Coronel Pompeu",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          37,
+          43
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "pendente_confirmacao",
+        "local_prioritario": "Rua do Comércio (atual Avenida Coronel Alexanzito)",
+        "ponto_reutilizado": null,
+        "justificativa": "Rua identificável, sobrado sem número ou lote cartográfico confirmado.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-008",
@@ -1124,16 +1261,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: pilotos; morte; visagens. Referência territorial documentada: Rio Jaguaribe; hidroavião; Casa de Câmara; Cemitério São Pedro.",
       "tematica_documentada": "pilotos; morte; visagens",
-      "localizacao_nome": "Rio Jaguaribe; hidroavião; Casa de Câmara; Cemitério São Pedro",
+      "localizacao_nome": "Casa de Câmara e Cadeia — referência do velório",
       "endereco": null,
       "latitude": -4.562544,
       "longitude": -37.772089,
       "tipo_geometria": "point",
-      "precisao_espacial": "territorial",
-      "decisao_cartografica": "Representar o conjunto de referências verificáveis; não condensar tudo em um “local exato”.",
+      "precisao_espacial": "especifica",
+      "decisao_cartografica": "Referência bibliográfica: Casa de Câmara e Cadeia — referência do velório. Marcador na Casa de Câmara representa o velório; não identifica o ponto da queda. A coordenada é referência mapeada no projeto, sem comprovar o episódio literário.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1143,16 +1281,32 @@
         "fonte": "https://roteirovirtual.aracati.ce.gov.br/",
         "licenca": null
       },
-      "nivel_representacao": "T2",
+      "nivel_representacao": "T1",
       "ponto_referencia": {
-        "nome": "Casa de Câmara e Cadeia de Aracati",
-        "tipo": "proximo",
-        "observacao": "A Casa de Câmara é uma das referências explicitamente documentadas e possui localização verificável. O ponto representa uma das referências territoriais do conto, não um local exato do episódio."
+        "nome": "Casa de Câmara e Cadeia — referência do velório",
+        "tipo": "associado",
+        "observacao": "Marcador na Casa de Câmara representa o velório; não identifica o ponto da queda. Coordenada reutilizada de PH-002."
       },
       "fontes_ponto_referencia": [
         "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
       ],
-      "narrativa": "A narrativa recorda um episódio trágico ligado ao rio Jaguaribe: a explosão de um hidroavião envolvendo dois pilotos alemães. O acontecimento é associado às margens do rio, ao velório realizado na Casa de Câmara e ao sepultamento no Cemitério São Pedro.\n\nNa memória literária de Aracati, a morte dos pilotos passa a integrar o universo de visagens e aparições relacionado ao Jaguaribe. O rio deixa de ser apenas espaço de circulação e trabalho e aparece também como território onde a lembrança dos mortos e o imaginário sobrenatural se encontram."
+      "narrativa": "A narrativa recorda um episódio trágico ligado ao rio Jaguaribe: a explosão de um hidroavião envolvendo dois pilotos alemães. O acontecimento é associado às margens do rio, ao velório realizado na Casa de Câmara e ao sepultamento no Cemitério São Pedro.\n\nNa memória literária de Aracati, a morte dos pilotos passa a integrar o universo de visagens e aparições relacionado ao Jaguaribe. O rio deixa de ser apenas espaço de circulação e trabalho e aparece também como território onde a lembrança dos mortos e o imaginário sobrenatural se encontram.",
+      "referencias_territoriais_secundarias": "Rio Jaguaribe (queda do hidroavião); Cemitério São Pedro (sepultamento)",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          44,
+          47
+        ],
+        "nivel_proposto": "T1",
+        "situacao_coordenada": "reutilizavel_com_ressalvas",
+        "local_prioritario": "Casa de Câmara e Cadeia — referência do velório",
+        "ponto_reutilizado": "PH-002",
+        "justificativa": "Marcador na Casa de Câmara representa o velório; não identifica o ponto da queda.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-009",
@@ -1161,16 +1315,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: agosto; cortejo/assombração. Referência territorial documentada: Cabaré da Albertiza; Cemitério São Pedro.",
       "tematica_documentada": "agosto; cortejo/assombração",
-      "localizacao_nome": "Cabaré da Albertiza; Cemitério São Pedro",
+      "localizacao_nome": "Cemitério São Pedro",
       "endereco": null,
       "latitude": -4.5556908,
       "longitude": -37.7663104,
       "tipo_geometria": "point",
-      "precisao_espacial": "territorial",
-      "decisao_cartografica": "Usar o Cemitério São Pedro como referência territorial verificável; manter Cabaré da Albertiza apenas como referência textual.",
+      "precisao_espacial": "especifica",
+      "decisao_cartografica": "Referência bibliográfica: Cemitério São Pedro. O cemitério é local identificável; o percurso histórico não está georreferenciado. A coordenada é referência mapeada no projeto, sem comprovar o episódio literário.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1180,17 +1335,33 @@
         "fonte": null,
         "licenca": null
       },
-      "nivel_representacao": "T2",
+      "nivel_representacao": "T1",
       "ponto_referencia": {
-        "nome": "Rua São Pedro — referência junto ao Cemitério Municipal São Pedro",
-        "tipo": "proximo",
-        "observacao": "O Cemitério São Pedro é explicitamente citado. Como a fonte cartográfica disponível confirma o cemitério na Rua São Pedro e fornece ponto da própria rua, esse Point é tratado como referência próxima ao cemitério, não como centroide exato do equipamento."
+        "nome": "Cemitério São Pedro",
+        "tipo": "associado",
+        "observacao": "O cemitério é local identificável; o percurso histórico não está georreferenciado. Coordenada reutilizada de LD-009."
       },
       "fontes_ponto_referencia": [
         "https://www.waze.com/pt-BR/live-map/directions/cemiterio-municipal-sao-pedro-r.-sao-pedro-aracati?to=place.w.211158746.2111784073.2178596",
         "https://www.qualocep.com/busca-cep/62800256/"
       ],
-      "narrativa": "O Cortejo está associado ao antigo imaginário aracatiense sobre o mês de agosto, tradicionalmente lembrado nas narrativas locais como um período propício às assombrações.\n\nA história relaciona esse universo ao Cabaré da Albertiza e ao Cemitério São Pedro. Esses lugares integram a memória territorial do conto e ajudam a transformar o cortejo e a atmosfera noturna da cidade em elementos de uma narrativa marcada pela proximidade entre os vivos e a lembrança dos mortos."
+      "narrativa": "O Cortejo está associado ao antigo imaginário aracatiense sobre o mês de agosto, tradicionalmente lembrado nas narrativas locais como um período propício às assombrações.\n\nA história relaciona esse universo ao Cabaré da Albertiza e ao Cemitério São Pedro. Esses lugares integram a memória territorial do conto e ajudam a transformar o cortejo e a atmosfera noturna da cidade em elementos de uma narrativa marcada pela proximidade entre os vivos e a lembrança dos mortos.",
+      "referencias_territoriais_secundarias": "Rua do Calçamento; Rua da Alegria da Chieta e itinerário do cortejo",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          48,
+          50
+        ],
+        "nivel_proposto": "T1",
+        "situacao_coordenada": "reutilizavel_com_ressalvas",
+        "local_prioritario": "Cemitério São Pedro",
+        "ponto_reutilizado": "LD-009",
+        "justificativa": "O cemitério é local identificável; o percurso histórico não está georreferenciado.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-010",
@@ -1199,16 +1370,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: morte do carpinteiro; caixões. Referência territorial documentada: Matriz; sino; sons.",
       "tematica_documentada": "morte do carpinteiro; caixões",
-      "localizacao_nome": "Matriz; sino; sons",
+      "localizacao_nome": "Igreja Matriz — sino associado à narrativa",
       "endereco": null,
       "latitude": -4.56078,
       "longitude": -37.76892,
       "tipo_geometria": "point",
-      "precisao_espacial": "territorial",
-      "decisao_cartografica": "Corrigir “precisão exata” para territorial. Matriz pode funcionar como âncora associada ao sino; não afirmar que a oficina ou o fenômeno ficavam na Matriz.",
+      "precisao_espacial": "especifica",
+      "decisao_cartografica": "Referência bibliográfica: Igreja Matriz — sino associado à narrativa. A Matriz é uma referência ligada aos rituais funerários, não a casa do personagem. A coordenada é referência mapeada no projeto, sem comprovar o episódio literário.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1218,16 +1390,32 @@
         "fonte": "https://roteirovirtual.aracati.ce.gov.br/",
         "licenca": null
       },
-      "nivel_representacao": "T2",
+      "nivel_representacao": "T1",
       "ponto_referencia": {
-        "nome": "Igreja Matriz de Nossa Senhora do Rosário",
-        "tipo": "proximo",
-        "observacao": "A Matriz é documentada por causa do sino na narrativa. O marcador é referência territorial da Matriz e não deve ser descrito como localização exata da oficina ou do acontecimento."
+        "nome": "Igreja Matriz — sino associado à narrativa",
+        "tipo": "associado",
+        "observacao": "A Matriz é uma referência ligada aos rituais funerários, não a casa do personagem. Coordenada reutilizada de PH-007."
       },
       "fontes_ponto_referencia": [
         "https://mapcarta.com/pt/W643164090"
       ],
-      "narrativa": "Mestre Romeiro era um velho carpinteiro conhecido em Aracati pela fabricação de caixões. Em uma época em que o sino da Matriz anunciava mortes, o som de seu martelo também passou a ser associado, pela população, à preparação dos funerais.\n\nQuando Romeiro morreu, esse tipo de trabalho já começava a desaparecer com a chegada das funerárias. Na noite seguinte ao seu enterro, entretanto, pessoas que passaram pela Travessa da Cacimba, a caminho do mercado ou da missa da madrugada, disseram ouvir o bater contínuo de um martelo vindo da antiga oficina.\n\nParecia, segundo a narrativa, que o velho mestre continuava trabalhando na confecção de mais um caixão."
+      "narrativa": "Mestre Romeiro era um velho carpinteiro conhecido em Aracati pela fabricação de caixões. Em uma época em que o sino da Matriz anunciava mortes, o som de seu martelo também passou a ser associado, pela população, à preparação dos funerais.\n\nQuando Romeiro morreu, esse tipo de trabalho já começava a desaparecer com a chegada das funerárias. Na noite seguinte ao seu enterro, entretanto, pessoas que passaram pela Travessa da Cacimba, a caminho do mercado ou da missa da madrugada, disseram ouvir o bater contínuo de um martelo vindo da antiga oficina.\n\nParecia, segundo a narrativa, que o velho mestre continuava trabalhando na confecção de mais um caixão.",
+      "referencias_territoriais_secundarias": "Travessa da Cacimba, onde se localizava a casa do mestre",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          51,
+          52
+        ],
+        "nivel_proposto": "T1",
+        "situacao_coordenada": "reutilizavel_com_ressalvas",
+        "local_prioritario": "Igreja Matriz — sino associado à narrativa",
+        "ponto_reutilizado": "PH-007",
+        "justificativa": "A Matriz é uma referência ligada aos rituais funerários, não a casa do personagem.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-011",
@@ -1236,16 +1424,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: assombração urbana; ruas/pessoas. Referência territorial documentada: ruas; Cemitério São Pedro; Igreja Matriz.",
       "tematica_documentada": "assombração urbana; ruas/pessoas",
-      "localizacao_nome": "ruas; Cemitério São Pedro; Igreja Matriz",
+      "localizacao_nome": "Cemitério São Pedro",
       "endereco": null,
-      "latitude": -4.56078,
-      "longitude": -37.76892,
+      "latitude": -4.5556908,
+      "longitude": -37.7663104,
       "tipo_geometria": "point",
-      "precisao_espacial": "territorial",
-      "decisao_cartografica": "Representar Matriz/Cemitério/centro como referências, sem eleger uma coordenada de aparição.",
+      "precisao_espacial": "especifica",
+      "decisao_cartografica": "Referência bibliográfica: Cemitério São Pedro. O cemitério é o desfecho da narrativa, não necessariamente o ponto inicial. A coordenada é referência mapeada no projeto, sem comprovar o episódio literário.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1255,16 +1444,32 @@
         "fonte": "https://roteirovirtual.aracati.ce.gov.br/",
         "licenca": null
       },
-      "nivel_representacao": "T2",
+      "nivel_representacao": "T1",
       "ponto_referencia": {
-        "nome": "Igreja Matriz de Nossa Senhora do Rosário",
-        "tipo": "proximo",
-        "observacao": "A Igreja Matriz é uma das referências explicitamente citadas e possui ponto verificável. O marcador representa uma referência do percurso narrativo, não um ponto exato da aparição."
+        "nome": "Cemitério São Pedro",
+        "tipo": "associado",
+        "observacao": "O cemitério é o desfecho da narrativa, não necessariamente o ponto inicial. Coordenada reutilizada de LD-009."
       },
       "fontes_ponto_referencia": [
         "https://mapcarta.com/pt/W643164090"
       ],
-      "narrativa": "O Passeio da Moça Loura apresenta uma aparição feminina ligada às ruas do centro de Aracati. A figura da moça passa a integrar o imaginário de assombração da cidade, aparecendo em uma narrativa relacionada aos deslocamentos noturnos e aos espaços históricos aracatienses.\n\nEntre as referências territoriais documentadas para o conto estão a Igreja Matriz, o Cemitério São Pedro e as ruas do centro. A narrativa é também analisada pelos estudos sobre a obra de Antero Pereira Filho em diálogo com questões de gênero e violência presentes na memória social."
+      "narrativa": "O Passeio da Moça Loura apresenta uma aparição feminina ligada às ruas do centro de Aracati. A figura da moça passa a integrar o imaginário de assombração da cidade, aparecendo em uma narrativa relacionada aos deslocamentos noturnos e aos espaços históricos aracatienses.\n\nEntre as referências territoriais documentadas para o conto estão a Igreja Matriz, o Cemitério São Pedro e as ruas do centro. A narrativa é também analisada pelos estudos sobre a obra de Antero Pereira Filho em diálogo com questões de gênero e violência presentes na memória social.",
+      "referencias_territoriais_secundarias": "Igreja do Bonfim; Rua Grande; Igreja Matriz; percurso noturno",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          53,
+          54
+        ],
+        "nivel_proposto": "T1",
+        "situacao_coordenada": "reutilizavel_com_ressalvas",
+        "local_prioritario": "Cemitério São Pedro",
+        "ponto_reutilizado": "LD-009",
+        "justificativa": "O cemitério é o desfecho da narrativa, não necessariamente o ponto inicial.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-012",
@@ -1273,16 +1478,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: portal dos amantes; Barão de Messejana. Referência territorial documentada: Rua Grande; sobrado; beco; trilho.",
       "tematica_documentada": "portal dos amantes; Barão de Messejana",
-      "localizacao_nome": "Rua Grande; sobrado; beco; trilho",
+      "localizacao_nome": "Beco do Barão — entorno do Museu Jaguaribano",
       "endereco": null,
-      "latitude": -4.566806,
-      "longitude": -37.773421,
+      "latitude": -4.56496,
+      "longitude": -37.77284,
       "tipo_geometria": "point",
-      "precisao_espacial": "territorial",
-      "decisao_cartografica": "Usar Rua Grande como eixo territorial. Não escolher um sobrado específico sem fonte nominal.",
+      "precisao_espacial": "especifica",
+      "decisao_cartografica": "Referência bibliográfica: Beco do Barão — entorno do Museu Jaguaribano. A coordenada reutilizada é do Museu Jaguaribano, referência próxima ao beco, não medição no interior da viela. A coordenada é referência mapeada no projeto, sem comprovar o episódio literário.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1292,17 +1498,33 @@
         "fonte": "https://roteirovirtual.aracati.ce.gov.br/",
         "licenca": null
       },
-      "nivel_representacao": "T2",
+      "nivel_representacao": "T1",
       "ponto_referencia": {
-        "nome": "Instituto do Museu Jaguaribano / Beco do Barão",
-        "tipo": "proximo",
-        "observacao": "Fontes culturais e acadêmicas situam o Beco do Barão junto ao Museu Jaguaribano. Usa-se a geolocalização oficial do museu como referência próxima e reproduzível."
+        "nome": "Beco do Barão — entorno do Museu Jaguaribano",
+        "tipo": "associado",
+        "observacao": "A coordenada reutilizada é do Museu Jaguaribano, referência próxima ao beco, não medição no interior da viela. Coordenada reutilizada de PH-005."
       },
       "fontes_ponto_referencia": [
         "https://visite.museus.gov.br/instituicoes/instituto-do-museu-jaguaribano/",
         "https://patrimonioparatodosaracati.wordpress.com/2010/12/12/o-beco-do-barao-e-a-lenda-dos-casais-sumidos/"
       ],
-      "narrativa": "Segundo a narrativa, duas pessoas de famílias importantes viviam em sobrados separados por um estreito beco e mantinham um romance que precisava permanecer escondido. Para afastar curiosos e permitir os encontros, espalhou-se a história de que o beco se fechava depois da meia-noite e engolia quem tentasse atravessá-lo.\n\nUm trilho de ferro foi colocado ligando os dois sobrados. Publicamente, dizia-se que ele impediria que o beco se fechasse. Na história registrada por Antero Pereira Filho, porém, sua verdadeira função era permitir que o homem alcançasse discretamente a residência de sua amada.\n\nO lugar permaneceu associado à memória dos amantes e ao imaginário fantástico que deu origem ao chamado Beco do Barão."
+      "narrativa": "Segundo a narrativa, duas pessoas de famílias importantes viviam em sobrados separados por um estreito beco e mantinham um romance que precisava permanecer escondido. Para afastar curiosos e permitir os encontros, espalhou-se a história de que o beco se fechava depois da meia-noite e engolia quem tentasse atravessá-lo.\n\nUm trilho de ferro foi colocado ligando os dois sobrados. Publicamente, dizia-se que ele impediria que o beco se fechasse. Na história registrada por Antero Pereira Filho, porém, sua verdadeira função era permitir que o homem alcançasse discretamente a residência de sua amada.\n\nO lugar permaneceu associado à memória dos amantes e ao imaginário fantástico que deu origem ao chamado Beco do Barão.",
+      "referencias_territoriais_secundarias": "Rua Grande; antiga Travessa das Flores ou do Encontro; sobrados e trilho",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          55,
+          57
+        ],
+        "nivel_proposto": "T1",
+        "situacao_coordenada": "reutilizavel_com_ressalvas",
+        "local_prioritario": "Beco do Barão — entorno do Museu Jaguaribano",
+        "ponto_reutilizado": "PH-005",
+        "justificativa": "A coordenada reutilizada é do Museu Jaguaribano, referência próxima ao beco, não medição no interior da viela.",
+        "origem_referencias": "livro+imprensa_local",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-013",
@@ -1311,16 +1533,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: visagem; procissão; sociabilidade/rumor. Referência territorial documentada: sociabilidades na cidade.",
       "tematica_documentada": "visagem; procissão; sociabilidade/rumor",
-      "localizacao_nome": "sociabilidades na cidade",
+      "localizacao_nome": "Rua Grande — casa de D. Hilda sem número conhecido",
       "endereco": null,
       "latitude": -4.562544,
       "longitude": -37.772089,
       "tipo_geometria": "point",
       "precisao_espacial": "municipal",
-      "decisao_cartografica": "Representar em agrupamento/referência geral de Aracati.",
+      "decisao_cartografica": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. A proximidade do teatro/galeria não foi localizada nas páginas do conto; evitar coordenada exata dessa casa. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1334,12 +1557,28 @@
       "ponto_referencia": {
         "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
         "tipo": "geral",
-        "observacao": "A fonte não determina um lugar específico. Usa-se um ponto geral do núcleo histórico apenas para acesso cartográfico à narrativa."
+        "observacao": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. A proximidade do teatro/galeria não foi localizada nas páginas do conto; evitar coordenada exata dessa casa. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato."
       },
       "fontes_ponto_referencia": [
         "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
       ],
-      "narrativa": "O Rosto do Baú é uma narrativa marcada por visagens, comentários que circulam entre moradores e pela presença de uma procissão no imaginário da história.\n\nO conto relaciona o sobrenatural às formas de sociabilidade de Aracati: aquilo que alguém vê ou acredita ter visto passa de pessoa para pessoa e ganha novas dimensões à medida que circula pela cidade. O rosto associado ao baú torna-se, assim, parte de uma memória coletiva construída entre aparições, medo e relatos compartilhados."
+      "narrativa": "O Rosto do Baú é uma narrativa marcada por visagens, comentários que circulam entre moradores e pela presença de uma procissão no imaginário da história.\n\nO conto relaciona o sobrenatural às formas de sociabilidade de Aracati: aquilo que alguém vê ou acredita ter visto passa de pessoa para pessoa e ganha novas dimensões à medida que circula pela cidade. O rosto associado ao baú torna-se, assim, parte de uma memória coletiva construída entre aparições, medo e relatos compartilhados.",
+      "referencias_territoriais_secundarias": "Igreja do Bonfim; teatro e Galeria Dr. Marcelo indicados pelo pesquisador",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          58,
+          61
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "pendente_confirmacao",
+        "local_prioritario": "Rua Grande — casa de D. Hilda sem número conhecido",
+        "ponto_reutilizado": null,
+        "justificativa": "A proximidade do teatro/galeria não foi localizada nas páginas do conto; evitar coordenada exata dessa casa.",
+        "origem_referencias": "livro+informacao_pesquisador",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-014",
@@ -1348,16 +1587,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: botija; riqueza escondida. Referência territorial documentada: praça/Cruz das Almas; Rio Jaguaribe.",
       "tematica_documentada": "botija; riqueza escondida",
-      "localizacao_nome": "praça/Cruz das Almas; Rio Jaguaribe",
+      "localizacao_nome": "Cruz das Almas",
       "endereco": null,
       "latitude": -4.570617,
       "longitude": -37.774423,
       "tipo_geometria": "point",
       "precisao_espacial": "especifica",
-      "decisao_cartografica": "Usar Cruz das Almas (PH-006) como âncora específica; o Rio Jaguaribe permanece referência complementar.",
+      "decisao_cartografica": "Referência bibliográfica: Cruz das Almas. O marco Cruz das Almas é identificável, mas o ponto da botija dentro da narrativa é literário. A coordenada é referência mapeada no projeto, sem comprovar o episódio literário.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1369,14 +1609,30 @@
       },
       "nivel_representacao": "T1",
       "ponto_referencia": {
-        "nome": "Praça Cruz das Almas",
+        "nome": "Cruz das Almas",
         "tipo": "associado",
-        "observacao": "A Cruz das Almas é explicitamente associada à narrativa. A coordenada já foi validada no próprio projeto (PH-006/T12); a Prefeitura confirma a Praça Cruz das Almas na Rua Cel. Alexandrino."
+        "observacao": "O marco Cruz das Almas é identificável, mas o ponto da botija dentro da narrativa é literário. Coordenada reutilizada de PH-006."
       },
       "fontes_ponto_referencia": [
         "https://aracati.ce.gov.br/informa/78/prefeitura-do-aracati-reinaugura-a-pra-a-cruz-das-"
       ],
-      "narrativa": "A Botija da Cruz das Almas recupera o motivo das botijas e das riquezas escondidas, muito presente no imaginário popular. A narrativa é territorialmente relacionada à Praça Cruz das Almas e ao rio Jaguaribe.\n\nNa história, a busca ou a lembrança da botija aproxima o desejo pela riqueza de um ambiente marcado pelo sobrenatural. A Cruz das Almas deixa de ser apenas um ponto da cidade e passa a compor uma narrativa sobre memória, riqueza e assombração."
+      "narrativa": "A Botija da Cruz das Almas recupera o motivo das botijas e das riquezas escondidas, muito presente no imaginário popular. A narrativa é territorialmente relacionada à Praça Cruz das Almas e ao rio Jaguaribe.\n\nNa história, a busca ou a lembrança da botija aproxima o desejo pela riqueza de um ambiente marcado pelo sobrenatural. A Cruz das Almas deixa de ser apenas um ponto da cidade e passa a compor uma narrativa sobre memória, riqueza e assombração.",
+      "referencias_territoriais_secundarias": "Antiga praça; vista em direção ao rio Jaguaribe",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          62,
+          66
+        ],
+        "nivel_proposto": "T1",
+        "situacao_coordenada": "reutilizavel_com_ressalvas",
+        "local_prioritario": "Cruz das Almas",
+        "ponto_reutilizado": "PH-006",
+        "justificativa": "O marco Cruz das Almas é identificável, mas o ponto da botija dentro da narrativa é literário.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-015",
@@ -1385,16 +1641,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: Anacleto; Rosário; Adeodato. Referência territorial documentada: “teatro do macabro” (descrição sociocultural do quadro).",
       "tematica_documentada": "Anacleto; Rosário; Adeodato",
-      "localizacao_nome": "“teatro do macabro” (descrição sociocultural do quadro)",
+      "localizacao_nome": "Sítio Santarém — antigo Castelo/Rigoletto",
       "endereco": null,
       "latitude": -4.562544,
       "longitude": -37.772089,
       "tipo_geometria": "point",
       "precisao_espacial": "municipal",
-      "decisao_cartografica": "Representar apenas no agrupamento geral de Aracati; não usar o Teatro Francisca Clotilde ou outro edifício por inferência.",
+      "decisao_cartografica": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. Confirmar equivalência entre sítio histórico, nome Rigoletto e bairro atual antes de geocodificar. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1408,12 +1665,28 @@
       "ponto_referencia": {
         "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
         "tipo": "geral",
-        "observacao": "A auditoria não identifica um edifício específico de forma defensável. O ponto serve apenas como referência geral de Aracati."
+        "observacao": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. Confirmar equivalência entre sítio histórico, nome Rigoletto e bairro atual antes de geocodificar. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato."
       },
       "fontes_ponto_referencia": [
         "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
       ],
-      "narrativa": "A Moça do Castelo, também identificada nas fontes pela referência a Rigolleto, reúne personagens como Anacleto, Rosário e Adeodato em uma narrativa marcada pelo medo e por acontecimentos descritos pelos estudos como um verdadeiro teatro do macabro.\n\nO conto está associado ao Castelo e integra o conjunto de histórias em que Antero Pereira Filho aproxima memória urbana, relações humanas e elementos sobrenaturais. Estudos sobre a obra também relacionam a narrativa a questões de gênero e violência."
+      "narrativa": "A Moça do Castelo, também identificada nas fontes pela referência a Rigolleto, reúne personagens como Anacleto, Rosário e Adeodato em uma narrativa marcada pelo medo e por acontecimentos descritos pelos estudos como um verdadeiro teatro do macabro.\n\nO conto está associado ao Castelo e integra o conjunto de histórias em que Antero Pereira Filho aproxima memória urbana, relações humanas e elementos sobrenaturais. Estudos sobre a obra também relacionam a narrativa a questões de gênero e violência.",
+      "referencias_territoriais_secundarias": "Bairro Nossa Senhora de Lourdes conforme associação territorial informada pelo pesquisador",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          67,
+          76
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "pendente_confirmacao",
+        "local_prioritario": "Sítio Santarém — antigo Castelo/Rigoletto",
+        "ponto_reutilizado": null,
+        "justificativa": "Confirmar equivalência entre sítio histórico, nome Rigoletto e bairro atual antes de geocodificar.",
+        "origem_referencias": "livro+informacao_pesquisador",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-016",
@@ -1422,16 +1695,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: ciúmes e morte; lobisomem. Referência territorial documentada: Canoa Quebrada; Aracati.",
       "tematica_documentada": "ciúmes e morte; lobisomem",
-      "localizacao_nome": "Canoa Quebrada; Aracati",
+      "localizacao_nome": "Várzea da Matriz",
       "endereco": null,
-      "latitude": -4.52703,
-      "longitude": -37.69773,
+      "latitude": -4.5567605,
+      "longitude": -37.7621918,
       "tipo_geometria": "point",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "Representar Canoa Quebrada e Aracati como referências territoriais, sem ponto exato do episódio.",
+      "decisao_cartografica": "Referência bibliográfica: Várzea da Matriz. Corrige marcador atualmente localizado em Canoa Quebrada para referência territorial já mapeada da Várzea da Matriz. A coordenada é referência mapeada no projeto, sem comprovar o episódio literário.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1443,14 +1717,30 @@
       },
       "nivel_representacao": "T2",
       "ponto_referencia": {
-        "nome": "Símbolo da Lua e da Estrela — Canoa Quebrada",
-        "tipo": "proximo",
-        "observacao": "O artigo afirma que a narrativa envolve cenas em Canoa Quebrada e Aracati. Usa-se um ponto reconhecível de Canoa Quebrada como referência territorial; ele não representa o local exato de qualquer cena."
+        "nome": "Várzea da Matriz",
+        "tipo": "territorial",
+        "observacao": "Corrige marcador atualmente localizado em Canoa Quebrada para referência territorial já mapeada da Várzea da Matriz. Coordenada reutilizada de LD-020."
       },
       "fontes_ponto_referencia": [
         "https://mapcarta.com/pt/N4315073056"
       ],
-      "narrativa": "O Lobisomem da Várzea da Matriz recupera uma das figuras mais conhecidas do imaginário popular: o homem que assume a forma de lobisomem.\n\nNa narrativa registrada em Aracati, essa presença sobrenatural é associada a episódios de ciúme e morte e estabelece conexões entre Canoa Quebrada e a cidade. A Várzea da Matriz integra a memória territorial do conto, enquanto estudos sobre a obra relacionam a história também às consequências do alcoolismo."
+      "narrativa": "O Lobisomem da Várzea da Matriz recupera uma das figuras mais conhecidas do imaginário popular: o homem que assume a forma de lobisomem.\n\nNa narrativa registrada em Aracati, essa presença sobrenatural é associada a episódios de ciúme e morte e estabelece conexões entre Canoa Quebrada e a cidade. A Várzea da Matriz integra a memória territorial do conto, enquanto estudos sobre a obra relacionam a história também às consequências do alcoolismo.",
+      "referencias_territoriais_secundarias": "Canoa Quebrada é mencionada como procedência do peixe, não o local principal da assombração",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          77,
+          81
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "reutilizavel_com_ressalvas",
+        "local_prioritario": "Várzea da Matriz",
+        "ponto_reutilizado": "LD-020",
+        "justificativa": "Corrige marcador atualmente localizado em Canoa Quebrada para referência territorial já mapeada da Várzea da Matriz.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-017",
@@ -1459,16 +1749,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: fantasma branco; botija. Referência territorial documentada: Lagoa Nova.",
       "tematica_documentada": "fantasma branco; botija",
-      "localizacao_nome": "Lagoa Nova",
+      "localizacao_nome": "Lagoa Nova — margens da lagoa",
       "endereco": null,
       "latitude": -4.6130556,
       "longitude": -37.965,
       "tipo_geometria": "point",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "Usar Lagoa Nova como referência de localidade, não como coordenada exata da botija/aparição.",
+      "decisao_cartografica": "Referência bibliográfica: Lagoa Nova — margens da lagoa. Coordenada é referência territorial de Lagoa Nova, não a árvore específica. A coordenada é referência mapeada no projeto, sem comprovar o episódio literário.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1480,14 +1771,30 @@
       },
       "nivel_representacao": "T2",
       "ponto_referencia": {
-        "nome": "Lagoa Nova — referência territorial publicada pelo SGB",
-        "tipo": "proximo",
-        "observacao": "O SGB publica coordenadas geográficas para uma ocorrência denominada Lagoa Nova em Aracati. O ponto é usado como referência territorial da localidade, não como posição exata da botija ou da narrativa."
+        "nome": "Lagoa Nova — margens da lagoa",
+        "tipo": "territorial",
+        "observacao": "Coordenada é referência territorial de Lagoa Nova, não a árvore específica. Coordenada reutilizada de LD-017."
       },
       "fontes_ponto_referencia": [
         "https://rigeo.sgb.gov.br/bitstream/doc/8709/1/Avaliacao_Jaguaribe.pdf"
       ],
-      "narrativa": "A Botija da Lagoa Nova reúne dois elementos recorrentes das histórias de assombração: a memória de uma botija e a aparição de uma figura branca.\n\nA Lagoa Nova constitui a principal referência territorial da narrativa. Nesse espaço, a lembrança de riquezas escondidas e a presença de um fantasma branco se combinam, fazendo do lugar parte do imaginário sobrenatural registrado nas histórias de Aracati."
+      "narrativa": "A Botija da Lagoa Nova reúne dois elementos recorrentes das histórias de assombração: a memória de uma botija e a aparição de uma figura branca.\n\nA Lagoa Nova constitui a principal referência territorial da narrativa. Nesse espaço, a lembrança de riquezas escondidas e a presença de um fantasma branco se combinam, fazendo do lugar parte do imaginário sobrenatural registrado nas histórias de Aracati.",
+      "referencias_territoriais_secundarias": "Região das Aroeiras e vegetação ribeirinha",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          82,
+          84
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "reutilizavel_com_ressalvas",
+        "local_prioritario": "Lagoa Nova — margens da lagoa",
+        "ponto_reutilizado": "LD-017",
+        "justificativa": "Coordenada é referência territorial de Lagoa Nova, não a árvore específica.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-018",
@@ -1496,16 +1803,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: sons da morte. Referência territorial documentada: Fortim.",
       "tematica_documentada": "sons da morte",
-      "localizacao_nome": "Fortim",
+      "localizacao_nome": "Galego, município de Fortim",
       "endereco": null,
       "latitude": null,
       "longitude": null,
       "tipo_geometria": "area_ref",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "Manter catalogada e documentalmente validada, mas não publicar na camada das 25 narrativas de Aracati.",
+      "decisao_cartografica": "Galego, município de Fortim; catalogada, porém fora do recorte territorial atual do MVP.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_nao_mvp",
       "imagem": {
@@ -1518,7 +1826,23 @@
       "nivel_representacao": null,
       "ponto_referencia": null,
       "fontes_ponto_referencia": [],
-      "narrativa": "Assombração é uma narrativa associada ao município de Fortim e construída principalmente em torno de sons relacionados à morte.\n\nEm vez de depender apenas de uma figura visível, o medo surge pela experiência de ouvir aquilo que não se consegue explicar. A narrativa integra, assim, a paisagem sonora ao imaginário sobrenatural da região, associando memória, morte e assombração."
+      "narrativa": "Assombração é uma narrativa associada ao município de Fortim e construída principalmente em torno de sons relacionados à morte.\n\nEm vez de depender apenas de uma figura visível, o medo surge pela experiência de ouvir aquilo que não se consegue explicar. A narrativa integra, assim, a paisagem sonora ao imaginário sobrenatural da região, associando memória, morte e assombração.",
+      "referencias_territoriais_secundarias": "Pedra do Chapéu e margem do Jaguaribe; história de Raimundo Herculano de Moura",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          85,
+          87
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "fora_mvp",
+        "local_prioritario": "Galego, município de Fortim",
+        "ponto_reutilizado": null,
+        "justificativa": "Fortim é município independente desde 1992; manter fora da camada do MVP restrita a Aracati.",
+        "origem_referencias": "livro+legislacao",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-019",
@@ -1527,16 +1851,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: lobisomem. Referência territorial documentada: Maloca.",
       "tematica_documentada": "lobisomem",
-      "localizacao_nome": "Maloca",
+      "localizacao_nome": "Maloca — proximidades dos Franceses",
       "endereco": null,
       "latitude": -4.5755278,
       "longitude": -37.7694502,
       "tipo_geometria": "point",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "Usar o bairro Maloca como referência territorial; não usar o endereço do equipamento como local do lobisomem.",
+      "decisao_cartografica": "Referência bibliográfica: Maloca — proximidades dos Franceses. O livro informa região, não casa ou lugar único. A coordenada é referência mapeada no projeto, sem comprovar o episódio literário.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1548,15 +1873,31 @@
       },
       "nivel_representacao": "T2",
       "ponto_referencia": {
-        "nome": "Rua dos Franceses / Centro Vida — referência para a região da Maloca",
-        "tipo": "proximo",
-        "observacao": "A Prefeitura situa o Centro Vida na Rua dos Franceses, sem número, Maloca. A coordenada disponível é da Rua dos Franceses e funciona como ponto próximo da região mencionada."
+        "nome": "Maloca — proximidades dos Franceses",
+        "tipo": "territorial",
+        "observacao": "O livro informa região, não casa ou lugar único. Coordenada reutilizada de LD-019."
       },
       "fontes_ponto_referencia": [
         "https://aracati.ce.gov.br/informa/640/centro-vida-vai-promover-inclus-o-social-por-meio-",
         "https://www.qualocep.com/busca-cep/62800604/"
       ],
-      "narrativa": "Sufraia era descrito como um homem de aparência assustadora que, segundo a narrativa, transformava-se em um bezerro preto nas noites de lobisomem, nas proximidades da Maloca e da Várzea Preta.\n\nEm certa ocasião, ferido e escondido entre carnaúbas, perdeu a noção do tempo enquanto aguardava voltar à forma humana. Pela tradição narrada por Antero Pereira Filho, o lobisomem precisava desfazer a transformação antes da meia-noite e antes do canto do galo. Sufraia não conseguiu.\n\nAo tentar retornar para casa, sofreu uma transformação definitiva e tornou-se uma figura híbrida, parte humana e parte animal. Desde então teria vagado por currais e monturos nos arredores de Aracati, assustando moradores e temendo até mesmo o latido dos cães."
+      "narrativa": "Sufraia era descrito como um homem de aparência assustadora que, segundo a narrativa, transformava-se em um bezerro preto nas noites de lobisomem, nas proximidades da Maloca e da Várzea Preta.\n\nEm certa ocasião, ferido e escondido entre carnaúbas, perdeu a noção do tempo enquanto aguardava voltar à forma humana. Pela tradição narrada por Antero Pereira Filho, o lobisomem precisava desfazer a transformação antes da meia-noite e antes do canto do galo. Sufraia não conseguiu.\n\nAo tentar retornar para casa, sofreu uma transformação definitiva e tornou-se uma figura híbrida, parte humana e parte animal. Desde então teria vagado por currais e monturos nos arredores de Aracati, assustando moradores e temendo até mesmo o latido dos cães.",
+      "referencias_territoriais_secundarias": "Várzea Preta e caminhos da periferia aracatiense",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          88,
+          90
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "reutilizavel_com_ressalvas",
+        "local_prioritario": "Maloca — proximidades dos Franceses",
+        "ponto_reutilizado": "LD-019",
+        "justificativa": "O livro informa região, não casa ou lugar único.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-020",
@@ -1565,16 +1906,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: almas do outro mundo. Referência territorial documentada: Várzea da Matriz.",
       "tematica_documentada": "almas do outro mundo",
-      "localizacao_nome": "Várzea da Matriz",
+      "localizacao_nome": "Várzea do Aracati — local das Três Irmãs",
       "endereco": null,
       "latitude": -4.5567605,
       "longitude": -37.7621918,
       "tipo_geometria": "point",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "Usar Várzea da Matriz como referência territorial, sem ponto exato.",
+      "decisao_cartografica": "Referência bibliográfica: Várzea do Aracati — local das Três Irmãs. A referência atual da Várzea da Matriz é provisória até localizar as Três Irmãs. A coordenada é referência mapeada no projeto, sem comprovar o episódio literário.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1586,15 +1928,31 @@
       },
       "nivel_representacao": "T2",
       "ponto_referencia": {
-        "nome": "Rua Herisberto/Heriberto Cavalcante Porto — UBS Várzea da Matriz",
-        "tipo": "proximo",
-        "observacao": "A Prefeitura confirma a UBS Várzea da Matriz nessa rua; a coordenada disponível para a via é usada como referência territorial do bairro."
+        "nome": "Várzea do Aracati — local das Três Irmãs",
+        "tipo": "territorial",
+        "observacao": "A referência atual da Várzea da Matriz é provisória até localizar as Três Irmãs. Coordenada reutilizada de LD-020."
       },
       "fontes_ponto_referencia": [
         "https://aracati.ce.gov.br/unidadesaude.php?id=16",
         "https://www.qualocep.com/busca-cep/62800420/"
       ],
-      "narrativa": "O Castigo da Oração é uma narrativa relacionada à Várzea da Matriz e à presença de almas do outro mundo.\n\nA oração, normalmente vinculada à devoção e à proteção, aparece no conto integrada a uma experiência sobrenatural. A história aproxima religiosidade popular, medo e memória, fazendo da Várzea da Matriz um dos espaços simbólicos das assombrações registradas em Aracati."
+      "narrativa": "O Castigo da Oração é uma narrativa relacionada à Várzea da Matriz e à presença de almas do outro mundo.\n\nA oração, normalmente vinculada à devoção e à proteção, aparece no conto integrada a uma experiência sobrenatural. A história aproxima religiosidade popular, medo e memória, fazendo da Várzea da Matriz um dos espaços simbólicos das assombrações registradas em Aracati.",
+      "referencias_territoriais_secundarias": "Antiga trilha ao Cantinho, Córrego da Nica, Beirada e Córrego dos Rodrigues; associação à Várzea da Matriz a conferir",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          91,
+          93
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "reutilizavel_com_ressalvas",
+        "local_prioritario": "Várzea do Aracati — local das Três Irmãs",
+        "ponto_reutilizado": "LD-020",
+        "justificativa": "A referência atual da Várzea da Matriz é provisória até localizar as Três Irmãs.",
+        "origem_referencias": "livro+informacao_pesquisador",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-021",
@@ -1603,16 +1961,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: canto do galo; tempo. Referência territorial documentada: casa; tempo.",
       "tematica_documentada": "canto do galo; tempo",
-      "localizacao_nome": "casa; tempo",
+      "localizacao_nome": "Residência associada à família de Margarida — endereço não indicado no conto",
       "endereco": null,
       "latitude": -4.562544,
       "longitude": -37.772089,
       "tipo_geometria": "point",
       "precisao_espacial": "municipal",
-      "decisao_cartografica": "Representar no agrupamento geral de Aracati.",
+      "decisao_cartografica": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. O livro não identifica a residência pelo endereço fornecido; confirmar por fonte adicional antes de marcar a casa. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1626,12 +1985,28 @@
       "ponto_referencia": {
         "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
         "tipo": "geral",
-        "observacao": "A fonte não identifica a casa. Não se escolhe um imóvel arbitrário; usa-se uma referência geral de Aracati."
+        "observacao": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. O livro não identifica a residência pelo endereço fornecido; confirmar por fonte adicional antes de marcar a casa. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato."
       },
       "fontes_ponto_referencia": [
         "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
       ],
-      "narrativa": "O Galo Despertador constrói seu elemento de estranhamento a partir do canto de um galo e de sua relação com a casa e com a passagem do tempo.\n\nUm som cotidiano ganha significado inquietante quando rompe a normalidade esperada. A narrativa transforma, assim, um elemento comum da vida doméstica em sinal de mistério, aproximando tempo, memória e assombração."
+      "narrativa": "O Galo Despertador constrói seu elemento de estranhamento a partir do canto de um galo e de sua relação com a casa e com a passagem do tempo.\n\nUm som cotidiano ganha significado inquietante quando rompe a normalidade esperada. A narrativa transforma, assim, um elemento comum da vida doméstica em sinal de mistério, aproximando tempo, memória e assombração.",
+      "referencias_territoriais_secundarias": "Casa de Osvaldo Feijão, diante do Cartório Costa Lima, conforme informação do pesquisador",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          94,
+          98
+        ],
+        "nivel_proposto": "T3",
+        "situacao_coordenada": "pendente_confirmacao",
+        "local_prioritario": "Residência associada à família de Margarida — endereço não indicado no conto",
+        "ponto_reutilizado": null,
+        "justificativa": "O livro não identifica a residência pelo endereço fornecido; confirmar por fonte adicional antes de marcar a casa.",
+        "origem_referencias": "livro+informacao_pesquisador",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-022",
@@ -1640,16 +2015,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: lobisomem. Referência territorial documentada: Várzea da Matriz.",
       "tematica_documentada": "lobisomem",
-      "localizacao_nome": "Várzea da Matriz",
+      "localizacao_nome": "Infunca — região do Campo São Francisco",
       "endereco": null,
       "latitude": -4.5567605,
       "longitude": -37.7621918,
       "tipo_geometria": "point",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "Usar Várzea da Matriz como referência territorial, sem ponto exato.",
+      "decisao_cartografica": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. Infunca aparece no texto; Prefeitura vincula a antiga denominação ao Campo São Francisco. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1663,13 +2039,29 @@
       "ponto_referencia": {
         "nome": "Rua Herisberto/Heriberto Cavalcante Porto — UBS Várzea da Matriz",
         "tipo": "proximo",
-        "observacao": "A narrativa é vinculada à Várzea da Matriz. Usa-se um ponto verificável dentro do bairro como referência territorial, sem indicar local exato."
+        "observacao": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. Infunca aparece no texto; Prefeitura vincula a antiga denominação ao Campo São Francisco. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato."
       },
       "fontes_ponto_referencia": [
         "https://aracati.ce.gov.br/unidadesaude.php?id=16",
         "https://www.qualocep.com/busca-cep/62800420/"
       ],
-      "narrativa": "Velho Cabeleira integra o conjunto de narrativas aracatienses relacionadas ao lobisomem. A Várzea da Matriz aparece como principal referência territorial da história.\n\nA figura do homem transformado em criatura sobrenatural aproxima uma crença bastante difundida no imaginário popular da paisagem concreta de Aracati. Dessa forma, a Várzea passa a fazer parte não apenas da geografia da cidade, mas também de sua memória fantástica."
+      "narrativa": "Velho Cabeleira integra o conjunto de narrativas aracatienses relacionadas ao lobisomem. A Várzea da Matriz aparece como principal referência territorial da história.\n\nA figura do homem transformado em criatura sobrenatural aproxima uma crença bastante difundida no imaginário popular da paisagem concreta de Aracati. Dessa forma, a Várzea passa a fazer parte não apenas da geografia da cidade, mas também de sua memória fantástica.",
+      "referencias_territoriais_secundarias": "Porto dos Barcos; casa de Dona Rosa Silvino; Rio Jaguaribe",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          99,
+          103
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "pendente_confirmacao",
+        "local_prioritario": "Infunca — região do Campo São Francisco",
+        "ponto_reutilizado": null,
+        "justificativa": "Infunca aparece no texto; Prefeitura vincula a antiga denominação ao Campo São Francisco.",
+        "origem_referencias": "livro+prefeitura",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-023",
@@ -1678,16 +2070,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: assombração. Referência territorial documentada: CERNE; Centro; Rio Jaguaribe.",
       "tematica_documentada": "assombração",
-      "localizacao_nome": "CERNE; Centro; Rio Jaguaribe",
+      "localizacao_nome": "Travessia do Rio Jaguaribe — Ponte Juscelino Kubitschek",
       "endereco": null,
       "latitude": -4.562544,
       "longitude": -37.772089,
       "tipo_geometria": "point",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "Representar Centro + Rio Jaguaribe; manter CERNE como referência textual, sem ponto próprio.",
+      "decisao_cartografica": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. A ponte é verificável como equipamento, mas falta confirmar coordenada da passagem narrada. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1701,12 +2094,28 @@
       "ponto_referencia": {
         "nome": "Casa de Câmara e Cadeia — referência do centro próximo ao eixo do Rio Jaguaribe",
         "tipo": "proximo",
-        "observacao": "A fonte informa Centro e Rio Jaguaribe, mas não fornece ponto exato. Usa-se uma referência navegável do núcleo histórico ligada ao eixo rio/porto; CERNE permanece apenas na descrição textual até localização inequívoca."
+        "observacao": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. A ponte é verificável como equipamento, mas falta confirmar coordenada da passagem narrada. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato."
       },
       "fontes_ponto_referencia": [
         "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
       ],
-      "narrativa": "O Garupeiro apresenta uma assombração relacionada ao universo das motocicletas e aos deslocamentos pela cidade. Estudos sobre a obra descrevem a presença de uma espécie de moto infernal e também registram uma manifestação fantasmagórica associada à ponte.\n\nEntre as referências territoriais do conto aparecem o antigo CERNE, o centro de Aracati e o rio Jaguaribe. A narrativa transforma o deslocamento por esses espaços em uma experiência de medo, na qual o cotidiano e o sobrenatural passam a ocupar o mesmo caminho."
+      "narrativa": "O Garupeiro apresenta uma assombração relacionada ao universo das motocicletas e aos deslocamentos pela cidade. Estudos sobre a obra descrevem a presença de uma espécie de moto infernal e também registram uma manifestação fantasmagórica associada à ponte.\n\nEntre as referências territoriais do conto aparecem o antigo CERNE, o centro de Aracati e o rio Jaguaribe. A narrativa transforma o deslocamento por esses espaços em uma experiência de medo, na qual o cotidiano e o sobrenatural passam a ocupar o mesmo caminho.",
+      "referencias_territoriais_secundarias": "Prédio da CERNE; Rua Duque de Caxias; Rua José de Alencar; centro antigo",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          104,
+          107
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "pendente_confirmacao",
+        "local_prioritario": "Travessia do Rio Jaguaribe — Ponte Juscelino Kubitschek",
+        "ponto_reutilizado": null,
+        "justificativa": "A ponte é verificável como equipamento, mas falta confirmar coordenada da passagem narrada.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-024",
@@ -1715,16 +2124,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: mistério. Referência territorial documentada: Centro da cidade.",
       "tematica_documentada": "mistério",
-      "localizacao_nome": "Centro da cidade",
+      "localizacao_nome": "Várzea do Prado",
       "endereco": null,
       "latitude": -4.563948,
       "longitude": -37.772534,
       "tipo_geometria": "point",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "Usar Centro Histórico como referência territorial.",
+      "decisao_cartografica": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. A narrativa é contada na Várzea do Prado; não reduzir a localização ao centro. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1738,12 +2148,28 @@
       "ponto_referencia": {
         "nome": "Rua Grande / Rua Coronel Alexanzito — trecho central",
         "tipo": "proximo",
-        "observacao": "A fonte situa a narrativa na região central. A Rua Grande/Coronel Alexanzito é um eixo histórico central com coordenada verificável e funciona como referência territorial."
+        "observacao": "REFERÊNCIA LITERÁRIA REVISADA; COORDENADA A CONFERIR. A narrativa é contada na Várzea do Prado; não reduzir a localização ao centro. O marcador atual, se existente, permanece provisório e não deve ser apresentado como destino exato."
       },
       "fontes_ponto_referencia": [
         "https://commons.wikimedia.org/wiki/File%3ARua_Grande_02.jpg"
       ],
-      "narrativa": "O Ofício é uma narrativa de mistério ambientada no centro de Aracati.\n\nO próprio caráter enigmático da história faz do espaço urbano parte fundamental da experiência narrativa. O centro histórico, com suas ruas, edificações e memórias acumuladas, funciona como cenário para um acontecimento cuja natureza permanece associada ao inexplicável e ao universo das assombrações."
+      "narrativa": "O Ofício é uma narrativa de mistério ambientada no centro de Aracati.\n\nO próprio caráter enigmático da história faz do espaço urbano parte fundamental da experiência narrativa. O centro histórico, com suas ruas, edificações e memórias acumuladas, funciona como cenário para um acontecimento cuja natureza permanece associada ao inexplicável e ao universo das assombrações.",
+      "referencias_territoriais_secundarias": "Travessa da Viração; Sobrado das Corujas; Rua Grande em uma referência secundária",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          108,
+          111
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "pendente_confirmacao",
+        "local_prioritario": "Várzea do Prado",
+        "ponto_reutilizado": null,
+        "justificativa": "A narrativa é contada na Várzea do Prado; não reduzir a localização ao centro.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-025",
@@ -1752,16 +2178,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: ritual; oração. Referência territorial documentada: Centro da cidade; Várzea Preta.",
       "tematica_documentada": "ritual; oração",
-      "localizacao_nome": "Centro da cidade; Várzea Preta",
+      "localizacao_nome": "Várzea Preta",
       "endereco": null,
       "latitude": -4.61632,
       "longitude": -37.83362,
       "tipo_geometria": "point",
       "precisao_espacial": "territorial",
-      "decisao_cartografica": "Representar Centro + Várzea Preta como referências territoriais, sem ponto exato do ritual.",
+      "decisao_cartografica": "Referência bibliográfica: Várzea Preta. Coordenada atual representa a região, sem pretensão de localizar a aparição. A coordenada é referência mapeada no projeto, sem comprovar o episódio literário.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1773,15 +2200,31 @@
       },
       "nivel_representacao": "T2",
       "ponto_referencia": {
-        "nome": "Vila Cabreiro — referência próxima ao Sítio Várzea Preta",
-        "tipo": "proximo",
-        "observacao": "O IQUAMA identifica Sítio Várzea Preta como localizado em Vila Cabreiro. Como não há coordenada pontual publicada do sítio, usa-se a coordenada verificável de Cabreiro como referência próxima."
+        "nome": "Várzea Preta",
+        "tipo": "territorial",
+        "observacao": "Coordenada atual representa a região, sem pretensão de localizar a aparição. Coordenada reutilizada de LD-025."
       },
       "fontes_ponto_referencia": [
         "https://iquama.aracati.ce.gov.br/publicacaoambiental/3122",
         "https://mapcarta.com/pt/19154710"
       ],
-      "narrativa": "Oração do Soldado 33 é uma narrativa construída em torno de uma oração e de um ritual.\n\nO centro da cidade e a Várzea Preta aparecem como referências territoriais do conto. A história aproxima prática ritual, crença e sobrenatural, incorporando esses espaços de Aracati a uma memória em que orações também podem adquirir significados misteriosos e inquietantes."
+      "narrativa": "Oração do Soldado 33 é uma narrativa construída em torno de uma oração e de um ritual.\n\nO centro da cidade e a Várzea Preta aparecem como referências territoriais do conto. A história aproxima prática ritual, crença e sobrenatural, incorporando esses espaços de Aracati a uma memória em que orações também podem adquirir significados misteriosos e inquietantes.",
+      "referencias_territoriais_secundarias": "Estrada e antigo local de reunião das personagens",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          112,
+          114
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "reutilizavel_com_ressalvas",
+        "local_prioritario": "Várzea Preta",
+        "ponto_reutilizado": "LD-025",
+        "justificativa": "Coordenada atual representa a região, sem pretensão de localizar a aparição.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     },
     {
       "id": "LD-026",
@@ -1790,16 +2233,17 @@
       "subcategoria": "narrativa literária/memorialística",
       "descricao": "Narrativa do corpus Histórias de Assombração do Aracati. Temática documentada: crianças mortas; sons. Referência territorial documentada: Aracati.",
       "tematica_documentada": "crianças mortas; sons",
-      "localizacao_nome": "Aracati",
+      "localizacao_nome": "Lagoa Nova — lugar associado ao choro",
       "endereco": null,
-      "latitude": -4.562544,
-      "longitude": -37.772089,
+      "latitude": -4.6130556,
+      "longitude": -37.965,
       "tipo_geometria": "point",
-      "precisao_espacial": "municipal",
-      "decisao_cartografica": "Representar no agrupamento geral de Aracati.",
+      "precisao_espacial": "territorial",
+      "decisao_cartografica": "Referência bibliográfica: Lagoa Nova — lugar associado ao choro. Corrige a referência central genérica para Lagoa Nova usando a mesma referência territorial de LD-017. A coordenada é referência mapeada no projeto, sem comprovar o episódio literário.",
       "fonte_principal": "S02",
       "fontes_complementares": [
-        "S01"
+        "S01",
+        "S33"
       ],
       "status_publicacao": "validado_incluir",
       "imagem": {
@@ -1809,16 +2253,32 @@
         "fonte": null,
         "licenca": null
       },
-      "nivel_representacao": "T3",
+      "nivel_representacao": "T2",
       "ponto_referencia": {
-        "nome": "Casa de Câmara e Cadeia — referência geral do núcleo histórico de Aracati",
-        "tipo": "geral",
-        "observacao": "A documentação associa a narrativa somente a Aracati. O ponto é deliberadamente geral e não deve ser interpretado como localização específica."
+        "nome": "Lagoa Nova — lugar associado ao choro",
+        "tipo": "territorial",
+        "observacao": "Corrige a referência central genérica para Lagoa Nova usando a mesma referência territorial de LD-017. Coordenada reutilizada de LD-017."
       },
       "fontes_ponto_referencia": [
         "https://commons.wikimedia.org/wiki/File%3ACasa_de_C%C3%A2mara_e_Cadeia_de_Aracati_-_fachada_frontal.jpg"
       ],
-      "narrativa": "O Choro do Bebê relaciona o som de crianças à memória da morte e às dificuldades enfrentadas pela população de Aracati em períodos marcados por seca, fome e miséria.\n\nO choro, um som normalmente associado à vida e à infância, assume na narrativa um sentido perturbador. A história transforma essa lembrança em manifestação do sobrenatural e, ao mesmo tempo, preserva ecos de experiências sociais dolorosas presentes na memória local."
+      "narrativa": "O Choro do Bebê relaciona o som de crianças à memória da morte e às dificuldades enfrentadas pela população de Aracati em períodos marcados por seca, fome e miséria.\n\nO choro, um som normalmente associado à vida e à infância, assume na narrativa um sentido perturbador. A história transforma essa lembrança em manifestação do sobrenatural e, ao mesmo tempo, preserva ecos de experiências sociais dolorosas presentes na memória local.",
+      "referencias_territoriais_secundarias": "Travessia de retirantes e arredores da lagoa",
+      "revisao_territorial_2ed": {
+        "obra": "Pereira Filho, Histórias de assombração do Aracati, 2. ed., 2016",
+        "paginas": [
+          115,
+          120
+        ],
+        "nivel_proposto": "T2",
+        "situacao_coordenada": "reutilizavel_com_ressalvas",
+        "local_prioritario": "Lagoa Nova — lugar associado ao choro",
+        "ponto_reutilizado": "LD-017",
+        "justificativa": "Corrige a referência central genérica para Lagoa Nova usando a mesma referência territorial de LD-017.",
+        "origem_referencias": "livro",
+        "revisado_em": "2026-11-18"
+      },
+      "fonte_livro_revisao_territorial": "S33"
     }
   ]
 }
