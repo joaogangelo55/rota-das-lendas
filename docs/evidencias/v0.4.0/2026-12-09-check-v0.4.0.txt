@@ -1,0 +1,59 @@
+Registro de execução: npm run check
+Data: 2026-12-09 11:51 (-0300)
+Commit: 8bd4017
+Node: v22.22.2
+npm: 10.9.7
+Sistema operacional: Fedora Linux 44 (Workstation Edition) (Linux 7.3.6-200.fc44.x86_64 x86_64)
+Código de saída: 0
+Saída completa, sem edição:
+================================================================
+
+> rota-das-lendas@0.4.0 check
+> npm run test:data && npm run test:identity && npm run build
+
+
+> rota-das-lendas@0.4.0 test:data
+> node scripts/validar-dados.mjs
+
+PASSOU — T01: JSON canônico contém 16 patrimônios, 4 candidatos não-MVP e 26 lendas.
+PASSOU — T02: IDs do JSON canônico são únicos e preenchidos.
+PASSOU — T03: dados.geojson é FeatureCollection com 42 Features.
+PASSOU — T04: categorias do GeoJSON estão controladas em patrimonio/lenda.
+PASSOU — T05: GeoJSON contém 16 patrimônios e 26 lendas catalogadas.
+PASSOU — T06: 16/16 patrimônios possuem geometria Point numericamente válida.
+PASSOU — T07: lendas possuem Point válido ou geometry=null, sem coordenada fabricada.
+PASSOU — T08: estados finais de publicação seguem a Base Validada v2.0.
+PASSOU — T09: todos os códigos de fonte do GeoJSON existem no catálogo S01–S32.
+PASSOU — T10: JSON canônico e GeoJSON possuem os mesmos 42 IDs de produção.
+RESUMO — 42 Features; 16/16 patrimônios mapeáveis; 25/26 lendas atualmente com Point publicável.
+PASSOU — T11: checkpoint patrimonial atingido: 16/16 patrimônios mapeáveis.
+PASSOU — T12: PH-006 — Cruz das Almas usa a coordenada corrigida -4.570617, -37.774423.
+RESULTADO: base digital v2.1.1 válida para o incremento atual do MVP.
+
+> rota-das-lendas@0.4.0 test:identity
+> node scripts/validar-identidade.mjs
+
+PASSOU — T13: 26 lendas possuem campo narrativa estruturado.
+PASSOU — T14: 16 patrimônios possuem campo texto_historico estruturado.
+PASSOU — T15: 42 registros possuem conteúdo de identidade sincronizado entre JSON e GeoJSON.
+PASSOU — T16: 26/26 lendas possuem narrativa preenchida.
+PASSOU — T17: 16/16 patrimônios possuem texto histórico preenchido.
+PASSOU — T18: 23 referências locais de imagem apontam para arquivos existentes.
+PASSOU — T19: 42/42 registros possuem fonte principal rastreável no catálogo S01–S32.
+
+RESULTADO: Identidade Cultural validada para o fechamento do protótipo.
+Resumo — 26 lendas; 16 patrimônios; 42 registros; 23 imagens locais verificadas.
+
+> rota-das-lendas@0.4.0 build
+> vite build
+
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 20 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.60 kB │ gzip:   0.38 kB
+dist/assets/index-BF6ty9WX.css   37.51 kB │ gzip:  11.80 kB
+dist/assets/index-Ad5wFX2g.js   358.71 kB │ gzip: 109.42 kB
+
+✓ built in 257ms
