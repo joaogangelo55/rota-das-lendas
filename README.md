@@ -1,6 +1,8 @@
-# Rota das Lendas — MVP v0.3
+# Rota das Lendas — v0.4.0
 
 Aplicação web responsiva do TCC **Rota das Lendas**, voltada à organização, territorialização e difusão de conteúdos históricos e culturais de Aracati-CE.
+
+A versão avaliada com usuários corresponde à tag v0.4.0 (commit 8bd4017).
 
 ## Estado atual
 
@@ -63,15 +65,14 @@ Abra o endereço informado pelo Vite.
 ## Como validar antes de avançar
 
 ```bash
-npm run check
+npm run test:data      # T01–T12: base JSON/GeoJSON, geometrias, fontes e PH-006
+npm run test:identity  # T13–T19: narrativas, textos históricos, imagens e fontes principais
+npm run check          # executa as duas validações e o build
 ```
 
-O comando executa:
+`npm run check` executa, nesta ordem, `npm run test:data`, `npm run test:identity` e `npm run build` (compilação de produção com Vite). Se uma etapa falhar, o comando para nela e as seguintes não são executadas.
 
-1. validação automática da base JSON/GeoJSON;
-2. confirmação de 16/16 patrimônios com geometria `Point` válida;
-3. validação dos códigos de fonte;
-4. compilação de produção com Vite.
+A descrição de cada teste e o que eles não verificam estão em `docs/03-plano-testes.md`.
 
 ## Resultado esperado nesta versão
 
@@ -100,3 +101,7 @@ Após cada incremento:
 ```text
 implementar → executar → testar → corrigir → documentar → commit → avançar
 ```
+
+## Uso de inteligência artificial
+
+Este projeto utilizou ferramentas de inteligência artificial generativa como apoio à implementação, à documentação e à produção de elementos gráficos, conforme declarado na Seção 4.7 do TCC.

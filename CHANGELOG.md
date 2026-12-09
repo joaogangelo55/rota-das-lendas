@@ -2,6 +2,15 @@
 
 Este documento registra as principais evoluções do artefato Rota das Lendas.
 
+## Documentação pós-avaliação
+
+Apenas documentação; código e dados da v0.4.0 inalterados.
+
+- Registro da execução dos testes: saída completa de `npm run check` no commit `8bd4017` em `docs/evidencias/v0.4.0/2026-12-09-check-v0.4.0.txt`.
+- Plano de testes atualizado para a v0.4.0, cobrindo T01–T19 (`docs/03-plano-testes.md`).
+- README atualizado para a v0.4.0, com os comandos de validação e a declaração de uso de inteligência artificial.
+- Tag anotada `v0.4.0` no commit `8bd4017`, versão avaliada com usuários.
+
 ## v0.3.0 — MVP refinado
 
 ### Sistema

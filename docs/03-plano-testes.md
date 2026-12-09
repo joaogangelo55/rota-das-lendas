@@ -1,6 +1,12 @@
-# Plano de Testes — MVP v0.3
+# Plano de Testes — v0.4.0
 
-## Testes automáticos da base
+## Testes automáticos da base (T01–T12)
+
+Implementados em `scripts/validar-dados.mjs`. Executar:
+
+```bash
+npm run test:data
+```
 
 | ID | Verificação | Critério de sucesso |
 |---|---|---|
@@ -17,21 +23,54 @@
 | T11 | checkpoint patrimonial | 16 patrimônios mapeáveis |
 | T12 | correção PH-006 | Cruz das Almas = `-4.570617, -37.774423` no JSON e GeoJSON |
 
-Executar:
+## Testes automáticos de identidade cultural (T13–T19)
+
+Implementados em `scripts/validar-identidade.mjs`. Executar:
 
 ```bash
-npm run test:data
+npm run test:identity
 ```
 
-## Teste de compilação
+Os testes leem `src/data/dados.json` (base canônica) e `public/data/dados.geojson` (base usada pelo mapa).
+
+| ID | Verificação | Critério de sucesso |
+|---|---|---|
+| T13 | estrutura das narrativas | toda lenda do JSON possui o campo `narrativa` (texto não vazio ou `null`) e um objeto `imagem` com os campos `src`, `alt`, `credito`, `fonte` e `licenca` (string ou `null`); se `imagem.src` estiver preenchido, `alt` e `credito` também devem estar |
+| T14 | estrutura dos textos históricos | todo patrimônio do JSON possui o campo `texto_historico` (texto não vazio ou `null`) e um objeto `imagem` com as mesmas regras do T13 |
+| T15 | sincronização JSON ↔ GeoJSON | para os 42 registros, cada ID existe no GeoJSON; `narrativa` (lendas) e `texto_historico` (patrimônios) são idênticos nos dois arquivos; o objeto `imagem` é idêntico nos dois arquivos e também é estruturalmente válido no GeoJSON |
+| T16 | narrativas preenchidas | 26/26 lendas com `narrativa` em texto não vazio |
+| T17 | textos históricos preenchidos | 16/16 patrimônios com `texto_historico` em texto não vazio |
+| T18 | imagens locais | toda `imagem.src` que não seja URL `http://`/`https://` deve começar com `/`, permanecer dentro de `public/` e apontar para um arquivo existente |
+| T19 | fonte principal rastreável | todo registro possui `fonte_principal` preenchida, o código existe no catálogo de fontes, e a fonte tem `referencia` textual e `url` com protocolo `http` ou `https` |
+
+## Verificação completa
 
 ```bash
-npm run build
+npm run check
 ```
 
-Critério: compilação sem erro impeditivo.
+Executa, nesta ordem:
 
-## Testes manuais deste incremento
+1. `npm run test:data` (T01–T12);
+2. `npm run test:identity` (T13–T19);
+3. `npm run build` (compilação de produção com Vite).
+
+As etapas são encadeadas com `&&`: se uma etapa falhar, o comando para nela e as seguintes não são executadas. Dentro de cada script, todos os testes são avaliados e as falhas são listadas antes de o script encerrar com código de saída 1.
+
+Critério de sucesso: as três etapas concluídas e código de saída 0.
+
+## O que os testes não verificam
+
+Os testes automáticos validam estrutura, consistência e rastreabilidade dos dados. Eles **não** verificam:
+
+- **interface**: renderização do mapa, marcadores, fichas, filtros, responsividade e comportamento no navegador;
+- **exatidão histórica**: se o conteúdo das narrativas, dos textos históricos e das fontes está correto;
+- **exatidão das coordenadas**: se os pontos correspondem à localização real; a única exceção é PH-006 — Cruz das Almas, cuja coordenada corrigida é conferida no T12;
+- **compreensão dos níveis T1–T3 pelos usuários**: avaliada apenas na avaliação com usuários, não pelos testes automáticos.
+
+## Testes manuais (registro do incremento v0.3)
+
+Roteiro definido para o incremento v0.3. As contagens de marcadores de lendas (TS03 e TS05) refletem aquela etapa, quando apenas `LD-010` tinha `Point` publicável, e não foram atualizadas para a v0.4.0.
 
 | ID | Ação | Resultado esperado |
 |---|---|---|
@@ -51,9 +90,14 @@ Critério: compilação sem erro impeditivo.
 | TS14 | clicar em Como chegar | Google Maps abre com a coordenada do marcador como destino |
 | TS15 | abrir PH-006 | Cruz das Almas aparece na posição corrigida `-4.570617, -37.774423` |
 
-## Evidências obrigatórias
+## Evidências
 
-Guardar em `docs/evidencias/`:
+Guardadas em `docs/evidencias/`. Na v0.4.0:
+
+- `docs/evidencias/v0.4.0/2026-09-27-baseline-v0.4.0.txt`: registro de linha de base;
+- `docs/evidencias/v0.4.0/2026-12-09-check-v0.4.0.txt`: saída completa de `npm run check` no commit `8bd4017` (tag `v0.4.0`), com data, versões de Node e npm e sistema operacional.
+
+Evidências previstas no roteiro do incremento v0.3:
 
 1. saída de `npm run check`;
 2. captura do mapa com filtro **Patrimônios** mostrando os 16 pontos;
